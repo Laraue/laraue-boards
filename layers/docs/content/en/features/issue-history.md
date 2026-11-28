@@ -1,5 +1,6 @@
 ---
 title: Change history — see what changed on an issue
+seoTitle: Issue change history
 description: Every issue in Laraue Boards keeps a readable history of what changed, when, and who changed it — status changes, board moves, comments, and attachments.
 keywords: [issue history kanban, audit log task tracker, activity log project management, track changes issue]
 type: documentation

@@ -1,6 +1,7 @@
 ---
 title: Auto vs. manual save mode for linked chats
 description: Once a Telegram chat is linked to Boards, choose whether every message becomes an issue automatically, or only the ones you save yourself with /save or /aisave. Includes /info for looking up a card without saving, or resolving issue links pasted into a message.
+seoDescription: In a linked Telegram chat, every message can become an issue automatically, or only the ones you save with /save or /aisave.
 keywords: [telegram bot save mode, telegram bot auto save, telegram save command, telegram aisave command, telegram info command, telegram info issue link, telegram delete command, telegram bot manual save]
 type: documentation
 project: boards

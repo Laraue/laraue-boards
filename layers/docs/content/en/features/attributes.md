@@ -1,6 +1,8 @@
 ---
 title: Custom attributes — filter and label your issues
+seoTitle: Custom attributes for issues
 description: Add custom fields to your Laraue Boards issues. Use text or list attributes to label priority, type, or anything else your workflow needs — then filter the board by those values.
+seoDescription: Add custom text or list fields to Laraue Boards issues to label priority, type or anything else — then filter the board by those values.
 keywords: [custom fields kanban, issue attributes project management, priority field task tracker, custom labels kanban board, filter by attribute kanban]
 type: documentation
 project: boards

@@ -1,6 +1,8 @@
 ---
 title: Delegate issues to a coding agent and review its work
+seoTitle: Delegate issues to a coding agent
 description: Hand well-defined issues to Claude Code or Codex running on your own computer, get on with other work, and review the result where you always work — then ask for changes with one command or send it back from Laraue Boards.
+seoDescription: Hand well-defined issues to Claude Code or Codex on your own computer, get on with other work, and review the result in Laraue Boards.
 keywords: [delegate issues to ai agent, ai coding agent background tasks, claude code runs issues, codex task runner, review ai agent changes, ai agent pull request, hand off tasks to ai]
 type: documentation
 project: boards

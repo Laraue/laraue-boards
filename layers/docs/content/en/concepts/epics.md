@@ -1,6 +1,7 @@
 ---
 title: Epics — organizing issues into boards
 description: An Epic in Laraue Boards is a kanban board with custom status columns. Learn how to create boards, configure columns, sort and filter issues, and use drag-and-drop.
+seoDescription: An Epic in Laraue Boards is a kanban board with custom status columns. Create boards, set up columns, sort and filter issues, drag and drop cards.
 keywords: [kanban board telegram, epic project management, custom board columns, task board telegram, kanban columns custom]
 type: documentation
 project: boards

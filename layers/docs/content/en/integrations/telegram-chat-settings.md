@@ -1,6 +1,8 @@
 ---
 title: Telegram chat settings — when, where and how messages are saved
+seoTitle: Telegram chat settings
 description: Every chat linked to Boards has three settings - when a message is saved, where it goes, and how the bot confirms it. Choose where to save once or each time, get a link to every new card or just a 👍, and change any of it with /link.
+seoDescription: Every linked chat has three settings: when a message is saved, where it goes, and how the bot confirms it. Change any of them with /link.
 keywords: [telegram bot chat settings, telegram save destination, telegram bot ask where to save, telegram bot link reply, telegram bot reaction, telegram inbox chat, telegram group task board settings]
 type: documentation
 project: boards

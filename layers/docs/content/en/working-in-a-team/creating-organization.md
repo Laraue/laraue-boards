@@ -1,5 +1,6 @@
 ---
 title: Creating an organization and inviting your team
+seoTitle: Create an organization and invite your team
 description: Step-by-step guide to creating a Laraue Boards organization, generating an invite link, and bringing your team members in.
 keywords: [create team workspace telegram, invite team kanban, shared project management telegram, team onboarding task tracker]
 type: documentation

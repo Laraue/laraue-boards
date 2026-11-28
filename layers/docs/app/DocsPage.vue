@@ -76,7 +76,8 @@ const localePath = useLocalePath()
 // Every article exists in both languages (see the content test), so the language switch and the
 // hreflang links keep the path. Canonical, og tags, the preview image and the Organization, WebSite
 // and WebPage nodes come from nuxt-seo-utils, nuxt-schema-org and the layout.
-const { createdAt, description, keywords, kind, title, updatedAt } = page.meta
+const { createdAt, description, keywords, kind, seoDescription, seoTitle, title, updatedAt } =
+  page.meta
 const docsPath = (segments: string[]) =>
   localePath({ name: 'documentation-path', params: { path: segments } }, props.locale)
 
@@ -87,9 +88,9 @@ if (keywords.length > 0) {
 useSeoMeta({
   articleModifiedTime: updatedAt,
   articlePublishedTime: createdAt,
-  description,
+  description: seoDescription ?? description,
   ogType: kind === 'page' ? 'article' : 'website',
-  title,
+  title: seoTitle ?? title,
 })
 useSchemaOrg([
   kind === 'page'

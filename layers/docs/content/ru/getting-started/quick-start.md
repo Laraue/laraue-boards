@@ -1,6 +1,8 @@
 ---
 title: Быстрый старт — первый issue меньше чем за минуту
+seoTitle: Быстрый старт: первый issue
 description: Пошаговое руководство по первым минутам в Laraue Boards — войдите и посмотрите, как первый issue появляется на доске, неважно, отправили вы его из Telegram или добавили прямо в приложении.
+seoDescription: Первые минуты в Laraue Boards: войдите и увидите первый issue на доске — отправленный из Telegram или добавленный в приложении.
 keywords: [как пользоваться laraue boards, создать kanban доску telegram, первая задача telegram доска, начало работы управление проектами telegram]
 type: documentation
 project: boards

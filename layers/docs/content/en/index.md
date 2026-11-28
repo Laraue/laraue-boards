@@ -1,6 +1,7 @@
 ---
 title: Laraue Boards - Task Management system
 description: Laraue Boards turns your Telegram messages into structured tasks on a kanban board. No migration, no new habits, works as a Telegram Mini App and in the browser.
+seoDescription: Laraue Boards turns Telegram messages into tasks on a kanban board. No migration, no new habits — a Telegram Mini App and a web app.
 type: rootSectionDefinition
 icon: 📋
 createdAt: 2026-04-22

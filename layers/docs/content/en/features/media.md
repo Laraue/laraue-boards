@@ -1,6 +1,8 @@
 ---
 title: Attachments — photos, videos and documents in issues
+seoTitle: Attachments: photos, videos, documents
 description: How photos, videos and documents are attached to Laraue Boards issues, stored and displayed, and how much storage each plan includes. You can add images and documents (PDF, DOCX, Markdown, TXT, JSON) yourself.
+seoDescription: How photos, videos and documents are attached to issues, stored and shown, and how much storage each plan includes.
 keywords: [issue tracker file storage limit, extra storage add-on, telegram photo task, video attachment kanban, media in project management, photo issue tracker, telegram video task board, attach pdf to task, document attachment issue tracker]
 type: documentation
 project: boards

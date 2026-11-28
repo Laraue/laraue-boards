@@ -1,6 +1,7 @@
 ---
 title: Hand issues to an AI agent
 description: Hand an issue in Laraue Boards to your own AI coding agent. The agent runs on your machine, takes the issues assigned to you, works on them, and moves them to review — while the issue stays locked so nobody changes the task under it.
+seoDescription: Hand an issue to your own AI coding agent. It runs on your machine, works on the issues assigned to you and moves them to review.
 keywords: [hand issue to ai agent, ai coding agent task tracker, claude code issue tracker, codex issue tracker, agent runner mcp, ai agent backlog, delegate issue to agent]
 type: documentation
 project: boards

@@ -1,5 +1,6 @@
 ---
 title: Search — find issues on a board or in the Backlog
+seoTitle: Search issues on boards and the Backlog
 description: How to use search in Laraue Boards to find issues by text. Covers board-level search and Backlog search.
 keywords: [search kanban board, find task project management, search issues telegram board, filter cards kanban]
 type: documentation

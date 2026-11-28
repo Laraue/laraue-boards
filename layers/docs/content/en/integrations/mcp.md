@@ -1,6 +1,8 @@
 ---
 title: Connecting Claude and other AI agents via MCP
+seoTitle: Connect Claude and AI agents via MCP
 description: Connect Claude Desktop, Claude Code, Cursor, or claude.ai to Laraue Boards over the remote MCP server. Step-by-step setup for each client, and what the agent can do — list, view, create, edit, delete, and comment on issues, scoped to your own permissions.
+seoDescription: Connect Claude Desktop, Claude Code, Cursor or claude.ai to Laraue Boards over the remote MCP server. Setup for each client and what the agent can do.
 keywords: [boards mcp server, claude mcp connector, model context protocol boards, connect claude to boards, connect claude code to task tracker, claude code mcp server setup, cursor mcp server, ai agent project management, remote mcp connector]
 type: documentation
 project: boards

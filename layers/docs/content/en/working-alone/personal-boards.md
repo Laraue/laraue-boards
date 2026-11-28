@@ -1,6 +1,7 @@
 ---
 title: Solo usage — personal boards without a team
 description: Using Laraue Boards on your own as a personal task manager. Capture Telegram messages as issues, organize them on your boards, and keep your workflow in sync with your chats.
+seoDescription: Laraue Boards as a personal task manager: capture Telegram messages as issues and organize them on your own boards.
 keywords: [personal kanban telegram, solo task manager telegram, private boards telegram, personal project management telegram mini app]
 type: documentation
 project: boards
