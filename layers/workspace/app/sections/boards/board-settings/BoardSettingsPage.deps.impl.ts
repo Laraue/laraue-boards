@@ -56,6 +56,7 @@ export const createBoardSettingsPageDeps = (
           category: status.category,
           color: status.color ?? DEFAULT_COLOR,
           id: String(status.id),
+          issueCount: status.issueCount,
           name: status.name,
         })),
       isDefault: board.isDefault,

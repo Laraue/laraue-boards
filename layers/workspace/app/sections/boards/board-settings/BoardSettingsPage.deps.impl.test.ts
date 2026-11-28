@@ -84,8 +84,22 @@ test('maps board settings and sorts columns', async () => {
           name: 'Roadmap',
           status: 'Active',
           statuses: [
-            { category: 'Completed', color: '#222', id: 2, name: 'Done', sortOrder: 2 },
-            { category: 'Created', color: '#333', id: 1, name: 'To do', sortOrder: 1 },
+            {
+              category: 'Completed',
+              color: '#222',
+              id: 2,
+              issueCount: 0,
+              name: 'Done',
+              sortOrder: 2,
+            },
+            {
+              category: 'Created',
+              color: '#333',
+              id: 1,
+              issueCount: 4,
+              name: 'To do',
+              sortOrder: 1,
+            },
           ],
         },
   )
@@ -104,8 +118,8 @@ test('maps board settings and sorts columns', async () => {
     canUpdate: true,
     color: '#111',
     columns: [
-      { category: 'Created', color: '#333', id: '1', name: 'To do' },
-      { category: 'Completed', color: '#222', id: '2', name: 'Done' },
+      { category: 'Created', color: '#333', id: '1', issueCount: 4, name: 'To do' },
+      { category: 'Completed', color: '#222', id: '2', issueCount: 0, name: 'Done' },
     ],
     isDefault: false,
     name: 'Roadmap',

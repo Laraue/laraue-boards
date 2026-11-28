@@ -8,6 +8,8 @@ export type BoardSettingsColumn = {
   category: StatusCategory
   color: string
   id: string
+  // Active issues in the column: saving without the column deletes them.
+  issueCount: number
   name: string
 }
 

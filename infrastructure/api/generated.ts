@@ -4529,10 +4529,21 @@ export interface components {
             name: string;
             category: components["schemas"]["StatusCategory"];
         };
+        EpicColumnDto: {
+            /** Format: int64 */
+            id: number;
+            name: string;
+            color: null | string;
+            /** Format: int32 */
+            sortOrder: number;
+            category: components["schemas"]["StatusCategory"];
+            /** Format: int32 */
+            issueCount: number;
+        };
         EpicDto: {
             name: string;
             color: null | string;
-            statuses: components["schemas"]["StatusDto"][];
+            statuses: components["schemas"]["EpicColumnDto"][];
             canCreateIssues: boolean;
             canDeleteIssues: boolean;
             canUpdateIssues: boolean;
