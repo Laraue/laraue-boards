@@ -1,5 +1,6 @@
 ---
 title: Integrations — connecting Laraue Boards to your tools
+seoTitle: Integrations: Telegram, AI agents, API
 description: How Laraue Boards integrates with Telegram as a Mini App and a bot, and with AI agents like Claude over MCP. Native login, group chat linking, save modes, inline search, API keys, and using the app without leaving Telegram.
 keywords: [telegram mini app integration, telegram bot project management, telegram web app tools, telegram kanban integration, telegram bot group chat, boards mcp server, claude mcp connector]
 type: sectionDefinition

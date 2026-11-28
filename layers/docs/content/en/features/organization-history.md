@@ -1,5 +1,6 @@
 ---
 title: Organization history — every change, across every board
+seoTitle: Organization change history
 description: The History entry in the sidebar shows a combined activity feed for the whole organization — every status, board, assignee, attribute, and comment change on any issue you have access to.
 keywords: [organization activity log, kanban audit log, team activity feed, project management history, who changed this task]
 type: documentation

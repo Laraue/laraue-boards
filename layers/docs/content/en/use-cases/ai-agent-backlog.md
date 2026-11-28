@@ -1,5 +1,6 @@
 ---
 title: A backlog for AI-assisted development with Claude Code or Cursor
+seoTitle: A backlog for Claude Code and Cursor
 description: How to work with an AI coding agent and your task board over MCP — what an MCP server is, what to ask the agent (list your issues, capture bugs, triage the backlog, move work as it goes), and how to keep it under control.
 keywords: [mcp task management claude code, claude code backlog, ai agent backlog, what is an mcp server, ai coding agent task management, cursor task board, mcp server for project management]
 type: documentation

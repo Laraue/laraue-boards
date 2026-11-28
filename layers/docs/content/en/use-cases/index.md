@@ -1,5 +1,6 @@
 ---
 title: Use cases — what you can do with Laraue Boards
+seoTitle: Use cases
 description: Practical guides for the most common ways to use Laraue Boards: turn a Telegram group chat into a team task board, save links and ideas from Telegram, run your backlog with an AI agent, and delegate issues to a coding agent.
 keywords: [telegram task board use cases, telegram group chat tasks, save telegram messages as tasks, ai agent backlog, task management with telegram]
 type: sectionDefinition

@@ -1,5 +1,6 @@
 ---
 title: Номера issues — ссылайтесь на issue по номеру вида WRK-42
+seoTitle: Номера issues вида WRK-42
 description: Каждый issue в Laraue Boards получает уникальный номер вида WRK-42, порядковый в пределах своего пространства. Как появляются номера, как на них ссылаться или делиться ссылкой и что происходит при переносе issue.
 keywords: [номер issue таск-трекер, аналог jira issue key, уникальный id задачи kanban, ссылка на задачу telegram, идентификатор issue WRK-42]
 type: documentation

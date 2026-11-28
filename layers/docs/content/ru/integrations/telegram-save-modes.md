@@ -1,5 +1,6 @@
 ---
 title: Автоматический и ручной режимы сохранения для привязанных чатов
+seoTitle: Режимы сохранения сообщений из чатов
 description: После привязки чата Telegram к Boards выберите, станет ли каждое сообщение issue автоматически или только те, что вы сохраните сами командой /save или /aisave. А также /info — посмотреть карточку без сохранения или распознать ссылки на issues в сообщении.
 keywords: [telegram бот режим сохранения, telegram бот автосохранение, telegram команда save, telegram команда aisave, telegram команда info, telegram info ссылка на issue, telegram команда delete, telegram бот ручное сохранение]
 type: documentation

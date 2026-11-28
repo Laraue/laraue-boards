@@ -1,5 +1,6 @@
 ---
 title: Поиск — находите issues на доске, в Бэклоге и во всей организации
+seoTitle: Поиск issues по доскам и Бэклогу
 description: Как искать issues по тексту в Laraue Boards — на доске, в Бэклоге и во всей организации.
 keywords: [поиск kanban доска, найти задачу управление проектами, поиск issues telegram доска, фильтр карточек kanban]
 type: documentation

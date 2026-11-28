@@ -11,6 +11,9 @@ export type DocMeta = {
   keywords: string[]
   kind: DocKind
   order: number
+  // The <title> of the page, when `title` (the heading, the menu and the breadcrumbs) is too long for the
+  // search results: with " · Laraue Boards" it should fit in 60 characters.
+  seoTitle?: string
   title: string
   updatedAt: string
 }

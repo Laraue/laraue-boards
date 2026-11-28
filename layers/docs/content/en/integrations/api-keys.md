@@ -1,5 +1,6 @@
 ---
 title: API keys — connecting your own tools to Boards
+seoTitle: API keys for your own tools
 description: Create a long-lived API key from your organization profile to let scripts, CI, or AI agents like Claude authenticate as you. Covers creating, naming, and revoking keys.
 keywords: [boards api key, boards personal access token, boards api authentication, boards mcp api key, revoke api key]
 type: documentation

@@ -1,5 +1,6 @@
 ---
 title: Data movement — moving spaces and boards between organizations
+seoTitle: Move boards between organizations
 description: How to move an entire space or a single board to a different organization in Laraue Boards. Moving a space or board takes everything inside it along.
 keywords: [move project to organization, transfer kanban board, migrate boards between organizations, move space telegram board]
 type: documentation

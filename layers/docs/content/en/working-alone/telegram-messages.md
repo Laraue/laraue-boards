@@ -1,5 +1,6 @@
 ---
 title: Capturing Telegram messages — text, images, video and documents
+seoTitle: Capturing Telegram messages
 description: How to capture any Telegram message as an issue in Laraue Boards. Supports text messages, photos, videos, documents and mixed media. Forward to the bot or capture directly from chats.
 keywords: [forward telegram message task, save telegram message, telegram message to kanban, capture telegram photo task, telegram bot forward task, save telegram document to task]
 type: documentation

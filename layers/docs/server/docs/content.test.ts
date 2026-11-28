@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { assert, test } from 'vitest'
 
 import { createDocsCatalog } from './docsCatalog'
+import { parseFrontmatter } from './parseFrontmatter'
 
 const docsFolder = fileURLToPath(new URL('../../content', import.meta.url))
 
@@ -31,6 +32,17 @@ const pages = (locale: string) =>
 
 test('has every page in both languages', () => {
   assert.deepEqual(pages('ru'), pages('en'))
+})
+
+// Search results cut titles at about 60 characters, and the site appends " · Laraue Boards" (BRD-390).
+test('fits every page title in the search results', () => {
+  const long = Object.entries(files).flatMap(([file, raw]) => {
+    const meta = parseFrontmatter(raw).attributes
+    const title = String(meta['seoTitle'] ?? meta['title'])
+    return `${title} · Laraue Boards`.length > 60 ? [`${file}: ${title}`] : []
+  })
+
+  assert.deepEqual(long, [])
 })
 
 test('links only to pages that exist', () => {

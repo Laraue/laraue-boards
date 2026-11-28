@@ -1,5 +1,6 @@
 ---
 title: Save links and ideas from Telegram — and find them later
+seoTitle: Save links and ideas from Telegram
 description: Forward links, notes, photos and ideas from Telegram to a bot and they land on a board you can search and sort, instead of disappearing in Saved Messages.
 keywords: [save links from telegram, telegram saved messages alternative, save telegram messages as tasks, telegram notes to self, telegram bookmark links, telegram idea inbox]
 type: documentation

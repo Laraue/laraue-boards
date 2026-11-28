@@ -1,5 +1,6 @@
 ---
 title: Интеграции — подключение Laraue Boards к вашим инструментам
+seoTitle: Интеграции: Telegram, ИИ-агенты, API
 description: Как Laraue Boards работает с Telegram — в виде Mini App и бота — и с ИИ-агентами вроде Claude через MCP. Вход через Telegram, привязка групповых чатов, режимы сохранения, inline-поиск, API-ключи и работа с приложением прямо в Telegram.
 keywords: [интеграция telegram mini app, telegram бот управление проектами, telegram веб-приложение инструменты, интеграция telegram kanban, telegram бот групповой чат, mcp сервер boards, claude mcp коннектор]
 type: sectionDefinition
