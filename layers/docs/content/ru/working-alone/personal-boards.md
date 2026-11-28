@@ -1,6 +1,7 @@
 ---
 title: Личные доски — Laraue Boards без команды
 description: Laraue Boards как личный таск-менеджер. Сохраняйте сообщения Telegram как issues, раскладывайте их по своим доскам и держите работу в порядке вместе с перепиской.
+seoDescription: Laraue Boards как личный таск-менеджер: сохраняйте сообщения Telegram как issues и раскладывайте их по своим доскам.
 keywords: [персональный kanban telegram, соло таск-менеджер telegram, приватные доски telegram, личное управление проектами telegram mini app]
 type: documentation
 project: boards

@@ -39,6 +39,7 @@ export const parseDocEntry = (file: string, raw: string): ParsedDocFile => {
   const icon = attributes['icon']
   const keywords = attributes['keywords']
   const seoTitle = attributes['seoTitle']
+  const seoDescription = attributes['seoDescription']
 
   return {
     entry: {
@@ -50,6 +51,7 @@ export const parseDocEntry = (file: string, raw: string): ParsedDocFile => {
         keywords: Array.isArray(keywords) ? keywords : [],
         kind,
         order: Number.isNaN(order) ? 0 : order,
+        seoDescription: typeof seoDescription === 'string' && seoDescription !== '' ? seoDescription : undefined,
         seoTitle: typeof seoTitle === 'string' && seoTitle !== '' ? seoTitle : undefined,
         title: text(attributes['title'], 'title', file),
         updatedAt: text(attributes['updatedAt'], 'updatedAt', file),

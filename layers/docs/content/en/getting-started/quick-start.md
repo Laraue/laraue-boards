@@ -2,6 +2,7 @@
 title: Quick start — your first issue in under a minute
 seoTitle: Quick start: your first issue
 description: A step-by-step guide to your first minutes in Laraue Boards — log in and see your first issue appear on your board, whether you send it from Telegram or add it directly in the app.
+seoDescription: Your first minutes in Laraue Boards: log in and see your first issue on the board, sent from Telegram or added in the app.
 keywords: [how to use laraue boards, create kanban board telegram, first task telegram board, getting started project management telegram]
 type: documentation
 project: boards

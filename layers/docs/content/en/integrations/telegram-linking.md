@@ -1,6 +1,7 @@
 ---
 title: Linking a Telegram chat to Boards
 description: Point any Telegram chat — your private chat with the bot or a group — at an organization, space, epic, and status with /link, or let it ask where each message goes. /link in a linked chat shows its settings.
+seoDescription: Point any Telegram chat at an organization, space, epic and status with /link, or let the bot ask where each message goes.
 keywords: [telegram link chat to board, telegram bot /link command, telegram private chat linking, telegram group chat linking, telegram bot destination]
 type: documentation
 project: boards

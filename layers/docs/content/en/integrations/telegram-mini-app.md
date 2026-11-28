@@ -1,6 +1,7 @@
 ---
 title: Using Laraue Boards inside Telegram
 description: Laraue Boards runs as a Telegram Mini App — open it directly from the bot without leaving Telegram. No separate login, no context switching, full functionality on mobile.
+seoDescription: Laraue Boards runs as a Telegram Mini App: open it from the bot without leaving Telegram, with no separate login.
 keywords: [telegram mini app project management, telegram web app kanban, open telegram mini app, telegram bot task manager, mini app boards telegram]
 type: documentation
 project: boards

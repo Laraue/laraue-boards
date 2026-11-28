@@ -1,6 +1,7 @@
 ---
 title: Поиск issues из любого чата Telegram
 description: Введите @msgboard_bot и запрос в любом чате Telegram, чтобы найти свои issues через inline-режим Telegram, — с фильтрами по исполнителю, пространству или дате или по тексту, не открывая приложение.
+seoDescription: Введите @msgboard_bot и запрос в любом чате Telegram, чтобы найти issues по исполнителю, пространству, дате или тексту, не открывая приложение.
 keywords: [telegram inline поиск issues, поиск kanban из telegram, telegram бот найти задачу, telegram inline запрос доска]
 type: documentation
 project: boards

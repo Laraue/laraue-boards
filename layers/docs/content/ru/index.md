@@ -1,6 +1,7 @@
 ---
 title: Laraue Boards — система управления задачами
 description: Laraue Boards превращает ваши сообщения в Telegram в issues на канбан-доске. Ничего не нужно переносить и не нужно менять привычки. Работает как Telegram Mini App и в браузере.
+seoDescription: Laraue Boards превращает сообщения Telegram в issues на канбан-доске. Ничего не нужно переносить. Работает как Telegram Mini App и в браузере.
 type: rootSectionDefinition
 icon: 📋
 createdAt: 2026-04-27

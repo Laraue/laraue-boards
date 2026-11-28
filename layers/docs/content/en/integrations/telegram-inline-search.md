@@ -1,6 +1,7 @@
 ---
 title: Searching issues from any Telegram chat
 description: Type @msgboard_bot followed by a query in any Telegram chat to search your issues with Telegram's inline mode — filter by assignee, space, or date, or search by free text, without opening the app.
+seoDescription: Type @msgboard_bot and a query in any Telegram chat to search your issues by assignee, space, date or text, without opening the app.
 keywords: [telegram inline search issues, search kanban from telegram, telegram bot find task, telegram inline query board]
 type: documentation
 project: boards

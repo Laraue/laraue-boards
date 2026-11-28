@@ -1,6 +1,7 @@
 ---
 title: Issue links — blocks, relates to, duplicates
 description: Link issues in Laraue Boards to show that one must be done before another, that two are related, or that one duplicates another. Blocked issues are marked on the board, and agents won't start them.
+seoDescription: Link issues to show that one blocks another, that two are related, or that one duplicates another. Blocked issues are marked on the board.
 keywords: [issue links, blocked by issue, issue dependencies kanban, task dependencies tracker, duplicate issue, related issues]
 type: documentation
 project: boards

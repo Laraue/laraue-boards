@@ -1,6 +1,7 @@
 ---
 title: Issue keys — reference issues like WRK-42
 description: Every issue in Laraue Boards gets a unique key like WRK-42, numbered within its space. Learn how keys are generated, how to reference or link to them, and what happens when an issue moves.
+seoDescription: Every issue gets a unique key like WRK-42, numbered within its space. How keys are generated, how to link to them, and what happens when an issue moves.
 keywords: [issue key task tracker, jira issue key alternative, unique task id kanban, reference task telegram, WRK-42 issue identifier]
 type: documentation
 project: boards

@@ -1,6 +1,7 @@
 ---
 title: Organizations — collaborate with your team
 description: Laraue Boards organizations let multiple users share boards and spaces. Learn how to create an organization, invite members, and configure permissions per space and per operation.
+seoDescription: Organizations let several users share boards and spaces. Create one, invite members, and set permissions per space and per operation.
 keywords: [team project management telegram, shared kanban telegram, invite team telegram board, small team task tracker, organization workspace kanban]
 type: documentation
 project: boards

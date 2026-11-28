@@ -1,6 +1,7 @@
 ---
 title: Laraue Boards прямо в Telegram
 description: Laraue Boards работает как Telegram Mini App — открывайте его прямо из бота, не выходя из Telegram. Без отдельного входа, без переключения между приложениями, со всеми функциями на телефоне.
+seoDescription: Laraue Boards работает как Telegram Mini App: открывайте его прямо из бота, не выходя из Telegram и без отдельного входа.
 keywords: [telegram mini app управление проектами, telegram веб-приложение kanban, открыть telegram mini app, telegram бот таск-менеджер, mini app доски telegram]
 type: documentation
 project: boards

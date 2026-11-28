@@ -2,6 +2,7 @@
 title: Turn a Telegram group chat into a team task board
 seoTitle: Telegram group chat as a task board
 description: Stop losing tasks in a busy group chat. Link the chat to a shared board, reply /save to any message to turn it into a card for the whole team, and keep working in Telegram.
+seoDescription: Stop losing tasks in a busy group chat: link it to a shared board and reply /save to any message to turn it into a card for the team.
 keywords: [telegram group chat task board, turn telegram chat into tasks, telegram group task manager, save telegram message as task, telegram team kanban, telegram bot tasks from group chat]
 type: documentation
 project: boards

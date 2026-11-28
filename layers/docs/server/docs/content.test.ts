@@ -45,6 +45,17 @@ test('fits every page title in the search results', () => {
   assert.deepEqual(long, [])
 })
 
+// Search results cut descriptions at about 160 characters (BRD-390).
+test('fits every page description in the search results', () => {
+  const long = Object.entries(files).flatMap(([file, raw]) => {
+    const meta = parseFrontmatter(raw).attributes
+    const description = String(meta['seoDescription'] ?? meta['description'])
+    return description.length > 160 ? [`${file}: ${description.length}`] : []
+  })
+
+  assert.deepEqual(long, [])
+})
+
 test('links only to pages that exist', () => {
   const broken: string[] = []
   for (const [file, raw] of Object.entries(files)) {

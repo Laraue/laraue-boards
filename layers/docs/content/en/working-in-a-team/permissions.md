@@ -2,6 +2,7 @@
 title: Members and permissions — who can see and edit what
 seoTitle: Members and permissions
 description: How Laraue Boards permissions work — administrative tools, organization-wide access, and per-space access. Configure create, update, and delete separately for each member.
+seoDescription: How permissions work: admin tools, organization-wide access and per-space access, with create, update and delete set for each member.
 keywords: [project management permissions, kanban access control, team permissions task tracker, granular permissions project management, manage team members]
 type: documentation
 project: boards

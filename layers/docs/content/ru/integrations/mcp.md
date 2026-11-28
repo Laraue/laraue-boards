@@ -2,6 +2,7 @@
 title: Подключение Claude и других ИИ-агентов через MCP
 seoTitle: Подключение Claude и ИИ-агентов через MCP
 description: Подключите Claude Desktop, Claude Code, Cursor или claude.ai к Laraue Boards через удалённый MCP-сервер. Пошаговая настройка для каждого клиента и что умеет агент: просматривать, создавать, редактировать и удалять issues и комментировать их — в пределах ваших прав.
+seoDescription: Подключите Claude Desktop, Claude Code, Cursor или claude.ai к Laraue Boards через удалённый MCP-сервер. Настройка каждого клиента и что умеет агент.
 keywords: [mcp сервер boards, claude mcp коннектор, model context protocol boards, подключить claude к boards, как подключить mcp сервер, mcp сервер для claude code, подключить cursor к mcp, ai-агент управление проектами, удалённый mcp коннектор]
 type: documentation
 project: boards
