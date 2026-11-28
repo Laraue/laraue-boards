@@ -48,6 +48,7 @@ const searchBody = (input: {
   page: number
   search: string
   spaceIds: string[]
+  statusCategories: Schemas['StatusCategory'][]
 }): Schemas['SearchRequest'] => ({
   assigneeIds: input.assigneeIds?.length ? input.assigneeIds : undefined,
   epicStatuses: input.epicStatuses.length ? input.epicStatuses : undefined,
@@ -57,6 +58,7 @@ const searchBody = (input: {
   searchString: input.search || undefined,
   sorting: { $type: 'property', direction: 'Descending', property: 'CreatedAt' },
   spaceKeys: input.spaceIds.length ? input.spaceIds : undefined,
+  statusCategories: input.statusCategories.length ? input.statusCategories : undefined,
 })
 
 export const createIssuesPageDeps = (

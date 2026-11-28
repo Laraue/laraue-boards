@@ -1,6 +1,6 @@
 <template>
   <FilterMenu
-    v-if="assigneeSelect || attributes.length || spaces.length || epicStatuses.length"
+    v-if="assigneeSelect || attributes.length || spaces.length || epicStatuses.length || statusCategories.length"
     :active-count="activeCount"
     :items="filterItems"
     :label="t('issueFilters')"
@@ -26,6 +26,23 @@
             <StatusIndicator
               :category="boardStatusAppearance[option.value].category"
               :color="boardStatusAppearance[option.value].color" />
+            <span>{{ option.label }}</span>
+          </span>
+        </BaseCheckbox>
+      </fieldset>
+      <fieldset
+        v-else-if="item.id === STATUS_CATEGORY_FILTER"
+        :aria-label="t('issueStatus')"
+        class="filter-options">
+        <BaseCheckbox
+          v-for="option in statusCategories"
+          :key="option.value"
+          :model-value="selectedStatusCategories.includes(option.value)"
+          @update:model-value="toggleStatusCategory(option.value)">
+          <span class="filter-option">
+            <StatusIndicator
+              :category="option.value"
+              color="var(--color-muted)" />
             <span>{{ option.label }}</span>
           </span>
         </BaseCheckbox>
@@ -83,7 +100,7 @@
 </template>
 
 <script setup lang="ts">
-import { IconUser } from '@tabler/icons-vue'
+import { IconCircleHalf2, IconUser } from '@tabler/icons-vue'
 import { computed } from 'vue'
 
 import { useI18n } from '#layers/core/app/i18n/useI18n'
@@ -93,6 +110,7 @@ import type { FilterMenuItem } from '#layers/workspace/app/shared/components/Fil
 import FilterMenu from '#layers/workspace/app/shared/components/FilterMenu/FilterMenu.vue'
 import type { IssueAttributeField } from '#layers/workspace/app/shared/components/IssueAttributeFields/IssueAttributeFields.types'
 import IssueDateFilter from '#layers/workspace/app/shared/components/IssueDateFilter.vue'
+import type { StatusCategory } from '#layers/workspace/app/shared/components/StatusCategorySelect/StatusCategorySelect.types'
 import StatusIndicator from '#layers/workspace/app/shared/components/StatusIndicator.vue'
 import { boardStatusAppearance } from '#layers/workspace/app/shared/constants/boardStatus'
 import { AttributeIcon, BoardIcon, SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
@@ -115,8 +133,9 @@ const props = withDefaults(
     modelValue: IssueFiltersValue
     spaceKey?: string
     spaces?: Array<{ color?: string; label: string; value: string }>
+    statusCategories?: Array<{ label: string; value: StatusCategory }>
   }>(),
-  { epicStatuses: () => [], spaces: () => [] },
+  { epicStatuses: () => [], spaces: () => [], statusCategories: () => [] },
 )
 
 const emit = defineEmits<{
@@ -128,6 +147,7 @@ const { t } = useI18n({
     assignees: 'Assignees',
     boardStatus: 'Board status',
     issueFilters: 'Issue filters',
+    issueStatus: 'Issue status',
     space: 'Space',
     spaces: 'Spaces',
   },
@@ -135,6 +155,7 @@ const { t } = useI18n({
     assignees: 'Исполнители',
     boardStatus: 'Статус доски',
     issueFilters: 'Фильтры задач',
+    issueStatus: 'Статус задачи',
     space: 'Пространство',
     spaces: 'Пространства',
   },
@@ -146,12 +167,15 @@ const selectedAssignees = computed(() => props.modelValue.assigneeIds ?? [])
 const EPIC_STATUS_FILTER = '__epic_status__'
 const selectedSpaces = computed(() => props.modelValue.spaceIds ?? [])
 const selectedEpicStatuses = computed(() => props.modelValue.epicStatuses ?? [])
+const STATUS_CATEGORY_FILTER = '__status_category__'
+const selectedStatusCategories = computed(() => props.modelValue.statusCategories ?? [])
 const activeCount = computed(
   () =>
     Object.keys(props.modelValue.attributes).length +
     selectedAssignees.value.length +
     selectedSpaces.value.length +
-    selectedEpicStatuses.value.length,
+    selectedEpicStatuses.value.length +
+    selectedStatusCategories.value.length,
 )
 const arrayValue = (id: string) => {
   const value = props.modelValue.attributes[id]
@@ -177,6 +201,7 @@ const clear = () => {
     attributes: {},
     ...(props.epicStatuses.length ? { epicStatuses: [] } : {}),
     spaceIds: [],
+    ...(props.statusCategories.length ? { statusCategories: [] } : {}),
   })
 }
 
@@ -197,6 +222,15 @@ const toggleEpicStatus = (status: IssueFilterBoardStatus) => {
       ? selectedEpicStatuses.value.filter((value) => value !== status)
       : [...selectedEpicStatuses.value, status],
   )
+}
+
+const toggleStatusCategory = (category: StatusCategory) => {
+  emit('update:modelValue', {
+    ...props.modelValue,
+    statusCategories: selectedStatusCategories.value.includes(category)
+      ? selectedStatusCategories.value.filter((value) => value !== category)
+      : [...selectedStatusCategories.value, category],
+  })
 }
 
 const toggleSpace = (spaceId: string) => {
@@ -236,6 +270,16 @@ const filterItems = computed<FilterItem[]>(() => [
           icon: BoardIcon,
           id: EPIC_STATUS_FILTER,
           label: t('boardStatus'),
+        },
+      ]
+    : []),
+  ...(props.statusCategories.length
+    ? [
+        {
+          count: selectedStatusCategories.value.length,
+          icon: IconCircleHalf2,
+          id: STATUS_CATEGORY_FILTER,
+          label: t('issueStatus'),
         },
       ]
     : []),

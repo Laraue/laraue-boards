@@ -1,9 +1,19 @@
 import type { IssueAttributeField } from '#layers/workspace/app/shared/components/IssueAttributeFields/IssueAttributeFields.types'
 import type { IssueListDeps } from '#layers/workspace/app/shared/components/IssueList/IssueList.deps'
 import type { IssueListItem } from '#layers/workspace/app/shared/components/IssueList/IssueList.types'
+import type { StatusCategory } from '#layers/workspace/app/shared/components/StatusCategorySelect/StatusCategorySelect.types'
 
 export const issueBoardStatuses = ['New', 'Active', 'Done'] as const
 export type IssueBoardStatus = (typeof issueBoardStatuses)[number]
+
+export const issueStatusCategories = [
+  'Created',
+  'InProgress',
+  'Review',
+  'Completed',
+] as const satisfies StatusCategory[]
+// What the page shows when the URL names no status: every issue that is not done yet.
+export const activeStatusCategories: StatusCategory[] = ['Created', 'InProgress', 'Review']
 
 export type IssuesPageData = {
   attributes: IssueAttributeField[]
@@ -31,6 +41,7 @@ type IssuesRequest = {
   page: number
   search: string
   spaceIds: string[]
+  statusCategories: StatusCategory[]
 }
 
 export type IssuesPageDeps = {

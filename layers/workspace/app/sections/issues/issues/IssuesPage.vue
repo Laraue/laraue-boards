@@ -19,12 +19,14 @@
             :loading="filtering"
             :model-value="filterValue"
             :spaces="data.spaces"
+            :status-categories="statusCategoryOptions"
             @update:model-value="
               updateFilters({
                 assigneeIds: $event.assigneeIds ?? [],
                 attributes: $event.attributes,
                 epicStatuses: $event.epicStatuses ?? [],
                 spaceIds: $event.spaceIds ?? [],
+                statusCategories: $event.statusCategories ?? [],
               })
             " />
         </template>
@@ -86,7 +88,9 @@ import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseButton from '#layers/core/app/ui/components/BaseButton.vue'
 import type { IssuesPageDeps } from '#layers/workspace/app/sections/issues/issues/IssuesPage.deps'
 import {
+  activeStatusCategories,
   issueBoardStatuses,
+  issueStatusCategories,
   type IssueBoardStatus,
 } from '#layers/workspace/app/sections/issues/issues/IssuesPage.deps'
 import AppPage from '#layers/workspace/app/shared/components/AppPage.vue'
@@ -104,6 +108,7 @@ import IssueList from '#layers/workspace/app/shared/components/IssueList/IssueLi
 import PageHeader from '#layers/workspace/app/shared/components/PageHeader/PageHeader.vue'
 import PageHeaderSearch from '#layers/workspace/app/shared/components/PageHeaderSearch.vue'
 import QueryState from '#layers/workspace/app/shared/components/QueryState.vue'
+import type { StatusCategory } from '#layers/workspace/app/shared/components/StatusCategorySelect/StatusCategorySelect.types'
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
 import type { OrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'
 
@@ -119,6 +124,8 @@ const { t } = useI18n({
   en: {
     addIssue: 'Add issue',
     allIssues: 'All issues',
+    completed: 'Done',
+    created: 'Not started',
     done: 'Done',
     emptyHint:
       'An issue is one piece of work — a task, a bug, an idea. It lives in a space, sits in a board column that shows its status, and can be assigned to someone. Add the first one with Add issue, or forward a message to @msgboard_bot in Telegram.',
@@ -127,11 +134,14 @@ const { t } = useI18n({
     loadError: 'Could not load issues',
     loading: 'Loading issues…',
     new: 'New',
+    review: 'In review',
     searchIssues: 'Search issues',
   },
   ru: {
     addIssue: 'Добавить задачу',
     allIssues: 'Все задачи',
+    completed: 'Готово',
+    created: 'Не начато',
     done: 'Готово',
     emptyHint:
       'Задача — это отдельная работа: задача, ошибка или идея. Она находится в пространстве и колонке доски со своим статусом, а также может быть назначена исполнителю. Добавьте первую кнопкой «Добавить задачу» или перешлите сообщение боту @msgboard_bot в Telegram.',
@@ -140,6 +150,7 @@ const { t } = useI18n({
     loadError: 'Не удалось загрузить задачи',
     loading: 'Загрузка задач…',
     new: 'Новая',
+    review: 'На проверке',
     searchIssues: 'Поиск задач',
   },
 })
@@ -151,6 +162,26 @@ const epicStatusOptions: Array<{ label: string; value: IssueBoardStatus }> = [
   { label: t('done'), value: 'Done' },
 ]
 
+const statusCategoryOptions: Array<{ label: string; value: StatusCategory }> = [
+  { label: t('created'), value: 'Created' },
+  { label: t('inProgress'), value: 'InProgress' },
+  { label: t('review'), value: 'Review' },
+  { label: t('completed'), value: 'Completed' },
+]
+
+// No status in the URL means the default (active issues); "any" means no status filter.
+const ANY_STATUS = 'any'
+const readStatusQuery = (value: LocationQuery[string]): StatusCategory[] => {
+  if (value === undefined) {
+    return activeStatusCategories
+  }
+  const values = [value].flat()
+  return issueStatusCategories.filter((category) => values.includes(category))
+}
+const isDefaultStatusSelection = (categories: StatusCategory[]) =>
+  categories.length === activeStatusCategories.length &&
+  activeStatusCategories.every((category) => categories.includes(category))
+
 const request = computed(() => ({
   assigneeIds: readIssueAssigneeQuery(props.routeQuery.assignee),
   attributeQuery: readIssueAttributeQuery(props.routeQuery),
@@ -160,6 +191,7 @@ const request = computed(() => ({
   page: Math.max(1, Number(props.routeQuery.page) || 1),
   search: typeof props.routeQuery.search === 'string' ? props.routeQuery.search : '',
   spaceIds: readIssueSpaceQuery(props.routeQuery.space),
+  statusCategories: readStatusQuery(props.routeQuery.status),
 }))
 
 const { data, message, pending, refresh } = await useApiQuery(
@@ -176,6 +208,7 @@ const filterValue = computed<IssueFiltersValue>(() => ({
   attributes: attributeFilters.value,
   epicStatuses: request.value.epicStatuses,
   spaceIds: request.value.spaceIds,
+  statusCategories: request.value.statusCategories,
 }))
 
 const {
@@ -194,6 +227,7 @@ const {
       page: request.value.page,
       search: request.value.search,
       spaceIds: request.value.spaceIds,
+      statusCategories: request.value.statusCategories,
     }),
   { immediate: false },
 )
@@ -236,6 +270,11 @@ const updateFilters = (value: Required<IssueFiltersValue>) => {
     nextQuery.epicStatus = value.epicStatuses
   } else {
     delete nextQuery.epicStatus
+  }
+  if (isDefaultStatusSelection(value.statusCategories)) {
+    delete nextQuery.status
+  } else {
+    nextQuery.status = value.statusCategories.length ? value.statusCategories : ANY_STATUS
   }
   void props.onUpdateQuery(nextQuery)
 }

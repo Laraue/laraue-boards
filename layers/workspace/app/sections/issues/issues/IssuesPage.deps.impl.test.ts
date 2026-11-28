@@ -14,7 +14,7 @@ test('keeps assignees on initial load and paginated search', async () => {
   const assigneeIds = ['00000000-0000-0000-0000-000000000001']
   const { client, requests } = createTestApiClient(() => ({ data: [], hasNextPage: false }))
   const deps = createIssuesPageDeps(client, catalog)
-  const input = { assigneeIds, epicStatuses: [], page: 2, search: '', spaceIds: [] }
+  const input = { assigneeIds, epicStatuses: [], page: 2, search: '', spaceIds: [], statusCategories: [] }
   await deps.view({ ...input, attributeQuery: {} })
   await deps.searchIssues({ ...input, filters: [] })
   for (const request of requests) {
@@ -78,6 +78,7 @@ test('loads the initial issues page data in one request', async () => {
       page: 1,
       search: '',
       spaceIds: [],
+      statusCategories: [],
     }),
     {
       attributes: [],
@@ -100,6 +101,7 @@ test('maps searched issues', async () => {
       page: 1,
       search: 'search',
       spaceIds: [],
+      statusCategories: [],
     }),
     {
       hasNextPage: true,
@@ -165,6 +167,7 @@ test('maps filters, paging and search to the request body', async () => {
     page: 2,
     search: 'search',
     spaceIds: ['5'],
+    statusCategories: ['Created', 'Review'],
   })
 
   assert.deepEqual(await requests[0]!.json(), {
@@ -178,10 +181,11 @@ test('maps filters, paging and search to the request body', async () => {
     searchString: 'search',
     sorting: { $type: 'property', direction: 'Descending', property: 'CreatedAt' },
     spaceKeys: ['5'],
+    statusCategories: ['Created', 'Review'],
   })
 })
 
-test('omits an empty search and space filter', async () => {
+test('omits an empty search, space and status filter', async () => {
   const { client, requests } = createTestApiClient(response)
 
   await createIssuesPageDeps(client, catalog).searchIssues({
@@ -190,6 +194,7 @@ test('omits an empty search and space filter', async () => {
     page: 1,
     search: '',
     spaceIds: [],
+    statusCategories: [],
   })
 
   assert.deepEqual(await requests[0]!.json(), {

@@ -1,3 +1,5 @@
+import type { StatusCategory } from '#layers/workspace/app/shared/components/StatusCategorySelect/StatusCategorySelect.types'
+
 export type IssueFilterBoardStatus = 'Active' | 'Done' | 'New'
 
 export type IssueFiltersValue = {
@@ -5,6 +7,7 @@ export type IssueFiltersValue = {
   attributes: Record<string, string | string[]>
   epicStatuses?: IssueFilterBoardStatus[]
   spaceIds?: string[]
+  statusCategories?: StatusCategory[]
 }
 
 export type AttributeFilterValues = Record<string, string | string[]>
