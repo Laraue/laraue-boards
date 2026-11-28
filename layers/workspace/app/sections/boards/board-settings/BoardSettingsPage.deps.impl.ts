@@ -56,6 +56,8 @@ export const createBoardSettingsPageDeps = (
           category: status.category,
           color: status.color ?? DEFAULT_COLOR,
           id: String(status.id),
+          // Absent from a backend older than BRD-388: no warning rather than "NaN issues".
+          issueCount: status.issueCount ?? 0,
           name: status.name,
         })),
       isDefault: board.isDefault,

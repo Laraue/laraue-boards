@@ -20,8 +20,8 @@ const board: BoardSettingsPageData = {
   canUpdate: true,
   color: '#4774d4',
   columns: [
-    { category: 'Created', color: '#4774d4', id: '1', name: 'To do' },
-    { category: 'Completed', color: '#d65f63', id: '2', name: 'Done' },
+    { category: 'Created', color: '#4774d4', id: '1', issueCount: 3, name: 'To do' },
+    { category: 'Completed', color: '#d65f63', id: '2', issueCount: 0, name: 'Done' },
   ],
   isDefault: false,
   name: 'Roadmap',
@@ -70,7 +70,7 @@ it('saves the board name edited by the user', async () => {
     attributeSettings: null,
     boardId: '12',
     color: '#4774d4',
-    columns: board.columns,
+    columns: board.columns.map(({ category, color, id, name }) => ({ category, color, id, name })),
     name: 'Planning',
   })
   expect(onSaved).toHaveBeenCalledOnce()
@@ -175,6 +175,64 @@ it('saves own attribute settings of the board with the rest of its settings', as
         overridden: true,
         settings: [{ id: '5', isEnabled: false, showOnCard: false }],
       },
+    }),
+  )
+})
+
+const mountWithSave = async () => {
+  const save = vi.fn<BoardSettingsPageDeps['save']>(async () => {})
+  await mount(
+    {
+      remove: vi.fn<BoardSettingsPageDeps['remove']>(),
+      save,
+      view: vi.fn<BoardSettingsPageDeps['view']>(async () => board),
+    },
+    vi.fn<() => void>(),
+  )
+  return save
+}
+
+it('asks before saving when a removed column has issues, and saves on confirm', async () => {
+  const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true)
+  const save = await mountWithSave()
+
+  await page.getByRole('button', { name: 'Delete column' }).first().click()
+  await page.getByRole('button', { exact: true, name: 'Save' }).click()
+
+  expect(confirm).toHaveBeenCalledWith(
+    'Delete the removed columns? Their 3 issues will be deleted too.',
+  )
+  await vi.waitFor(() =>
+    expect(save).toHaveBeenCalledWith(
+      expect.objectContaining({
+        columns: [{ category: 'Completed', color: '#d65f63', id: '2', name: 'Done' }],
+      }),
+    ),
+  )
+})
+
+it('keeps the board unsaved when the user cancels deleting a column with issues', async () => {
+  vi.spyOn(window, 'confirm').mockReturnValue(false)
+  const save = await mountWithSave()
+
+  await page.getByRole('button', { name: 'Delete column' }).first().click()
+  await page.getByRole('button', { exact: true, name: 'Save' }).click()
+
+  expect(save).not.toHaveBeenCalled()
+  await expect.element(page.getByLabelText('Name', { exact: true }).first()).toBeInTheDocument()
+})
+
+it('saves without asking when the removed column has no issues', async () => {
+  const confirm = vi.spyOn(window, 'confirm')
+  const save = await mountWithSave()
+
+  await page.getByRole('button', { name: 'Delete column' }).nth(1).click()
+  await page.getByRole('button', { exact: true, name: 'Save' }).click()
+
+  expect(confirm).not.toHaveBeenCalled()
+  expect(save).toHaveBeenCalledWith(
+    expect.objectContaining({
+      columns: [{ category: 'Created', color: '#4774d4', id: '1', name: 'To do' }],
     }),
   )
 })

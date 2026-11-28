@@ -113,15 +113,19 @@ const props = defineProps<{
 }>()
 
 const confirm = useConfirm()
-const { t } = useI18n({
+const { t, tp } = useI18n({
   en: {
     attributesFollowOrganization: 'Same as the organization.',
     attributesFollowSpace: 'Same as the space.',
     attributesOwn: 'Changes in the space and the organization don’t apply here.',
     board: 'Board',
     deleteBoard: 'Delete board',
+    deleteColumnsAction: 'Save and delete',
+    deleteColumnsConfirm: 'Delete the removed columns?',
+    deleteColumnsDescription: 'Their {issues} will be deleted too.',
     deleteConfirm: 'Delete this board?',
     deleteDescription: 'Deletes the board for every member. This cannot be undone.',
+    issues: 'issue | issues',
     loadError: 'Could not load board',
     loading: 'Loading board…',
     save: 'Save',
@@ -133,8 +137,12 @@ const { t } = useI18n({
     attributesOwn: 'Изменения в пространстве и организации сюда не доходят.',
     board: 'Доска',
     deleteBoard: 'Удалить доску',
+    deleteColumnsAction: 'Сохранить и удалить',
+    deleteColumnsConfirm: 'Удалить убранные колонки?',
+    deleteColumnsDescription: 'Задачи в них тоже удалятся: {issues}.',
     deleteConfirm: 'Удалить эту доску?',
     deleteDescription: 'Удаляет доску для всех участников. Отменить нельзя.',
+    issues: 'задача | задачи | задач',
     loadError: 'Не удалось загрузить доску',
     loading: 'Загрузка доски…',
     save: 'Сохранить',
@@ -183,7 +191,30 @@ const {
   pending: removing,
 } = useApiAction(props.deps.remove)
 
+// Saving deletes the issues of every saved column left out, so ask first when there are any.
+const confirmColumnsRemoval = async (
+  page: BoardSettingsPageData,
+  input: BoardSettingsFormInput,
+): Promise<boolean> => {
+  const keptIds = new Set(input.columns.map((column) => column.id))
+  const issueCount = page.columns
+    .filter((column) => !keptIds.has(column.id))
+    .reduce((sum, column) => sum + column.issueCount, 0)
+  return (
+    issueCount === 0 ||
+    confirm({
+      action: t('deleteColumnsAction'),
+      danger: true,
+      description: t('deleteColumnsDescription', { issues: tp('issues', issueCount) }),
+      title: t('deleteColumnsConfirm'),
+    })
+  )
+}
+
 const save = async (page: BoardSettingsPageData, input: BoardSettingsFormInput): Promise<void> => {
+  if (!(await confirmColumnsRemoval(page, input))) {
+    return
+  }
   const saved = await saveSettings({
     // The backlog always follows its space.
     attributeSettings: page.isDefault
