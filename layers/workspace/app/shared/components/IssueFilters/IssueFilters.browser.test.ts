@@ -154,3 +154,26 @@ it('highlights the trigger when only board statuses are selected and clears it o
   expect(getComputedStyle(trigger()).color).toBe(originalColor)
   expect(getComputedStyle(trigger()).backgroundColor).toBe(originalBackground)
 })
+
+it('toggles issue status categories and counts them as active filters', async () => {
+  await mount()
+  await currentWrapper!.setProps({
+    modelValue: { attributes: {}, spaceIds: [], statusCategories: ['Created'] },
+    statusCategories: [
+      { label: 'Not started', value: 'Created' },
+      { label: 'Done', value: 'Completed' },
+    ],
+  })
+
+  expect(trigger().getAttribute('aria-label')).toBe('Filters (1)')
+  await page.getByRole('button', { name: /^Filters/ }).click()
+  await page.getByRole('button', { name: /Issue status/ }).click()
+  await page.getByRole('checkbox', { name: 'Done' }).click()
+  expect(currentWrapper!.emitted('update:modelValue')?.at(-1)).toEqual([
+    { attributes: {}, spaceIds: [], statusCategories: ['Created', 'Completed'] },
+  ])
+  await page.getByRole('button', { name: 'Clear all' }).click()
+  expect(currentWrapper!.emitted('update:modelValue')?.at(-1)).toEqual([
+    { attributes: {}, spaceIds: [], statusCategories: [] },
+  ])
+})

@@ -170,3 +170,44 @@ it('reloads the issues when the failed request is retried', async () => {
 
   await expect.element(page.getByText('First issue')).toBeInTheDocument()
 })
+
+it('shows only active issues when the route names no status', async () => {
+  const view = vi.fn<IssuesPageDeps['view']>(async () => pageData)
+
+  await mount(createDeps({ view }))
+
+  expect(view).toHaveBeenCalledWith(
+    expect.objectContaining({ statusCategories: ['Created', 'InProgress', 'Review'] }),
+  )
+  await page.getByRole('button', { name: 'Filters (3)' }).click()
+  await page.getByRole('button', { name: /Issue status/ }).click()
+  await expect.element(page.getByRole('checkbox', { name: 'Not started' })).toBeChecked()
+  await expect.element(page.getByRole('checkbox', { name: 'In review' })).toBeChecked()
+  await expect.element(page.getByRole('checkbox', { name: 'Done' })).not.toBeChecked()
+})
+
+it('shows issues in every status when the route says any status', async () => {
+  const view = vi.fn<IssuesPageDeps['view']>(async () => pageData)
+
+  await mount(createDeps({ view }), vi.fn<(query: LocationQueryRaw) => void>(), { status: 'any' })
+
+  expect(view).toHaveBeenCalledWith(expect.objectContaining({ statusCategories: [] }))
+})
+
+it('keeps the cleared status filter in the route and drops the default one', async () => {
+  const onUpdateQuery = vi.fn<(query: LocationQueryRaw) => void>()
+
+  await mount(createDeps(), onUpdateQuery)
+  await page.getByRole('button', { name: 'Filters (3)' }).click()
+  await page.getByRole('button', { name: 'Clear all' }).click()
+  expect(onUpdateQuery).toHaveBeenLastCalledWith({ status: 'any' })
+
+  await currentWrapper!.setProps({ routeQuery: { status: 'any' } })
+  await page.getByRole('button', { name: /Issue status/ }).click()
+  await page.getByRole('checkbox', { name: 'Done' }).click()
+  expect(onUpdateQuery).toHaveBeenLastCalledWith({ status: ['Completed'] })
+
+  await currentWrapper!.setProps({ routeQuery: { status: ['Created', 'InProgress'] } })
+  await page.getByRole('checkbox', { name: 'In review' }).click()
+  expect(onUpdateQuery).toHaveBeenLastCalledWith({})
+})
