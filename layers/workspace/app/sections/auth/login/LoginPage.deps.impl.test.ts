@@ -23,6 +23,34 @@ test('sends no language when the browser reports none', async () => {
   assert.deepEqual(await requests[0]!.json(), { code: 'google-code', languageCode: null })
 })
 
+test('signs in with an email and a password', async () => {
+  const { client, requests } = createTestApiClient(() => new Response('token'))
+
+  assert.equal(
+    await createLoginPageDeps(client, () => null).loginViaPassword({
+      email: 'review@laraue.com',
+      password: 'review-password',
+    }),
+    true,
+  )
+  assert.deepEqual(await requests[0]!.json(), {
+    email: 'review@laraue.com',
+    password: 'review-password',
+  })
+})
+
+test('resolves false when the email or password is wrong', async () => {
+  const { client } = createTestApiClient(() => new Response(null, { status: 401 }))
+
+  assert.equal(
+    await createLoginPageDeps(client, () => null).loginViaPassword({
+      email: 'review@laraue.com',
+      password: 'wrong-password',
+    }),
+    false,
+  )
+})
+
 test('sends Telegram mini app data', async () => {
   const { client, requests } = createTestApiClient(() => new Response('user-token'))
 

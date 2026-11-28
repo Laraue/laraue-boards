@@ -31,6 +31,11 @@
           :disabled="submitting"
           :on-sign-in="loginGoogle" />
       </div>
+      <PasswordSignInForm
+        v-if="passwordSignIn"
+        :disabled="submitting"
+        :loading="passwordSubmitting"
+        :on-sign-in="loginPassword" />
       <p class="privacy-note">
         {{ t('privacyBefore') }}
         <a
@@ -46,11 +51,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
 import { useHead } from '#app'
 import { laraueWebsiteUrl } from '#layers/core/app/constants/links'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
+import PasswordSignInForm from '#layers/workspace/app/sections/auth/login/components/PasswordSignInForm/PasswordSignInForm.vue'
 import type { LoginPageDeps } from '#layers/workspace/app/sections/auth/login/LoginPage.deps'
 import GoogleSignInButton from '#layers/workspace/app/sections/auth/shared/components/GoogleSignInButton/GoogleSignInButton.vue'
 import type { TelegramUser } from '#layers/workspace/app/sections/auth/shared/components/TelegramSignInButton/TelegramSignInButton.types'
@@ -61,6 +67,8 @@ const props = defineProps<{
   deps: LoginPageDeps
   googleClientId: string
   onLoggedIn: () => Promise<void> | void
+  // The email/password form for app review accounts (BRD-383), shown only on /login?email-login=true.
+  passwordSignIn?: boolean
   telegramBotId: string
 }>()
 
@@ -68,6 +76,7 @@ const { locale, t } = useI18n({
   en: {
     continueWithTelegram: 'Use your Telegram account to continue.',
     continueWithTelegramOrGoogle: 'Use your Telegram or Google account to continue.',
+    invalidEmailOrPassword: 'Invalid email or password.',
     privacyAfter: 'and accept its terms.',
     privacyBefore: 'By logging in, you confirm that you have read the',
     privacyPolicy: 'Privacy policy',
@@ -78,6 +87,7 @@ const { locale, t } = useI18n({
   ru: {
     continueWithTelegram: 'Используйте аккаунт Telegram, чтобы продолжить.',
     continueWithTelegramOrGoogle: 'Используйте аккаунт Telegram или Google, чтобы продолжить.',
+    invalidEmailOrPassword: 'Неверный email или пароль.',
     privacyAfter: 'и принимаете её условия.',
     privacyBefore: 'Входя в приложение, вы подтверждаете, что ознакомились с',
     privacyPolicy: 'Политикой конфиденциальности',
@@ -116,16 +126,46 @@ const {
   pending: googleSubmitting,
 } = useApiAction(props.deps.loginViaGoogle)
 
+const {
+  execute: loginViaPassword,
+  message: passwordMessage,
+  pending: passwordSubmitting,
+} = useApiAction(props.deps.loginViaPassword)
+
+const passwordRejected = ref(false)
+
 const submitting = computed(
-  () => miniAppSubmitting.value || widgetSubmitting.value || googleSubmitting.value,
+  () =>
+    miniAppSubmitting.value ||
+    widgetSubmitting.value ||
+    googleSubmitting.value ||
+    passwordSubmitting.value,
 )
-const message = computed(() => miniAppMessage.value || widgetMessage.value || googleMessage.value)
+const message = computed(
+  () =>
+    miniAppMessage.value ||
+    widgetMessage.value ||
+    googleMessage.value ||
+    passwordMessage.value ||
+    (passwordRejected.value ? t('invalidEmailOrPassword') : undefined),
+)
 
 const loginWidget = async (input: TelegramUser): Promise<void> => {
   if (submitting.value) {
     return
   }
   if (await loginViaTelegramWidget(input)) {
+    await props.onLoggedIn()
+  }
+}
+
+const loginPassword = async (input: { email: string; password: string }): Promise<void> => {
+  if (submitting.value) {
+    return
+  }
+  const result = await loginViaPassword(input)
+  passwordRejected.value = result?.value === false
+  if (result?.value) {
     await props.onLoggedIn()
   }
 }

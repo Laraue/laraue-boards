@@ -3211,6 +3211,49 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/user/auth-via-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PasswordAuthRequest"];
+                    "text/json": components["schemas"]["PasswordAuthRequest"];
+                    "application/*+json": components["schemas"]["PasswordAuthRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": string;
+                        "application/json": string;
+                        "text/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/spaces": {
         parameters: {
             query?: never;
@@ -4530,6 +4573,8 @@ export interface components {
             category: components["schemas"]["StatusCategory"];
         };
         EpicColumnDto: {
+            /** Format: int32 */
+            issueCount: number;
             /** Format: int64 */
             id: number;
             name: string;
@@ -4537,8 +4582,6 @@ export interface components {
             /** Format: int32 */
             sortOrder: number;
             category: components["schemas"]["StatusCategory"];
-            /** Format: int32 */
-            issueCount: number;
         };
         EpicDto: {
             name: string;
@@ -5051,6 +5094,10 @@ export interface components {
             page?: number;
             /** Format: int32 */
             perPage?: number;
+        };
+        PasswordAuthRequest: {
+            email: string;
+            password: string;
         };
         PermittableSpace: {
             key: string;
