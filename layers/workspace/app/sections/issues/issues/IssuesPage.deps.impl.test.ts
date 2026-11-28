@@ -14,7 +14,14 @@ test('keeps assignees on initial load and paginated search', async () => {
   const assigneeIds = ['00000000-0000-0000-0000-000000000001']
   const { client, requests } = createTestApiClient(() => ({ data: [], hasNextPage: false }))
   const deps = createIssuesPageDeps(client, catalog)
-  const input = { assigneeIds, epicStatuses: [], page: 2, search: '', spaceIds: [], statusCategories: [] }
+  const input = {
+    assigneeIds,
+    epicStatuses: [],
+    page: 2,
+    search: '',
+    spaceIds: [],
+    statusCategories: [],
+  }
   await deps.view({ ...input, attributeQuery: {} })
   await deps.searchIssues({ ...input, filters: [] })
   for (const request of requests) {

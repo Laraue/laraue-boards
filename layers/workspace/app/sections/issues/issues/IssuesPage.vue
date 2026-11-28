@@ -171,7 +171,7 @@ const statusCategoryOptions: Array<{ label: string; value: StatusCategory }> = [
 
 // No status in the URL means the default (active issues); "any" means no status filter.
 const ANY_STATUS = 'any'
-const readStatusQuery = (value: LocationQuery[string]): StatusCategory[] => {
+const readStatusQuery = (value: LocationQuery[string] | undefined): StatusCategory[] => {
   if (value === undefined) {
     return activeStatusCategories
   }

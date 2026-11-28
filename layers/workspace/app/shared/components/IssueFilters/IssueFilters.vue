@@ -1,6 +1,12 @@
 <template>
   <FilterMenu
-    v-if="assigneeSelect || attributes.length || spaces.length || epicStatuses.length || statusCategories.length"
+    v-if="
+      assigneeSelect ||
+      attributes.length ||
+      spaces.length ||
+      epicStatuses.length ||
+      statusCategories.length
+    "
     :active-count="activeCount"
     :items="filterItems"
     :label="t('issueFilters')"
