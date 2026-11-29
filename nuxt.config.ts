@@ -122,7 +122,6 @@ export default defineNuxtConfig({
       retroHubUrl: '',
       // Nuxt parses a numeric env value into a number, so read it with String(...).
       telegramBotId: '',
-      testUserToken: '',
     },
   },
 })

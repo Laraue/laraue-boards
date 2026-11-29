@@ -1,8 +1,17 @@
-import { assert, test } from 'vitest'
+import { afterEach, assert, test, vi } from 'vitest'
 
 import { createTestApiClient } from '#infrastructure/api/testApiClient'
+import { loadTelegramMiniAppData } from '#layers/workspace/app/shared/utils/loadTelegramMiniAppData'
 
 import { createJoinOrganizationPageDeps } from './JoinOrganizationPage.deps.impl'
+
+vi.mock('#layers/workspace/app/shared/utils/loadTelegramMiniAppData', () => ({
+  loadTelegramMiniAppData: vi.fn<typeof loadTelegramMiniAppData>(),
+}))
+
+afterEach(() => {
+  vi.resetAllMocks()
+})
 
 test('asks a signed-out visitor to sign in instead of failing', async () => {
   const { client } = createTestApiClient(() => new Response(null, { status: 401 }))
@@ -25,10 +34,11 @@ test('exchanges a Google code using the browser language', async () => {
 })
 
 test('uses init data for invitation sign-in', async () => {
+  vi.mocked(loadTelegramMiniAppData).mockResolvedValue('init-data')
   const { client, requests } = createTestApiClient(() => new Response('token'))
 
   assert.equal(
-    await createJoinOrganizationPageDeps(client, () => null, 'init-data').loginViaTelegramMiniApp(),
+    await createJoinOrganizationPageDeps(client, () => null).loginViaTelegramMiniApp(),
     true,
   )
   assert.deepEqual(await requests[0]!.json(), { initData: 'init-data' })
@@ -50,7 +60,8 @@ test('sends the first page and the referring site as they were with every sign-i
     landingUrl: 'https://boards.laraue.com/?ref=producthunt',
     referrer: 'https://t.me/',
   }
-  const deps = createJoinOrganizationPageDeps(client, () => signUpSourceUrls, 'init-data')
+  vi.mocked(loadTelegramMiniAppData).mockResolvedValue('init-data')
+  const deps = createJoinOrganizationPageDeps(client, () => signUpSourceUrls)
 
   await deps.loginViaGoogle({ code: 'code' })
   await deps.loginViaTelegramMiniApp()

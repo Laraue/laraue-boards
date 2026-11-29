@@ -23,11 +23,7 @@ const route = useRoute('join-code')
 const config = useRuntimeConfig()
 const code = computed(() => String(route.params.code))
 const client = useApiClient({})
-const deps = createJoinOrganizationPageDeps(
-  client,
-  readSignUpSourceUrls,
-  import.meta.dev ? config.public.testUserToken : undefined,
-)
+const deps = createJoinOrganizationPageDeps(client, readSignUpSourceUrls)
 
 const onJoined = async (): Promise<void> => {
   clearNuxtData()

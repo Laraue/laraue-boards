@@ -19,11 +19,7 @@ definePageMeta({ layout: 'public' })
 const config = useRuntimeConfig()
 const route = useRoute()
 const client = useApiClient({})
-const deps = createLoginPageDeps(
-  client,
-  readSignUpSourceUrls,
-  import.meta.dev ? config.public.testUserToken : undefined,
-)
+const deps = createLoginPageDeps(client, readSignUpSourceUrls)
 const onLoggedIn = async (): Promise<void> => {
   const { redirect } = route.query
 
