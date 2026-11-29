@@ -35,33 +35,65 @@ afterEach(async () => {
   currentWrapper = undefined
 })
 
-it('finishes empty by default, showing no demo fields', async () => {
+it('adds the example issues to the backlog of the given space by default, with the fields folded away', async () => {
   const deps = createDeps()
   const onCompleted = vi.fn<() => void>()
   await mount(deps, onCompleted)
 
   await expect
-    .element(dialog().getByRole('button', { name: 'No data' }))
+    .element(dialog().getByRole('button', { name: /Add example issues/ }))
     .toHaveAttribute('aria-pressed', 'true')
-  await expect.element(dialog().getByLabelText('Board name')).not.toBeInTheDocument()
+  await expect
+    .element(dialog().getByRole('button', { name: /Add example issues/ }))
+    .toHaveTextContent('5 issues in the backlog of Marketing')
+  await expect
+    .element(dialog().getByRole('button', { exact: true, name: 'Backlog' }))
+    .not.toBeInTheDocument()
+  await dialog().getByRole('button', { name: 'Finish' }).click()
+
+  const input = vi.mocked(deps.addDemoData).mock.calls[0]![0]
+  expect(input).toEqual(expect.objectContaining({ spaceKey: 'MAR', target: 'backlog' }))
+  expect(input.issues).toHaveLength(5)
+  expect(deps.complete).toHaveBeenCalledWith({ demoDataAdded: true })
+  expect(onCompleted).toHaveBeenCalledTimes(1)
+})
+
+it('finishes empty when chosen, hiding the customize link', async () => {
+  const deps = createDeps()
+  await mount(deps)
+
+  await dialog()
+    .getByRole('button', { name: /Start empty/ })
+    .click()
+  await expect.element(dialog().getByRole('button', { name: 'Customize' })).not.toBeInTheDocument()
   await dialog().getByRole('button', { name: 'Finish' }).click()
 
   expect(deps.addDemoData).not.toHaveBeenCalled()
   expect(deps.complete).toHaveBeenCalledWith({ demoDataAdded: false })
-  expect(onCompleted).toHaveBeenCalledTimes(1)
 })
 
-it('adds the demo issues to a new board in the given space', async () => {
+it('adds only the issues left in the list, to a new board with the statuses', async () => {
   const deps = createDeps()
   await mount(deps)
 
-  await dialog().getByRole('button', { name: 'Add demo data' }).click()
+  await dialog().getByRole('button', { name: 'Customize' }).click()
+  await expect
+    .element(dialog().getByRole('button', { name: 'Customize' }))
+    .toHaveAttribute('aria-expanded', 'true')
+  await expect.element(dialog().getByLabelText('Board name')).not.toBeInTheDocument()
+  await dialog().getByRole('button', { name: 'New board' }).click()
+  await dialog().getByRole('button', { name: 'Delete issue' }).first().click()
+  await expect
+    .element(dialog().getByRole('button', { name: /Add example issues/ }))
+    .toHaveTextContent(
+      'A “Getting started” board with the columns To Do → In Progress → Review → Done and 4 issues',
+    )
   await dialog().getByRole('button', { name: 'Finish' }).click()
 
-  expect(deps.addDemoData).toHaveBeenCalledWith(
+  const input = vi.mocked(deps.addDemoData).mock.calls[0]![0]
+  expect(input).toEqual(
     expect.objectContaining({
       boardName: 'Getting started',
-      spaceKey: 'MAR',
       statuses: [
         { category: 'Created', name: 'To Do' },
         { category: 'InProgress', name: 'In Progress' },
@@ -71,20 +103,44 @@ it('adds the demo issues to a new board in the given space', async () => {
       target: 'board',
     }),
   )
-  expect(vi.mocked(deps.addDemoData).mock.calls[0]![0].issues).toHaveLength(5)
-  expect(deps.complete).toHaveBeenCalledWith({ demoDataAdded: true })
+  expect(input.issues).toHaveLength(4)
 })
 
-it('adds only the issues left in the list, to the backlog', async () => {
+it('shows no space choice when the organization has one space', async () => {
+  const deps = createDeps()
+  currentWrapper = await mountSuspended(SetupDemoDataDialog, {
+    attachTo: document.body,
+    props: {
+      defaultSpaceKey: 'DEV',
+      deps,
+      onCompleted: vi.fn<() => void>(),
+      spaces: [{ key: 'DEV', name: 'Development' }],
+    },
+    route: '/organizations/acme-ab12/issues',
+  })
+
+  await dialog().getByRole('button', { name: 'Customize' }).click()
+  await expect.element(dialog().getByRole('button', { name: 'New board' })).toBeInTheDocument()
+  await expect.element(dialog().getByLabelText('Space')).not.toBeInTheDocument()
+  await dialog().getByRole('button', { name: 'Finish' }).click()
+
+  expect(vi.mocked(deps.addDemoData).mock.calls[0]![0].spaceKey).toBe('DEV')
+})
+
+it('teaches moving issues onto a board in the backlog, and dragging between columns on a board', async () => {
   const deps = createDeps()
   await mount(deps)
 
-  await dialog().getByRole('button', { name: 'Add demo data' }).click()
-  await dialog().getByRole('button', { name: 'Backlog' }).click()
-  await dialog().getByRole('button', { name: 'Delete issue' }).first().click()
-  await dialog().getByRole('button', { name: 'Finish' }).click()
-
-  const input = vi.mocked(deps.addDemoData).mock.calls[0]![0]
-  expect(input.target).toBe('backlog')
-  expect(input.issues).toHaveLength(4)
+  await dialog().getByRole('button', { name: 'Customize' }).click()
+  const titles = dialog().getByRole('textbox', { name: 'Issue title' })
+  await expect
+    .element(titles.nth(1))
+    .toHaveValue('Create a board, then move issues onto it from the backlog')
+  await dialog().getByRole('button', { name: 'New board' }).click()
+  await expect
+    .element(titles.nth(1))
+    .toHaveValue('Drag an issue to another column to change its status')
+  await titles.nth(1).fill('My own issue')
+  await dialog().getByRole('button', { exact: true, name: 'Backlog' }).click()
+  await expect.element(titles.nth(1)).toHaveValue('My own issue')
 })
