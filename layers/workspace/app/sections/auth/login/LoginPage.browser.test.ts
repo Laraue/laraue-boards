@@ -19,10 +19,15 @@ const telegramSignInButtonDeps = (user?: TelegramUser): TelegramSignInButtonDeps
   loadTelegramSignIn: async () => ({ open: async () => user }),
 })
 
-const mount = async (deps: LoginPageDeps, onLoggedIn: () => void, googleClientId = '') => {
+const mount = async (
+  deps: LoginPageDeps,
+  onLoggedIn: () => void,
+  googleClientId = '',
+  passwordSignIn = false,
+) => {
   currentWrapper = await mountSuspended(LoginPage, {
     attachTo: document.body,
-    props: { deps, googleClientId, onLoggedIn, telegramBotId: '123456' },
+    props: { deps, googleClientId, onLoggedIn, passwordSignIn, telegramBotId: '123456' },
     route: '/login',
   })
 }
@@ -39,6 +44,7 @@ it('continues automatically after a Telegram mini app sign-in', async () => {
     {
       googleSignInButton: googleSignInButtonDeps(),
       loginViaGoogle: vi.fn<LoginPageDeps['loginViaGoogle']>(),
+      loginViaPassword: vi.fn<LoginPageDeps['loginViaPassword']>(),
       loginViaTelegramMiniApp: vi.fn<LoginPageDeps['loginViaTelegramMiniApp']>(async () => true),
       loginViaTelegramWidget: vi.fn<LoginPageDeps['loginViaTelegramWidget']>(),
       telegramSignInButton: telegramSignInButtonDeps(),
@@ -58,6 +64,7 @@ it('sends the user returned by the Telegram widget', async () => {
     {
       googleSignInButton: googleSignInButtonDeps(),
       loginViaGoogle: vi.fn<LoginPageDeps['loginViaGoogle']>(),
+      loginViaPassword: vi.fn<LoginPageDeps['loginViaPassword']>(),
       loginViaTelegramMiniApp: vi.fn<LoginPageDeps['loginViaTelegramMiniApp']>(async () => false),
       loginViaTelegramWidget,
       telegramSignInButton: telegramSignInButtonDeps(user),
@@ -78,6 +85,7 @@ it('signs in with the authorization code returned by Google', async () => {
     {
       googleSignInButton: googleSignInButtonDeps(),
       loginViaGoogle,
+      loginViaPassword: vi.fn<LoginPageDeps['loginViaPassword']>(),
       loginViaTelegramMiniApp: vi.fn<LoginPageDeps['loginViaTelegramMiniApp']>(async () => false),
       loginViaTelegramWidget: vi.fn<LoginPageDeps['loginViaTelegramWidget']>(),
       telegramSignInButton: telegramSignInButtonDeps(),
@@ -101,6 +109,7 @@ it('links the privacy policy under the sign-in buttons', async () => {
     {
       googleSignInButton: googleSignInButtonDeps(),
       loginViaGoogle: vi.fn<LoginPageDeps['loginViaGoogle']>(),
+      loginViaPassword: vi.fn<LoginPageDeps['loginViaPassword']>(),
       loginViaTelegramMiniApp: vi.fn<LoginPageDeps['loginViaTelegramMiniApp']>(async () => false),
       loginViaTelegramWidget: vi.fn<LoginPageDeps['loginViaTelegramWidget']>(),
       telegramSignInButton: telegramSignInButtonDeps(),
@@ -114,4 +123,57 @@ it('links the privacy policy under the sign-in buttons', async () => {
   await expect
     .element(page.getByRole('link', { name: 'Privacy policy' }))
     .toHaveAttribute('href', 'https://laraue.com/privacy')
+})
+
+const passwordDeps = (loginViaPassword: LoginPageDeps['loginViaPassword']): LoginPageDeps => ({
+  googleSignInButton: googleSignInButtonDeps(),
+  loginViaGoogle: vi.fn<LoginPageDeps['loginViaGoogle']>(),
+  loginViaPassword,
+  loginViaTelegramMiniApp: vi.fn<LoginPageDeps['loginViaTelegramMiniApp']>(async () => false),
+  loginViaTelegramWidget: vi.fn<LoginPageDeps['loginViaTelegramWidget']>(),
+  telegramSignInButton: telegramSignInButtonDeps(),
+})
+
+const fillPasswordForm = async (password: string) => {
+  await page.getByLabelText('Email').fill(' review@laraue.com ')
+  await page.getByLabelText('Password').fill(password)
+  await page.getByRole('button', { name: 'Sign in' }).click()
+}
+
+it('hides the email and password form on the normal login page', async () => {
+  await mount(passwordDeps(vi.fn<LoginPageDeps['loginViaPassword']>()), vi.fn<() => void>())
+
+  await expect.element(page.getByRole('button', { name: 'Continue with Telegram' })).toBeVisible()
+  await expect.element(page.getByLabelText('Password')).not.toBeInTheDocument()
+})
+
+it('signs a review account in with its email and password', async () => {
+  const loginViaPassword = vi.fn<LoginPageDeps['loginViaPassword']>(async () => true)
+  const onLoggedIn = vi.fn<() => void>()
+
+  await mount(passwordDeps(loginViaPassword), onLoggedIn, '', true)
+  await fillPasswordForm('review-password')
+
+  await vi.waitFor(() =>
+    expect(loginViaPassword).toHaveBeenCalledWith({
+      email: 'review@laraue.com',
+      password: 'review-password',
+    }),
+  )
+  expect(onLoggedIn).toHaveBeenCalledOnce()
+})
+
+it('says the email or password is wrong when the API rejects them', async () => {
+  const onLoggedIn = vi.fn<() => void>()
+
+  await mount(
+    passwordDeps(vi.fn<LoginPageDeps['loginViaPassword']>(async () => false)),
+    onLoggedIn,
+    '',
+    true,
+  )
+  await fillPasswordForm('wrong-password')
+
+  await expect.element(page.getByText('Invalid email or password.')).toBeVisible()
+  expect(onLoggedIn).not.toHaveBeenCalled()
 })

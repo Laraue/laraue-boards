@@ -3,6 +3,7 @@
     :deps="deps"
     :google-client-id="config.public.googleClientId"
     :on-logged-in="onLoggedIn"
+    :password-sign-in="route.query['email-login'] === 'true'"
     :telegram-bot-id="String(config.public.telegramBotId)" />
 </template>
 

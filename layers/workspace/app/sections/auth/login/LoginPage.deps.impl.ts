@@ -1,5 +1,5 @@
 import type { ApiClient } from '#infrastructure/api/client'
-import { request } from '#infrastructure/api/request'
+import { isApiError, request } from '#infrastructure/api/request'
 import type { SignUpSourceUrls } from '#layers/core/app/analytics/signUpSourceUrls/signUpSourceUrls'
 import { createGoogleSignInButtonDeps } from '#layers/workspace/app/sections/auth/shared/components/GoogleSignInButton/GoogleSignInButton.deps.impl'
 import { createTelegramSignInButtonDeps } from '#layers/workspace/app/sections/auth/shared/components/TelegramSignInButton/TelegramSignInButton.deps.impl'
@@ -27,6 +27,24 @@ export const createLoginPageDeps = (
         parseAs: 'text',
       }),
     )
+  },
+
+  loginViaPassword: async ({ email, password }) => {
+    try {
+      await request(
+        client.POST('/api/user/auth-via-password', {
+          body: { email, password },
+          parseAs: 'text',
+        }),
+      )
+      return true
+    } catch (error) {
+      // The API answers a wrong email and a wrong password alike.
+      if (isApiError(error, 401)) {
+        return false
+      }
+      throw error
+    }
   },
 
   loginViaTelegramMiniApp: async () => {
