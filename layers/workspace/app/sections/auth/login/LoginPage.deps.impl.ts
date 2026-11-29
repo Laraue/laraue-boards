@@ -10,7 +10,6 @@ import type { LoginPageDeps } from './LoginPage.deps'
 export const createLoginPageDeps = (
   client: ApiClient,
   readSignUpSourceUrls: () => null | SignUpSourceUrls,
-  testInitData?: string,
 ): LoginPageDeps => ({
   googleSignInButton: createGoogleSignInButtonDeps(),
 
@@ -48,7 +47,7 @@ export const createLoginPageDeps = (
   },
 
   loginViaTelegramMiniApp: async () => {
-    const initData = (await loadTelegramMiniAppData()) || testInitData
+    const initData = await loadTelegramMiniAppData()
     if (!initData) {
       return false
     }

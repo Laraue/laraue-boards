@@ -22,7 +22,6 @@ NUXT_PUBLIC_BOARDS_API_BASE_URL=http://localhost:5200
 NUXT_PUBLIC_RETRO_API_BASE_URL=http://localhost:5201
 NUXT_PUBLIC_TELEGRAM_BOT_ID=
 NUXT_PUBLIC_GOOGLE_CLIENT_ID=
-NUXT_PUBLIC_TEST_USER_TOKEN=
 ```
 
 The browser calls the backend directly. The API base URL must therefore be the backend origin
@@ -38,18 +37,11 @@ The frontend is available at `http://localhost:3000`.
 
 ## Authorization
 
-### Local development with test Mini App data
+### Local development
 
-For local development, set `NUXT_PUBLIC_TEST_USER_TOKEN` to valid Telegram Mini App `initData` for a
-test user:
-
-```env
-NUXT_PUBLIC_TEST_USER_TOKEN=<telegram-mini-app-init-data>
-```
-
-Despite its name, this value is not a bearer token. In development mode the frontend sends it to the
-backend Mini App authentication endpoint and stores the bearer token returned by the backend. See
-the backend repository for how to obtain valid test `initData`.
+Sign in locally with a demo account: add `{ "Email": ..., "Password": ... }` to the backend's
+`DemoAccounts:Accounts` and open `/login?email-login=true`. Google sign-in works locally too, see
+[Authorization through Google](#authorization-through-google).
 
 ### Authorization through a real Telegram Mini App
 
@@ -93,11 +85,10 @@ Allow the frontend URL in the backend development CORS configuration. For exampl
 }
 ```
 
-Point the frontend directly to the backend tunnel and clear the test `initData`:
+Point the frontend directly to the backend tunnel:
 
 ```env
 NUXT_PUBLIC_BOARDS_API_BASE_URL=https://<backend-tunnel>.ngrok-free.app
-NUXT_PUBLIC_TEST_USER_TOKEN=
 ```
 
 Restart the frontend after changing `.env`.
@@ -127,8 +118,7 @@ Remove them after debugging.
 
 1. Start the frontend and backend ngrok tunnels as described above.
 2. Allow the frontend tunnel URL in backend CORS.
-3. Set `NUXT_PUBLIC_BOARDS_API_BASE_URL` to the backend tunnel URL and clear
-   `NUXT_PUBLIC_TEST_USER_TOKEN`.
+3. Set `NUXT_PUBLIC_BOARDS_API_BASE_URL` to the backend tunnel URL.
 4. Send `/setdomain` to @BotFather, select the bot, and send the frontend tunnel hostname without
    the protocol, for example `<frontend-tunnel>.ngrok-free.app`.
 5. Set the bot's numeric id - the part of its token before `:` - in `.env`. The sign-in page draws

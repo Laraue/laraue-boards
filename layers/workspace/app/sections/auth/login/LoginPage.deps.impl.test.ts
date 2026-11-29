@@ -1,8 +1,17 @@
-import { assert, test } from 'vitest'
+import { afterEach, assert, test, vi } from 'vitest'
 
 import { createTestApiClient } from '#infrastructure/api/testApiClient'
+import { loadTelegramMiniAppData } from '#layers/workspace/app/shared/utils/loadTelegramMiniAppData'
 
 import { createLoginPageDeps } from './LoginPage.deps.impl'
+
+vi.mock('#layers/workspace/app/shared/utils/loadTelegramMiniAppData', () => ({
+  loadTelegramMiniAppData: vi.fn<typeof loadTelegramMiniAppData>(),
+}))
+
+afterEach(() => {
+  vi.resetAllMocks()
+})
 
 test('sends the Google code with the two-letter browser language', async () => {
   const { client, requests } = createTestApiClient(() => new Response('token'))
@@ -52,12 +61,10 @@ test('resolves false when the email or password is wrong', async () => {
 })
 
 test('sends Telegram mini app data', async () => {
+  vi.mocked(loadTelegramMiniAppData).mockResolvedValue('init-data')
   const { client, requests } = createTestApiClient(() => new Response('user-token'))
 
-  assert.equal(
-    await createLoginPageDeps(client, () => null, 'init-data').loginViaTelegramMiniApp(),
-    true,
-  )
+  assert.equal(await createLoginPageDeps(client, () => null).loginViaTelegramMiniApp(), true)
   assert.deepEqual(await requests[0]!.json(), { initData: 'init-data' })
 })
 
@@ -74,7 +81,8 @@ test('sends the first page and the referring site as they were with every sign-i
     landingUrl: 'https://boards.laraue.com/?ref=producthunt',
     referrer: 'https://t.me/',
   }
-  const deps = createLoginPageDeps(client, () => signUpSourceUrls, 'init-data')
+  vi.mocked(loadTelegramMiniAppData).mockResolvedValue('init-data')
+  const deps = createLoginPageDeps(client, () => signUpSourceUrls)
 
   await deps.loginViaGoogle({ code: 'code' })
   await deps.loginViaTelegramMiniApp()

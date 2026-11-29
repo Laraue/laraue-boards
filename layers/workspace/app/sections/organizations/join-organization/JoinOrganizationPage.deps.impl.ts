@@ -10,7 +10,6 @@ import type { JoinOrganizationPageDeps } from './JoinOrganizationPage.deps'
 export const createJoinOrganizationPageDeps = (
   client: ApiClient,
   readSignUpSourceUrls: () => null | SignUpSourceUrls,
-  testInitData?: string,
 ): JoinOrganizationPageDeps => ({
   googleSignInButton: createGoogleSignInButtonDeps(),
 
@@ -48,7 +47,7 @@ export const createJoinOrganizationPageDeps = (
   },
 
   loginViaTelegramMiniApp: async () => {
-    const initData = (await loadTelegramMiniAppData()) || testInitData
+    const initData = await loadTelegramMiniAppData()
     if (!initData) {
       return false
     }
