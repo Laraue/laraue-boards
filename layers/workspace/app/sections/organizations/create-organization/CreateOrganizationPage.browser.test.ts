@@ -77,3 +77,33 @@ it('keeps the form open and shows the validation message returned by the backend
   await expect.element(page.getByText('Slug is already taken.')).toBeInTheDocument()
   expect(onCreated).not.toHaveBeenCalled()
 })
+
+it('accepts the slugs the backend accepts, the placeholder included', async () => {
+  await mount(vi.fn<CreateOrganizationPageDeps['create']>(async () => {}))
+
+  const slug = page.getByLabelText('Slug')
+  const placeholder = slug.element().getAttribute('placeholder') ?? ''
+  expect(placeholder).not.toBe('')
+
+  for (const value of [placeholder, 'acme-demo', 'acme2', 'studio-42-team']) {
+    await slug.fill(value)
+    await expect.element(slug).toBeValid()
+  }
+})
+
+it('blocks the slugs the backend refuses without calling it', async () => {
+  const create = vi.fn<CreateOrganizationPageDeps['create']>(async () => {})
+
+  await mount(create)
+
+  await page.getByLabelText('Name').fill('Acme')
+  const slug = page.getByLabelText('Slug')
+
+  for (const value of ['Acme', 'acme_demo', 'acme demo', '-acme', 'acme-', 'acme--demo']) {
+    await slug.fill(value)
+    await expect.element(slug).toBeInvalid()
+    await page.getByRole('button', { name: 'Create organization' }).click()
+  }
+
+  expect(create).not.toHaveBeenCalled()
+})

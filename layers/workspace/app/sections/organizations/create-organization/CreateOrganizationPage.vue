@@ -24,11 +24,14 @@
           </BaseField>
           <BaseField
             id="create-organization-slug"
+            :hint="t('slugHint')"
             :label="t('slug')">
             <BaseInput
               id="create-organization-slug"
               v-model="form.slug"
-              pattern="[a-z0-9-]+"
+              :maxlength="SLUG_MAX_LENGTH"
+              :minlength="SLUG_MIN_LENGTH"
+              :pattern="SLUG_PATTERN"
               :placeholder="t('slugPlaceholder')"
               required />
           </BaseField>
@@ -89,6 +92,7 @@ const { t } = useI18n({
     createOrganization: 'Create organization',
     name: 'Name',
     slug: 'Slug',
+    slugHint: 'Lowercase letters and digits, words joined by single hyphens, 3–64 characters.',
     slugPlaceholder: 'acme-studio',
   },
   ru: {
@@ -98,9 +102,15 @@ const { t } = useI18n({
     createOrganization: 'Создать организацию',
     name: 'Название',
     slug: 'Идентификатор',
+    slugHint: 'Строчные латинские буквы и цифры, слова через один дефис, от 3 до 64 символов.',
     slugPlaceholder: 'acme-studio',
   },
 })
+
+// The same rule as the backend's OrganizationSlug (BRD-391); the browser anchors the pattern to the whole value.
+const SLUG_PATTERN = '[a-z0-9]+(-[a-z0-9]+)*'
+const SLUG_MIN_LENGTH = 3
+const SLUG_MAX_LENGTH = 64
 
 const form = reactive({
   color: DEFAULT_COLOR,
