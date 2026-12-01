@@ -167,6 +167,7 @@ export const createIssueDetailsDeps = (client: ApiClient): IssueDetailsDeps => (
     }
     const saved = {
       boardId: input.boardId,
+      boardIsBacklog: input.boardIsBacklog,
       complete: true,
       content: input.content,
       issueKey: input.issueKey,
@@ -177,16 +178,27 @@ export const createIssueDetailsDeps = (client: ApiClient): IssueDetailsDeps => (
       statusId: input.statusId,
       title: input.title,
     }
-    if (input.statusId === input.previousStatusId) {
+    const moved = input.boardIsBacklog
+      ? input.boardId !== input.previousBoardId
+      : input.statusId !== input.previousStatusId
+    if (!moved) {
       return saved
     }
     let movedKeys: Record<string, string>
     try {
-      movedKeys = await request(
-        client.POST('/api/issues/status', {
-          body: { issueKeys: [input.issueKey], statusId: Number(input.statusId) },
-        }),
-      )
+      // The backlog's single status isn't picked: the server puts the issue there by the space.
+      movedKeys = input.boardIsBacklog
+        ? await request(
+            client.POST('/api/spaces/{key}/backlog/move', {
+              body: { issueKeys: [input.issueKey] },
+              params: { path: { key: input.spaceKey } },
+            }),
+          )
+        : await request(
+            client.POST('/api/issues/status', {
+              body: { issueKeys: [input.issueKey], statusId: Number(input.statusId) },
+            }),
+          )
     } catch (error) {
       if (!isApiError(error)) {
         throw error
@@ -194,6 +206,7 @@ export const createIssueDetailsDeps = (client: ApiClient): IssueDetailsDeps => (
       return {
         ...saved,
         boardId: input.previousBoardId,
+        boardIsBacklog: input.previousBoardIsBacklog,
         complete: false,
         statusId: input.previousStatusId,
       }

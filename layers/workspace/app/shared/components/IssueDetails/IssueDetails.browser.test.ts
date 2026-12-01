@@ -283,7 +283,8 @@ it('hides the status of a backlog issue until another board is picked', async ()
 
   await pickBoard('Sprint board')
   await expect.element(status).toBeVisible()
-  await expect.element(status).toHaveTextContent('Select status')
+  // The new board's first status is picked for the user.
+  await expect.element(status).toHaveTextContent('To do')
 
   await pickBoard('Backlog')
   await expect.element(status).not.toBeInTheDocument()
@@ -292,6 +293,33 @@ it('hides the status of a backlog issue until another board is picked', async ()
   await vi.waitFor(() =>
     expect(saveIssue).toHaveBeenCalledWith(
       expect.objectContaining({ boardId: '5', statusId: '50' }),
+    ),
+  )
+})
+
+it('moves an issue to the backlog without asking for a status', async () => {
+  const saveIssue = vi.fn<IssueDetailsDeps['saveIssue']>(() => new Promise(() => {}))
+  await mount(
+    createDeps({
+      boardSelect: {
+        loadBoards: vi.fn<IssueDetailsDeps['boardSelect']['loadBoards']>(async () => [
+          { isBacklog: true, label: 'Backlog', value: '5' },
+          { label: 'Sprint board', value: '12' },
+        ]),
+      },
+      saveIssue,
+    }),
+  )
+  const status = page.getByRole('combobox', { exact: true, name: 'Status' })
+
+  await expect.element(status).toBeVisible()
+  await pickBoard('Backlog')
+  await expect.element(status).not.toBeInTheDocument()
+  await page.getByRole('button', { exact: true, name: 'Save' }).click()
+
+  await vi.waitFor(() =>
+    expect(saveIssue).toHaveBeenCalledWith(
+      expect.objectContaining({ boardId: '5', boardIsBacklog: true, previousBoardId: '12' }),
     ),
   )
 })
@@ -497,6 +525,7 @@ it('stays on the page after the issue is saved', async () => {
     createDeps({
       saveIssue: vi.fn<IssueDetailsDeps['saveIssue']>(async () => ({
         boardId: '12',
+        boardIsBacklog: false,
         complete: true,
         content: 'Document the reproduction steps',
         issueKey: 'ISS-1',

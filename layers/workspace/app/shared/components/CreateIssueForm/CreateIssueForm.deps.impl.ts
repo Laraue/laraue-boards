@@ -13,19 +13,28 @@ export const createCreateIssueFormDeps = (client: ApiClient): CreateIssueFormDep
   assigneeSelect: createAssigneeSelectDeps(client),
   boardSelect: createBoardSelectDeps(client),
 
-  // Sent as a form, so the attached files go with it.
-  create: (input) =>
-    request(
-      client.POST('/api/issues', {
-        body: {},
-        bodySerializer: () =>
-          createIssueFormData({
-            ...input,
-            attributeValues: mapIssueAttributeValues(input.attributeValues),
-          }),
-        parseAs: 'text',
-      }),
-    ),
+  // Sent as a form, so the attached files go with it. The backlog's single status isn't picked:
+  // the server puts the issue there by the space.
+  create: ({ destination, ...input }) => {
+    const formData = createIssueFormData({
+      ...input,
+      attributeValues: mapIssueAttributeValues(input.attributeValues),
+    })
+    if (destination.kind === 'backlog') {
+      return request(
+        client.POST('/api/spaces/{key}/backlog/issues', {
+          body: {},
+          bodySerializer: () => formData,
+          params: { path: { key: destination.spaceKey } },
+          parseAs: 'text',
+        }),
+      )
+    }
+    formData.append('StatusId', destination.statusId)
+    return request(
+      client.POST('/api/issues', { body: {}, bodySerializer: () => formData, parseAs: 'text' }),
+    )
+  },
 
   description: createIssueDescriptionDeps(client),
   spaceSelect: createSpaceSelectDeps(client),
@@ -57,12 +66,10 @@ export const createIssueFormData = (input: {
   attributeValues: AttributeValue[]
   content: string
   files: File[]
-  statusId: string
   title: string
 }) => {
   const formData = new FormData()
   appendIssueFields(formData, input)
-  formData.append('StatusId', input.statusId)
   input.files.forEach((file) => formData.append('Files', file))
   return formData
 }

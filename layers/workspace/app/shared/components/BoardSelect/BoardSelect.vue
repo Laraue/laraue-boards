@@ -1,6 +1,5 @@
 <template>
   <BaseSelect
-    v-model="model"
     v-bind="$attrs"
     :disabled="disabled || !spaceKey"
     :loading="pending"
@@ -13,9 +12,11 @@
             ? t('empty')
             : undefined
     "
+    :model-value="model"
     :on-open="load"
     :options="visibleOptions"
-    :placeholder="placeholder ?? t('select')">
+    :placeholder="placeholder ?? t('select')"
+    @update:model-value="select">
     <template #icon="{ option }">
       <component
         :is="option?.isBacklog ? IconListDetails : BoardIcon"
@@ -70,6 +71,8 @@ const { t } = useI18n({
 defineOptions({ inheritAttrs: false })
 
 const model = defineModel<string>({ required: true })
+// Whether the picked board is the space's backlog, which has no statuses to pick.
+const isBacklog = defineModel<boolean>('isBacklog', { default: false })
 
 const { clear, data, execute, message, pending, status } = await useApiQuery(
   `board-select:${useId()}`,
@@ -91,6 +94,24 @@ const visibleOptions = computed(() => {
     ? [initial, ...options]
     : options
 })
+
+const isBacklogOption = (value: string) =>
+  visibleOptions.value.find((option) => option.value === value)?.isBacklog ?? false
+
+// The flag goes out before the board: the parent hides its status select in the same update, so the
+// select never loads the backlog's statuses.
+const select = (value: string) => {
+  isBacklog.value = isBacklogOption(value)
+  model.value = value
+}
+
+watch(
+  () => isBacklogOption(model.value),
+  (value) => {
+    isBacklog.value = value
+  },
+  { immediate: true },
+)
 
 const load = () => {
   if (props.spaceKey && data.value === undefined && !pending.value) {

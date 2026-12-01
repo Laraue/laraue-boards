@@ -29,6 +29,8 @@ type IssueDetailsAttributeViewModel = IssueAttributeField & {
 
 export type IssueDetailsSavedIssue = {
   boardId: string
+  // The issue ended up in its space's backlog, which has its own page rather than a board's.
+  boardIsBacklog: boolean
   complete: boolean
   content: string
   issueKey: string
@@ -44,6 +46,8 @@ export type IssueDetailsInput = {
   assigneeId: string
   attributeValues: IssueAttributeValueInput[]
   boardId: string
+  // The picked board is the space's backlog: the issue moves there without a status.
+  boardIsBacklog: boolean
   content: string
   files: File[]
   removeAttachmentIds: string[]
@@ -112,12 +116,14 @@ export type IssueDetailsDeps = {
   history: IssueHistoryDeps
   links: IssueLinksDeps
   // Resolves `complete: false` when the issue was saved but could not be moved to the new status.
+  // A move to the backlog resolves an empty `statusId`: the backlog has no status to show.
   saveIssue: (
     input: IssueDetailsInput & {
       // The issue is handed to the agent: only the status move is saved, its fields are locked.
       fieldsLocked?: boolean
       issueKey: string
       previousBoardId: string
+      previousBoardIsBacklog: boolean
       previousSpaceKey: string
       previousStatusId: string
     },

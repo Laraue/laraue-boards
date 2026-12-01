@@ -1863,13 +1863,13 @@ export interface paths {
                 content: {
                     "multipart/form-data": {
                         /** Format: int64 */
+                        StatusId?: number;
+                        /** Format: int64 */
                         "AuthData.OrganizationId"?: number;
                         /** Format: uuid */
                         "AuthData.UserId"?: string;
                         /** Format: uuid */
                         "AuthData.ApiKeyId"?: string;
-                        /** Format: int64 */
-                        StatusId?: number;
                         /** Format: uuid */
                         AssigneeId?: string;
                         Content?: string;
@@ -3442,6 +3442,115 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/spaces/{key}/backlog/issues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: {
+                    AttributeValues?: components["schemas"]["AttributeValue"][];
+                };
+                header?: never;
+                path: {
+                    key: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "multipart/form-data": {
+                        SpaceKey?: string;
+                        /** Format: int64 */
+                        "AuthData.OrganizationId"?: number;
+                        /** Format: uuid */
+                        "AuthData.UserId"?: string;
+                        /** Format: uuid */
+                        "AuthData.ApiKeyId"?: string;
+                        /** Format: uuid */
+                        AssigneeId?: string;
+                        Content?: string;
+                        Title?: string;
+                        Files?: components["schemas"]["IFormFile"][];
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": string;
+                        "application/json": string;
+                        "text/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/spaces/{key}/backlog/move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    key: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["MoveIssuesToBacklogRequest"];
+                    "text/json": components["schemas"]["MoveIssuesToBacklogRequest"];
+                    "application/*+json": components["schemas"]["MoveIssuesToBacklogRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": {
+                            [key: string]: string;
+                        };
+                        "application/json": {
+                            [key: string]: string;
+                        };
+                        "text/json": {
+                            [key: string]: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/spaces/{key}/members": {
         parameters: {
             query?: never;
@@ -3840,88 +3949,6 @@ export interface paths {
                 };
             };
         };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/test/user": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["MiniAppUser"];
-                    "text/json": components["schemas"]["MiniAppUser"];
-                    "application/*+json": components["schemas"]["MiniAppUser"];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": string;
-                        "application/json": string;
-                        "text/json": string;
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/test/user/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": string;
-                        "application/json": string;
-                        "text/json": string;
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4962,14 +4989,6 @@ export interface components {
             /** Format: int32 */
             count: number;
         };
-        MiniAppUser: {
-            /** Format: int64 */
-            id?: number;
-            username?: null | string;
-            languageCode?: null | string;
-            firstName?: null | string;
-            lastName?: null | string;
-        };
         MoveEpicRequest: {
             authData?: components["schemas"]["OrganizationAuthData"];
             /** Format: int64 */
@@ -4977,6 +4996,12 @@ export interface components {
             newSpaceKey: string;
             /** Format: int64 */
             newOrganizationId: number;
+        };
+        MoveIssuesToBacklogRequest: {
+            authData?: components["schemas"]["OrganizationAuthData"];
+            spaceKey?: string;
+            issueKeys: string[];
+            comment?: null | string;
         };
         MoveSpaceEpicsRequest: {
             authData?: components["schemas"]["OrganizationAuthData"];
@@ -5285,7 +5310,6 @@ export interface components {
             description: string;
         };
         SpaceLinkRequest: {
-            /** Format: uri */
             url: string;
             description: string;
         };

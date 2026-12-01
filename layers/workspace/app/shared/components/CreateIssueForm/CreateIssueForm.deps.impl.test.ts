@@ -15,13 +15,14 @@ test('sends the new issue as a form and resolves with its key', async () => {
         { attributeId: '4', type: 'list', valueId: '11' },
       ],
       content: 'Issue',
+      destination: { kind: 'status', statusId: '5' },
       files: [new File(['a'], 'a.txt'), new File(['b'], 'b.txt')],
-      statusId: '5',
       title: 'Issue title',
     }),
     'ISS-42',
   )
 
+  assert.equal(new URL(requests[0]!.url).pathname, '/api/issues')
   const form = await requests[0]!.formData()
   assert.equal(form.get('AssigneeId'), '9')
   assert.equal(form.get('StatusId'), '5')
@@ -37,6 +38,27 @@ test('sends the new issue as a form and resolves with its key', async () => {
   )
 })
 
+test('creates a backlog issue by its space, without a status', async () => {
+  const { client, requests } = createTestApiClient(() => new Response('ISS-43'))
+
+  assert.equal(
+    await createCreateIssueFormDeps(client).create({
+      assigneeId: '9',
+      attributeValues: [],
+      content: 'Issue',
+      destination: { kind: 'backlog', spaceKey: 'ISS' },
+      files: [],
+      title: 'Issue title',
+    }),
+    'ISS-43',
+  )
+
+  assert.equal(new URL(requests[0]!.url).pathname, '/api/spaces/ISS/backlog/issues')
+  const form = await requests[0]!.formData()
+  assert.isNull(form.get('StatusId'))
+  assert.equal(form.get('Title'), 'Issue title')
+})
+
 const input = {
   assigneeId: '00000000-0000-0000-0000-000000000001',
   attributeValues: [{ $type: 'string' as const, attributeId: 1, value: 'value' }],
@@ -47,14 +69,14 @@ const input = {
 }
 
 test('createIssueFormData preserves multipart fields', () => {
-  const createForm = createIssueFormData({ ...input, statusId: '2' })
+  const createForm = createIssueFormData(input)
   assert.equal(createForm.get('Content'), 'Issue')
   assert.equal(createForm.get('Title'), 'Issue title')
-  assert.equal(createForm.get('StatusId'), '2')
+  assert.isNull(createForm.get('StatusId'))
   assert.equal((createForm.get('Files') as File).name, 'image.png')
   assert.deepEqual(JSON.parse(String(createForm.get('AttributeValues'))), [
     { $type: 'string', attributeId: 1, value: 'value' },
   ])
 
-  assert.isNull(createIssueFormData({ ...input, statusId: '2', title: '  ' }).get('Title'))
+  assert.isNull(createIssueFormData({ ...input, title: '  ' }).get('Title'))
 })

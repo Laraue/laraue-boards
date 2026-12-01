@@ -192,6 +192,7 @@
                     id="issue-board"
                     :key="`board-${issue.issueKey}`"
                     v-model="state.boardId"
+                    v-model:is-backlog="state.boardIsBacklog"
                     :deps="deps.boardSelect"
                     :disabled="!issue.canEdit"
                     :initial-option="{
@@ -202,9 +203,11 @@
                     }"
                     :space-key="state.pickedSpaceId"
                     variant="inline" />
-                  <!-- v-show, not v-if: the select must stay mounted to clear the status on a board change. -->
+                  <!-- v-show, not v-if: the select must stay mounted to clear the status on a board change.
+                       Another board's statuses load at once and its first one - usually where work
+                       starts - is picked; the issue's own board and the backlog load nothing. -->
                   <div
-                    v-show="!statusHidden(issue)"
+                    v-show="!state.boardIsBacklog"
                     class="issue-property-row">
                     <label for="issue-status">{{ t('status') }}</label>
                     <StatusSelect
@@ -214,12 +217,14 @@
                       :board-id="state.boardId"
                       :deps="deps.statusSelect"
                       :disabled="!issue.canEdit"
+                      :eager="state.boardId !== issue.boardId && !state.boardIsBacklog"
                       :initial-option="{
                         color: issue.statusColor,
                         category: issue.statusCategory,
                         label: issue.statusLabel || t('currentStatus'),
                         value: issue.statusId,
                       }"
+                      select-first
                       variant="inline" />
                   </div>
                   <label for="issue-assignee">{{ t('assignee') }}</label>
@@ -520,6 +525,8 @@ const state = reactive({
   assigneeId: '',
   attributeValues: {} as Record<string, string>,
   boardId: '',
+  // The backlog has no statuses to pick, so the status field is hidden while it's picked.
+  boardIsBacklog: false,
   commentsReloadToken: 0,
   content: '',
   contentCopied: false,
@@ -566,7 +573,7 @@ const canSave = computed(
     !!currentIssue.value &&
     !saving.value &&
     !!state.assigneeId &&
-    (state.boardId === currentIssue.value.boardId || !!state.statusId),
+    (state.boardId === currentIssue.value.boardId || state.boardIsBacklog || !!state.statusId),
 )
 const dirty = computed(
   () =>
@@ -596,6 +603,7 @@ const syncState = (issue: IssueDetailsViewModel) => {
       issue.attributes.map((attribute) => [attribute.id, attribute.value]),
     ),
     boardId: issue.boardId,
+    boardIsBacklog: issue.boardIsBacklog,
     content: issue.content,
     files: [],
     pickedSpaceId: issue.spaceId,
@@ -616,8 +624,6 @@ const activeAttributes = (issue: IssueDetailsViewModel) =>
   issue.attributes.filter((attribute) => !attribute.inactive)
 const inactiveAttributes = (issue: IssueDetailsViewModel) =>
   issue.attributes.filter((attribute) => attribute.inactive)
-const statusHidden = (issue: IssueDetailsViewModel) =>
-  issue.boardIsBacklog && state.boardId === issue.boardId
 // The status select clears the status on every board change; restore it after that (flush: post).
 watch(
   () => state.boardId,
@@ -684,11 +690,13 @@ const save = async () => {
       issue.attributes,
     ),
     boardId: state.boardId,
+    boardIsBacklog: state.boardIsBacklog,
     content: state.content,
     fieldsLocked: fieldsLocked(issue),
     files: state.files,
     issueKey: issue.issueKey,
     previousBoardId: issue.boardId,
+    previousBoardIsBacklog: issue.boardIsBacklog,
     previousSpaceKey: issue.spaceId,
     previousStatusId: issue.statusId,
     removeAttachmentIds: state.removedAttachmentIds,

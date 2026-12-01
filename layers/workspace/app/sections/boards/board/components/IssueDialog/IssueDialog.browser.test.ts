@@ -182,6 +182,7 @@ it('notifies the board and stays open after the issue is saved', async () => {
   const deps = createDeps({
     saveIssue: vi.fn<IssueDetailsDeps['saveIssue']>(async () => ({
       boardId: '12',
+      boardIsBacklog: false,
       complete: true,
       content: 'Document the reproduction steps',
       issueKey: 'ISS-1',

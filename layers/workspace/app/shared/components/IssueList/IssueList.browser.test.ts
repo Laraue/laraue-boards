@@ -202,11 +202,18 @@ it.each([390, 1440])('only shows checkboxes in selection mode at %ipx', async (w
   await vi.waitFor(() => expect(keyOffset()).toBeCloseTo(0))
 })
 
-it('shows Backlog with the same status indicator when the API has no board status', async () => {
-  const wrapper = await mount(createDeps(), vi.fn<() => void>(), [{ ...issues[0]!, status: null }])
+it('leaves the status empty and links the backlog page for a backlog issue', async () => {
+  const wrapper = await mount(createDeps(), vi.fn<() => void>(), [
+    { ...issues[0]!, boardId: '11', boardName: 'Backlog', spaceKey: 'product', status: null },
+  ])
 
   await expect.element(page.getByText('Backlog', { exact: true })).toBeVisible()
-  expect(wrapper.find('.issue-status .issue-status-indicator').exists()).toBe(true)
+  expect(wrapper.get('.issue-location-board').attributes('href')).toBe(
+    '/organizations/acme-ab12/spaces/product/backlog',
+  )
+  expect(wrapper.get('.issue-status').text()).toBe('')
+  expect(wrapper.find('.issue-status .issue-status-indicator').exists()).toBe(false)
+  expect(wrapper.find('.issue-status [role="combobox"]').exists()).toBe(false)
 })
 
 it('only offers checkboxes for movable issues and leaves selection mode when the last is cleared', async () => {
@@ -399,7 +406,10 @@ it('moves a single issue through its row action without touching the selection',
   await chooseDestination()
   await dialog().getByRole('button', { exact: true, name: 'Move' }).click()
 
-  expect(moveIssues).toHaveBeenCalledWith({ issueKeys: ['ISS-1'], statusId: '3' })
+  expect(moveIssues).toHaveBeenCalledWith({
+    issueKeys: ['ISS-1'],
+    target: { kind: 'status', statusId: '3' },
+  })
   expect(onMoved).toHaveBeenCalledTimes(1)
 })
 
@@ -414,8 +424,58 @@ it('moves every selected issue and clears the selection afterwards', async () =>
   await chooseDestination()
   await dialog().getByRole('button', { exact: true, name: 'Move' }).click()
 
-  expect(moveIssues).toHaveBeenCalledWith({ issueKeys: ['ISS-1', 'ISS-2'], statusId: '3' })
+  expect(moveIssues).toHaveBeenCalledWith({
+    issueKeys: ['ISS-1', 'ISS-2'],
+    target: { kind: 'status', statusId: '3' },
+  })
   await expect.element(page.getByText('2 selected')).not.toBeInTheDocument()
+})
+
+it('picks the first status of the chosen board for the user', async () => {
+  const moveIssues = vi.fn<MoveIssuesDialogDeps['moveIssues']>(async () => {})
+
+  await mount(createDeps({ moveIssues }))
+
+  await rowAction(0, 'Move to board')
+  await dialog().getByLabelText('Space').click()
+  await page.getByRole('option', { name: 'Product' }).click()
+  await dialog().getByLabelText('Board').click()
+  await page.getByRole('option', { name: 'Sprint board' }).click()
+  await expect.element(dialog().getByLabelText('Status')).toHaveTextContent('To do')
+  await dialog().getByRole('button', { exact: true, name: 'Move' }).click()
+
+  expect(moveIssues).toHaveBeenCalledWith({
+    issueKeys: ['ISS-1'],
+    target: { kind: 'status', statusId: '3' },
+  })
+})
+
+it('moves an issue to the backlog without asking for a status', async () => {
+  const moveIssues = vi.fn<MoveIssuesDialogDeps['moveIssues']>(async () => {})
+  const deps = createDeps({
+    boardSelect: {
+      loadBoards: vi.fn<BoardSelectDeps['loadBoards']>(async () => [
+        { isBacklog: true, label: 'Backlog', value: '11' },
+        { label: 'Sprint board', value: '12' },
+      ]),
+    },
+    moveIssues,
+  })
+
+  await mount(deps)
+
+  await rowAction(0, 'Move to board')
+  await dialog().getByLabelText('Space').click()
+  await page.getByRole('option', { name: 'Product' }).click()
+  await dialog().getByLabelText('Board').click()
+  await page.getByRole('option', { name: 'Backlog' }).click()
+  await expect.element(dialog().getByLabelText('Status')).not.toBeInTheDocument()
+  await dialog().getByRole('button', { exact: true, name: 'Move' }).click()
+
+  expect(moveIssues).toHaveBeenCalledWith({
+    issueKeys: ['ISS-1'],
+    target: { kind: 'backlog', spaceKey: '7' },
+  })
 })
 
 it('keeps the dialog open and shows the message when moving fails', async () => {

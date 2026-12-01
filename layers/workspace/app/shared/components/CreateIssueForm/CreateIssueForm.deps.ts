@@ -5,12 +5,17 @@ import type { IssueDescriptionDeps } from '#layers/workspace/app/shared/componen
 import type { SpaceSelectDeps } from '#layers/workspace/app/shared/components/SpaceSelect/SpaceSelect.deps'
 import type { StatusSelectDeps } from '#layers/workspace/app/shared/components/StatusSelect/StatusSelect.deps'
 
+// Where the issue goes: a picked status, or a space's backlog, which has no status to pick.
+export type CreateIssueDestination =
+  | { kind: 'backlog'; spaceKey: string }
+  | { kind: 'status'; statusId: string }
+
 export type CreateIssueFormInput = {
   assigneeId: string
   attributeValues: IssueAttributeValueInput[]
   content: string
+  destination: CreateIssueDestination
   files: File[]
-  statusId: string
   title: string
 }
 

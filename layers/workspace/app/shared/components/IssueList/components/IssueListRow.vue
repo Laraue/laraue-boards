@@ -136,26 +136,30 @@
             /
           </span>
           <component
-            :is="spaceKey && boardId ? NuxtLink : 'span'"
+            :is="boardLink ? NuxtLink : 'span'"
             class="issue-location-board"
-            :to="spaceKey && boardId ? organizationRoutes.board(spaceKey, boardId) : undefined">
-            <BoardIcon :style="{ color: boardColor }" />
+            :to="boardLink">
+            <IconListDetails v-if="isBacklog" />
+            <BoardIcon
+              v-else
+              :style="{ color: boardColor }" />
             <span class="truncate">{{ boardName }}</span>
           </component>
         </span>
+        <!-- A backlog issue has no status: the cell stays empty, the location already says Backlog. -->
         <div
           v-if="!hideStatus"
           class="issue-status"
-          :title="displayStatus">
+          :title="status ?? undefined">
           <StatusSelect
-            v-if="canMove && quickEdit && boardId && statusId && status !== null"
+            v-if="canMove && quickEdit && boardId && statusId && !isBacklog"
             :aria-label="t('status')"
             :board-id="boardId"
             :deps="quickEdit.statusSelect"
             :disabled="saving"
             :initial-option="{
               value: statusId,
-              label: displayStatus,
+              label: status ?? '',
               color: statusColor,
               category: statusCategory,
             }"
@@ -163,11 +167,11 @@
             :show-chevron="false"
             variant="inline"
             @update:model-value="save('status', $event)" />
-          <template v-else>
+          <template v-else-if="!isBacklog">
             <StatusIndicator
               :category="statusCategory"
               :color="statusColor" />
-            <span class="truncate">{{ displayStatus }}</span>
+            <span class="truncate">{{ status }}</span>
           </template>
         </div>
       </div>
@@ -185,6 +189,7 @@
 import {
   IconArrowsLeftRight,
   IconDots,
+  IconListDetails,
   IconLock,
   IconSquareCheck,
   IconTrash,
@@ -253,7 +258,6 @@ const { t } = useI18n({
   en: {
     actions: 'Issue actions',
     assignee: 'Assignee',
-    backlog: 'Backlog',
     blocked: 'Blocked',
     created: 'Created',
     deleteIssue: 'Delete issue',
@@ -265,7 +269,6 @@ const { t } = useI18n({
   ru: {
     actions: 'Действия с задачей',
     assignee: 'Исполнитель',
-    backlog: 'Бэклог',
     blocked: 'Заблокирована',
     created: 'Создана',
     deleteIssue: 'Удалить задачу',
@@ -276,7 +279,17 @@ const { t } = useI18n({
   },
 })
 
-const displayStatus = computed(() => props.status ?? t('backlog'))
+// The API sends no status for an issue in its space's backlog.
+const isBacklog = computed(() => props.status === null)
+// The backlog has its own page, not a board's.
+const boardLink = computed(() => {
+  if (!props.spaceKey || !props.boardId) {
+    return undefined
+  }
+  return isBacklog.value
+    ? props.organizationRoutes.backlog(props.spaceKey)
+    : props.organizationRoutes.board(props.spaceKey, props.boardId)
+})
 const { formatCompactDate, formatDateTime } = useFormatters()
 const {
   execute: saveField,

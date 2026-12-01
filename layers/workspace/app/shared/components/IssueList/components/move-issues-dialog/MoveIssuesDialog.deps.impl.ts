@@ -8,9 +8,20 @@ import type { MoveIssuesDialogDeps } from './MoveIssuesDialog.deps'
 
 export const createMoveIssuesDialogDeps = (client: ApiClient): MoveIssuesDialogDeps => ({
   boardSelect: createBoardSelectDeps(client),
-  moveIssues: async ({ issueKeys, statusId }) => {
+  moveIssues: async ({ issueKeys, target }) => {
+    if (target.kind === 'backlog') {
+      await request(
+        client.POST('/api/spaces/{key}/backlog/move', {
+          body: { issueKeys },
+          params: { path: { key: target.spaceKey } },
+        }),
+      )
+      return
+    }
     await request(
-      client.POST('/api/issues/status', { body: { issueKeys, statusId: Number(statusId) } }),
+      client.POST('/api/issues/status', {
+        body: { issueKeys, statusId: Number(target.statusId) },
+      }),
     )
   },
   spaceSelect: createSpaceSelectDeps(client),
