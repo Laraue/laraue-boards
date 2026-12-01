@@ -21,6 +21,7 @@
         <BoardSelect
           :id="`${idPrefix}-board`"
           v-model="state.boardId"
+          v-model:is-backlog="state.boardIsBacklog"
           :deps="deps.boardSelect"
           :disabled="moving"
           :excluded-value="excludedBoardId"
@@ -28,6 +29,7 @@
           :space-key="state.spaceKey" />
       </BaseField>
       <BaseField
+        v-if="!state.boardIsBacklog"
         :id="`${idPrefix}-status`"
         :label="t('status')">
         <StatusSelect
@@ -36,8 +38,10 @@
           :board-id="state.boardId"
           :deps="deps.statusSelect"
           :disabled="moving"
+          eager
           :placeholder="t('selectStatus')"
-          required />
+          required
+          select-first />
       </BaseField>
     </BaseFieldGroup>
     <p
@@ -52,7 +56,7 @@
         {{ t('cancel') }}
       </BaseButton>
       <BaseButton
-        :disabled="!state.statusId"
+        :disabled="!canMove"
         :loading="moving"
         type="submit"
         variant="primary">
@@ -65,7 +69,7 @@
 
 <script setup lang="ts">
 import { IconArrowsLeftRight } from '@tabler/icons-vue'
-import { reactive, useId, useTemplateRef, watch } from 'vue'
+import { computed, reactive, useId, useTemplateRef, watch } from 'vue'
 
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseButton from '#layers/core/app/ui/components/BaseButton.vue'
@@ -77,7 +81,7 @@ import SpaceSelect from '#layers/workspace/app/shared/components/SpaceSelect/Spa
 import StatusSelect from '#layers/workspace/app/shared/components/StatusSelect/StatusSelect.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 
-import type { MoveIssuesDialogDeps } from './MoveIssuesDialog.deps'
+import type { MoveIssuesDialogDeps, MoveIssuesTarget } from './MoveIssuesDialog.deps'
 
 const props = defineProps<{
   deps: MoveIssuesDialogDeps
@@ -116,6 +120,8 @@ const dialog = useTemplateRef('dialog')
 
 const state = reactive({
   boardId: '',
+  // The backlog has no statuses to pick, so the status field is hidden while it's picked.
+  boardIsBacklog: false,
   issueKeys: [] as string[],
   spaceKey: '',
   statusId: '',
@@ -123,14 +129,25 @@ const state = reactive({
 
 const { execute: moveIssues, message, pending: moving } = useApiAction(props.deps.moveIssues)
 
+const canMove = computed(() => (state.boardIsBacklog ? !!state.boardId : !!state.statusId))
+
 const open = (issueKeys: string[]) => {
   message.value = undefined
-  Object.assign(state, { boardId: '', issueKeys, spaceKey: '', statusId: '' })
+  Object.assign(state, {
+    boardId: '',
+    boardIsBacklog: false,
+    issueKeys,
+    spaceKey: '',
+    statusId: '',
+  })
   dialog.value?.open()
 }
 
 const move = async (): Promise<void> => {
-  if (await moveIssues({ issueKeys: state.issueKeys, statusId: state.statusId })) {
+  const target: MoveIssuesTarget = state.boardIsBacklog
+    ? { kind: 'backlog', spaceKey: state.spaceKey }
+    : { kind: 'status', statusId: state.statusId }
+  if (await moveIssues({ issueKeys: state.issueKeys, target })) {
     dialog.value?.close()
     await props.onMoved()
   }

@@ -75,10 +75,62 @@ it('lets the user choose a destination and create an issue from the issue list',
     assigneeId: '9',
     attributeValues: [],
     content: 'Fix the bug',
+    destination: { kind: 'status', statusId: '1' },
     files: [],
-    statusId: '1',
     title: 'Bug title',
   })
+  expect(onCreated).toHaveBeenCalledWith('ISS-1')
+})
+
+it('creates an issue in the backlog without asking for a status when the backlog is picked', async () => {
+  const onCreated = vi.fn<(issueKey: string) => void>()
+  const deps = createDeps()
+  deps.boardSelect.loadBoards = vi.fn<CreateIssueFormDeps['boardSelect']['loadBoards']>(
+    async () => [
+      { isBacklog: true, label: 'Backlog', value: '11' },
+      { label: 'Sprint board', value: '12' },
+    ],
+  )
+  currentWrapper = await mountSuspended(CreateIssueForm, {
+    attachTo: document.body,
+    props: { attributes: [], deps, onCreated },
+  })
+
+  await page.getByLabelText('Title', { exact: true }).fill('Bug title')
+  await chooseOption('Space', 'Product')
+  await chooseOption('Board', 'Backlog')
+  await expect.element(page.getByLabelText('Status')).not.toBeInTheDocument()
+  await expect.element(page.getByLabelText('Assignee')).toHaveTextContent('Ann Lee')
+  await page.getByRole('button', { name: 'Add issue' }).click()
+
+  expect(deps.create).toHaveBeenCalledWith(
+    expect.objectContaining({ destination: { kind: 'backlog', spaceKey: '7' } }),
+  )
+  expect(deps.statusSelect.loadStatuses).not.toHaveBeenCalled()
+  expect(onCreated).toHaveBeenCalledWith('ISS-1')
+})
+
+it('creates an issue in a fixed backlog without a status field', async () => {
+  const onCreated = vi.fn<(issueKey: string) => void>()
+  const deps = createDeps()
+  currentWrapper = await mountSuspended(CreateIssueForm, {
+    attachTo: document.body,
+    props: {
+      attributes: [],
+      board: { id: '11', isBacklog: true, name: 'Backlog', spaceKey: 'product' },
+      deps,
+      onCreated,
+    },
+  })
+
+  await page.getByLabelText('Title', { exact: true }).fill('Bug title')
+  await expect.element(page.getByLabelText('Status')).not.toBeInTheDocument()
+  await expect.element(page.getByLabelText('Assignee')).toHaveTextContent('Ann Lee')
+  await page.getByRole('button', { name: 'Add issue' }).click()
+
+  expect(deps.create).toHaveBeenCalledWith(
+    expect.objectContaining({ destination: { kind: 'backlog', spaceKey: 'product' } }),
+  )
   expect(onCreated).toHaveBeenCalledWith('ISS-1')
 })
 

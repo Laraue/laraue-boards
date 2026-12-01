@@ -67,20 +67,24 @@
           <BoardSelect
             :id="`${idPrefix}-board`"
             v-model="form.boardId"
+            v-model:is-backlog="form.boardIsBacklog"
             :deps="selectDeps.boardSelect"
             :space-key="form.spaceKey"
             variant="inline" />
         </template>
 
-        <label :for="`${idPrefix}-status`">{{ t('status') }}</label>
-        <StatusSelect
-          :id="`${idPrefix}-status`"
-          v-model="form.statusId"
-          :board-id="boardId"
-          :deps="deps.statusSelect"
-          eager
-          select-first
-          variant="inline" />
+        <!-- The backlog has no statuses to pick. -->
+        <template v-if="!isBacklog">
+          <label :for="`${idPrefix}-status`">{{ t('status') }}</label>
+          <StatusSelect
+            :id="`${idPrefix}-status`"
+            v-model="form.statusId"
+            :board-id="boardId"
+            :deps="deps.statusSelect"
+            eager
+            select-first
+            variant="inline" />
+        </template>
 
         <label :for="`${idPrefix}-assignee`">{{ t('assignee') }}</label>
         <AssigneeSelect
@@ -192,6 +196,7 @@ const form = reactive({
   assigneeId: '',
   attributeValues: {} as Record<string, string>,
   boardId: '',
+  boardIsBacklog: false,
   content: '',
   files: [] as File[],
   spaceKey: '',
@@ -204,11 +209,16 @@ const selectDeps = {
 }
 const boardId = computed(() => props.board?.id ?? form.boardId)
 const spaceKey = computed(() => props.board?.spaceKey ?? form.spaceKey)
+const isBacklog = computed(() => props.board?.isBacklog ?? form.boardIsBacklog)
 // An issue needs a title or content: a missing title is generated from the content.
 const hasText = computed(() => !!form.title.trim() || !!form.content.trim())
 const { execute: create, message, pending } = useApiAction(props.deps.create)
 const canSubmit = computed(
-  () => !pending.value && hasText.value && !!form.statusId && !!form.assigneeId,
+  () =>
+    !pending.value &&
+    hasText.value &&
+    (isBacklog.value ? !!boardId.value : !!form.statusId) &&
+    !!form.assigneeId,
 )
 
 const changeFiles = (files: File[]) => {
@@ -224,8 +234,10 @@ const submit = async (): Promise<void> => {
     assigneeId: form.assigneeId,
     attributeValues: getIssueAttributeValueInput(form.attributeValues, props.attributes),
     content: form.content,
+    destination: isBacklog.value
+      ? { kind: 'backlog', spaceKey: spaceKey.value }
+      : { kind: 'status', statusId: form.statusId },
     files: form.files,
-    statusId: form.statusId,
     title: form.title,
   })
   if (created) {

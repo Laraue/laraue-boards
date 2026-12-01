@@ -51,6 +51,11 @@ const onCreateIssue = async (statusId: string): Promise<void> => {
   })
 }
 const onIssueMoved = async (issue: IssueDetailsSavedIssue): Promise<void> => {
+  // The backlog has its own page, which lists the issue; it isn't opened as a board.
+  if (issue.boardIsBacklog) {
+    await router.replace(organizationRoutes.backlog(issue.spaceKey))
+    return
+  }
   await router.replace({
     ...organizationRoutes.board(issue.spaceKey, issue.boardId),
     query: { ...route.query, issue: issue.issueKey },

@@ -213,10 +213,12 @@ test('returns the new issue key after moving it to another space', async () => {
     assigneeId: '4',
     attributeValues: [],
     boardId: '8',
+    boardIsBacklog: false,
     content: 'Updated issue',
     files: [],
     issueKey: 'ISS-42',
     previousBoardId: '7',
+    previousBoardIsBacklog: false,
     previousSpaceKey: 'ISS',
     previousStatusId: '2',
     removeAttachmentIds: [],
@@ -238,11 +240,13 @@ test('only moves the status of an issue handed to the agent', async () => {
     assigneeId: '4',
     attributeValues: [],
     boardId: '7',
+    boardIsBacklog: false,
     content: 'Updated issue',
     fieldsLocked: true,
     files: [],
     issueKey: 'ISS-42',
     previousBoardId: '7',
+    previousBoardIsBacklog: false,
     previousSpaceKey: 'ISS',
     previousStatusId: '2',
     removeAttachmentIds: [],
@@ -257,6 +261,45 @@ test('only moves the status of an issue handed to the agent', async () => {
   )
 })
 
+test('moves an issue to the backlog by its space, without a status', async () => {
+  const { client, requests } = createTestApiClient((request) =>
+    request.method === 'PUT' ? new Response(null, { status: 204 }) : { 'ISS-42': 'BRD-9' },
+  )
+
+  const result = await createIssueDetailsDeps(client).saveIssue({
+    assigneeId: '4',
+    attributeValues: [],
+    boardId: '5',
+    boardIsBacklog: true,
+    content: 'Updated issue',
+    files: [],
+    issueKey: 'ISS-42',
+    previousBoardId: '7',
+    previousBoardIsBacklog: false,
+    previousSpaceKey: 'ISS',
+    previousStatusId: '2',
+    removeAttachmentIds: [],
+    spaceKey: 'BRD',
+    statusId: '',
+    title: 'Updated title',
+  })
+
+  assert.deepEqual(
+    requests.map((value) => `${value.method} ${new URL(value.url).pathname}`),
+    ['PUT /api/issues/ISS-42', 'POST /api/spaces/BRD/backlog/move'],
+  )
+  assert.deepEqual(await requests[1]!.json(), { issueKeys: ['ISS-42'] })
+  assert.deepEqual(
+    {
+      boardId: result.boardId,
+      boardIsBacklog: result.boardIsBacklog,
+      issueKey: result.issueKey,
+      statusId: result.statusId,
+    },
+    { boardId: '5', boardIsBacklog: true, issueKey: 'BRD-9', statusId: '' },
+  )
+})
+
 test('reports a partial save when moving the issue fails', async () => {
   const { client } = createTestApiClient((request) =>
     request.method === 'PUT'
@@ -268,10 +311,12 @@ test('reports a partial save when moving the issue fails', async () => {
     assigneeId: '4',
     attributeValues: [],
     boardId: '8',
+    boardIsBacklog: false,
     content: 'Updated issue',
     files: [],
     issueKey: 'ISS-42',
     previousBoardId: '7',
+    previousBoardIsBacklog: false,
     previousSpaceKey: 'ISS',
     previousStatusId: '2',
     removeAttachmentIds: [],
@@ -282,6 +327,7 @@ test('reports a partial save when moving the issue fails', async () => {
 
   assert.deepEqual(result, {
     boardId: '7',
+    boardIsBacklog: false,
     complete: false,
     content: 'Updated issue',
     issueKey: 'ISS-42',
