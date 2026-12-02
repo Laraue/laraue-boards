@@ -1,6 +1,6 @@
 <template>
   <LandingSection
-    :post-title="t('pricing_sub')"
+    :post-title="t(paymentsAvailable ? 'pricing_sub' : 'pricing_paused')"
     :pre-title="t('pricing_label')"
     :title="t('pricing_title')"
     type="plain">
@@ -101,6 +101,7 @@
 import { IconCheck } from '@tabler/icons-vue'
 import { computed } from 'vue'
 
+import { useRuntimeConfig } from '#app'
 import { NuxtLink } from '#components'
 import { useLocalePath } from '#imports'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
@@ -114,6 +115,7 @@ const props = defineProps<{
   tariffs: LandingTariffs | undefined
 }>()
 
+const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
 const { locale, t } = useI18n({
   en: {
     billing_label_forever: 'forever',
@@ -139,6 +141,8 @@ const { locale, t } = useI18n({
       'Personal plans belong to your account: the included tokens and limits are yours, not shared with a team.',
     price_cta: 'Get started',
     pricing_label: 'Pricing',
+    pricing_paused:
+      'Free plans are available. Payments for paid plans and token packs are temporarily unavailable.',
     pricing_sub: 'Free to start, both for individuals and teams. Upgrade only when you need more.',
     pricing_title: 'Simple, honest pricing',
     storage_addon: '{size} for {price} / {period}',
@@ -150,7 +154,7 @@ const { locale, t } = useI18n({
     team_pricing_note:
       'Paid plans are priced per seat, and their included tokens are per seat, combined across your whole team. The Free plan is per organization.',
     terms_link: 'public offer',
-    terms_note: 'Paying for a plan means you accept the',
+    terms_note: 'Prices exclude applicable taxes. Paying for a plan means you accept the',
     tokens_link: 'How tokens work',
     tokens_note:
       'Tokens pay for the AI features: /aisave in Telegram and the AI in the web app. Everything else does not use them.',
@@ -179,6 +183,8 @@ const { locale, t } = useI18n({
       'Личный тариф привязан к вашей учётной записи: его токены и лимиты — только ваши, а не общие с командой.',
     price_cta: 'Начать',
     pricing_label: 'Цены',
+    pricing_paused:
+      'Бесплатные тарифы доступны. Оплата платных тарифов и пакетов токенов временно недоступна.',
     pricing_sub:
       'Начать можно бесплатно — и одному, и командой. Платите, только когда понадобится больше.',
     pricing_title: 'Просто и честно',
@@ -191,7 +197,7 @@ const { locale, t } = useI18n({
     team_pricing_note:
       'Платные тарифы оплачиваются за каждое место, токены указаны на одно место и складываются для всей команды. Бесплатный тариф действует на всю организацию.',
     terms_link: 'публичной офертой',
-    terms_note: 'Оплата тарифа означает, что вы согласны с',
+    terms_note: 'Цены указаны без учёта налогов. Оплата тарифа означает, что вы согласны с',
     tokens_link: 'Как работают токены',
     tokens_note:
       'Токены расходуют функции ИИ: /aisave в Telegram и ИИ в веб-приложении. Всё остальное работает без них.',

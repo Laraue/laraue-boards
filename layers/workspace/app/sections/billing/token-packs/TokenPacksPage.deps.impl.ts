@@ -23,7 +23,9 @@ export const createTokenPacksPageDeps = (
   billingClient: BillingApiClient,
 ): TokenPacksPageDeps => ({
   getTokenPacks: async ({ signal }) => {
-    const data = await request(billingClient.GET('/api/token-packs', { signal }))
+    const data = await request(
+      billingClient.GET('/api/token-packs', { params: { query: { CurrencyCode: 'USD' } }, signal }),
+    )
 
     return data.tokenPacks.map(mapTokenPack)
   },

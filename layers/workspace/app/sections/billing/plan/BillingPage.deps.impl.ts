@@ -16,9 +16,11 @@ const mapUsage = (usage: null | Schemas['LimitUsage'] | undefined): BillingUsage
     : null
 
 export const createBillingPageDeps = (client: ApiClient): BillingPageDeps => ({
+  managementLink: async () => (await request(client.POST('/api/billing/management-link'))).url,
   view: async ({ signal }) => {
     const summary = await request(client.GET('/api/billing/summary', { signal }))
     const common = {
+      autoRenews: summary.autoRenews,
       canPay: summary.canPay,
       issuesPerMonth: mapUsage(summary.issuesPerMonth),
       issuesResetAt: summary.issuesResetAt,
@@ -29,6 +31,7 @@ export const createBillingPageDeps = (client: ApiClient): BillingPageDeps => ({
         expireAt: summary.purchasedTokensExpireAt,
         expiringCount: summary.purchasedTokensExpiringCount,
       },
+      scheduledChange: summary.scheduledChange,
       storage: {
         quotaBytes: summary.storage.quotaBytes,
         usedBytes: summary.storage.usedBytes,

@@ -50,7 +50,7 @@ export const createLandingPageDeps = (client: BillingApiClient): LandingPageDeps
   getTariffs: async () => {
     const data = await request(
       client.GET('/api/tariffs', {
-        params: { query: { ServiceId: 'LaraueBoards' } },
+        params: { query: { CurrencyCode: 'USD', ServiceId: 'LaraueBoards' } },
       }),
     )
     return {

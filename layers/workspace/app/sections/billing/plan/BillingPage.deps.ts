@@ -28,7 +28,13 @@ type BillingPageCommonData = {
   // When the current period of the plan ends, `null` when it has no end.
   periodEndsAt: null | string
   // Whether the allowance starts over then (a Free plan) or the plan ends (a paid one).
+  autoRenews?: boolean
   periodResets: boolean
+  scheduledChange?: null | {
+    effectiveAt: string
+    storageAddonId: null | string
+    tariffCode: string
+  }
   // Tokens bought in packs, on top of the plan and spent after its own.
   purchasedTokens: BillingPurchasedTokensViewModel
   // The organization's file storage.
@@ -48,5 +54,6 @@ export type BillingPageData =
     })
 
 export type BillingPageDeps = {
+  managementLink: () => Promise<null | string>
   view: (input: { signal?: AbortSignal }) => Promise<BillingPageData>
 }

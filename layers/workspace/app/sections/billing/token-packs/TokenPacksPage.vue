@@ -36,7 +36,7 @@
                 <li>{{ expiration(pack) }}</li>
               </ul>
               <BaseButton
-                :disabled="!page.canPay"
+                :disabled="!paymentsAvailable || !page.canPay"
                 @click="select(pack)">
                 <IconArrowRight />
                 {{ t('select') }}
@@ -45,9 +45,9 @@
           </div>
 
           <p
-            v-if="!page.canPay"
+            v-if="!paymentsAvailable || !page.canPay"
             class="muted">
-            {{ t('ownerOnly') }}
+            {{ t(paymentsAvailable ? 'ownerOnly' : 'unavailable') }}
           </p>
         </template>
         <PaymentDialog
@@ -58,6 +58,7 @@
           :on-confirm="pay"
           :pending="checkout.pending.value"
           :price="state.pack?.formattedPrice"
+          :price-note="t('beforeTax')"
           :title="t('dialogTitle', { pack: state.pack?.title ?? '' })" />
       </section>
     </template>
@@ -69,6 +70,7 @@ import { IconArrowRight } from '@tabler/icons-vue'
 import { computed, reactive, useTemplateRef } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 
+import { useRuntimeConfig } from '#app'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseButton from '#layers/core/app/ui/components/BaseButton.vue'
 import BaseEmptyState from '#layers/core/app/ui/components/BaseEmptyState.vue'
@@ -92,9 +94,12 @@ const props = defineProps<{
   onPay: (url: string) => void
 }>()
 
+const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
+
 const { t } = useI18n({
   en: {
     back: 'Back to the plan',
+    beforeTax: 'before tax',
     description:
       'A token pack tops up your balance once. Its tokens are used after the tokens of your plan are spent.',
     dialogTitle: 'Token pack “{pack}”',
@@ -108,9 +113,11 @@ const { t } = useI18n({
     spentAfterPlan: 'Spent after the tokens of your plan',
     title: 'Buy tokens',
     tokens: '{count} tokens',
+    unavailable: 'Payments are temporarily unavailable.',
   },
   ru: {
     back: 'Назад к тарифу',
+    beforeTax: 'без налога',
     description:
       'Пакет токенов пополняет баланс один раз. Его токены тратятся после того, как закончатся токены вашего тарифа.',
     dialogTitle: 'Пакет токенов «{pack}»',
@@ -124,6 +131,7 @@ const { t } = useI18n({
     spentAfterPlan: 'Тратится после токенов вашего тарифа',
     title: 'Купить токены',
     tokens: '{count} токенов',
+    unavailable: 'Оплата временно недоступна.',
   },
 })
 

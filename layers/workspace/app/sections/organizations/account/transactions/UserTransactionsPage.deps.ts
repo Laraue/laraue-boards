@@ -1,4 +1,10 @@
-export type TransactionReason = 'DailyGrant' | 'Expiry' | 'Purchase' | 'Spend' | 'TariffGrant'
+export type TransactionReason =
+  | 'DailyGrant'
+  | 'Expiry'
+  | 'Purchase'
+  | 'Revoked'
+  | 'Spend'
+  | 'TariffGrant'
 
 export type TransactionStatus = 'Canceled' | 'Confirmed' | 'Started'
 

@@ -2,6 +2,8 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { afterEach, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 
+import { useRuntimeConfig } from '#app'
+
 import type { TokenPacksPageDeps } from './TokenPacksPage.deps'
 import TokenPacksPage from './TokenPacksPage.vue'
 
@@ -18,9 +20,9 @@ const createDeps = (
 ): TokenPacksPageDeps => ({
   getTokenPacks: vi.fn<TokenPacksPageDeps['getTokenPacks']>(async () => [
     {
-      currencyCode: 'RUB',
+      currencyCode: 'USD',
       expirationMonths: 6,
-      formattedPrice: '250₽',
+      formattedPrice: '3$',
       id: 'small-id',
       title: 'Small',
       tokens: 100_000,
@@ -50,7 +52,7 @@ it('lists the token packs with their tokens, expiry and price', async () => {
   await mountPage(createDeps())
 
   await expect.element(page.getByText('Small', { exact: true })).toBeVisible()
-  await expect.element(page.getByText('250₽', { exact: true })).toBeVisible()
+  await expect.element(page.getByText('3$', { exact: true })).toBeVisible()
   await expect.element(page.getByText('100,000 tokens')).toBeVisible()
   await expect.element(page.getByText('Valid for 6 months')).toBeVisible()
 })
@@ -63,7 +65,7 @@ it('asks to accept the offer in a dialog before paying for the selected pack', a
   await page.getByRole('button', { name: 'Select this pack' }).click()
 
   await expect.element(page.getByRole('dialog')).toBeVisible()
-  const pay = page.getByRole('button', { name: 'Pay 250₽' })
+  const pay = page.getByRole('button', { name: 'Pay 3$' })
   await expect.element(pay).toBeDisabled()
   expect(deps.startCheckout).not.toHaveBeenCalled()
 
@@ -72,7 +74,7 @@ it('asks to accept the offer in a dialog before paying for the selected pack', a
 
   await vi.waitFor(() =>
     expect(deps.startCheckout).toHaveBeenCalledWith({
-      currencyCode: 'RUB',
+      currencyCode: 'USD',
       itemId: 'small-id',
       kind: 'TokenPack',
     }),
@@ -103,4 +105,18 @@ it('links back to the plan', async () => {
   await expect
     .element(page.getByRole('link', { name: 'Back to the plan' }))
     .toHaveAttribute('href', '/organizations/acme-ab12/account/plan')
+})
+
+it('keeps prices visible and disables purchases while payments are unavailable', async () => {
+  const config = useRuntimeConfig().public
+  const token = config.paddleClientToken
+  config.paddleClientToken = ''
+  try {
+    await mountPage(createDeps())
+    await expect.element(page.getByText('Small', { exact: true })).toBeVisible()
+    await expect.element(page.getByText('Payments are temporarily unavailable.')).toBeVisible()
+    await expect.element(page.getByRole('button', { name: 'Select this pack' })).toBeDisabled()
+  } finally {
+    config.paddleClientToken = token
+  }
 })

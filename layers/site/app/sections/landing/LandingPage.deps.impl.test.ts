@@ -19,7 +19,7 @@ const personal = {
   type: 'LaraueBoardsPersonal',
 }
 
-test('requests the Boards tariffs without choosing a currency', async () => {
+test('requests the Boards tariffs in USD', async () => {
   const { client, requests } = createTestBillingApiClient(() => ({
     personalSubscriptions: [],
     storageAddons: [],
@@ -30,7 +30,7 @@ test('requests the Boards tariffs without choosing a currency', async () => {
 
   const url = new URL(requests[0]!.url)
   assert.equal(url.pathname, '/api/tariffs')
-  assert.equal(url.searchParams.has('CurrencyCode'), false)
+  assert.equal(url.searchParams.get('CurrencyCode'), 'USD')
   assert.equal(url.searchParams.get('ServiceId'), 'LaraueBoards')
 })
 

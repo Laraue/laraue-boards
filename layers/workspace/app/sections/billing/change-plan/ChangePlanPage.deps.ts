@@ -1,5 +1,6 @@
 export type ChangePlanPageData = {
   canPay: boolean
+  hasPaidPeriod: boolean
   kind: 'personal' | 'team'
   // The storage add-on the current plan has, `null` for none.
   storageAddonId: null | string
@@ -40,12 +41,24 @@ export type CheckoutResult =
   // The plan and add-on would give less storage than the files already take: nothing was started.
   | { excessBytes: number; kind: 'storageOverLimit'; quotaBytes: number; usedBytes: number }
 
+type PlanChangeInput = { storageAddonId: null | string; tariffId: string }
+export type PlanChangeResult = {
+  chargedMinorUnits: number
+  currencyCode: string
+  effectiveAt: null | string
+  outcome: 'Applied' | 'Refused' | 'Scheduled' | 'Unchanged' | 'Unspecified'
+  refusal: string
+  storageOverLimit: null | { quotaBytes: number; usedBytes: number }
+}
+
 export type ChangePlanPageDeps = {
+  apply: (input: PlanChangeInput) => Promise<PlanChangeResult>
   getPlans: (input: { signal?: AbortSignal }) => Promise<{
     personal: BillingPlanViewModel[]
     storageAddons: StorageAddonViewModel[]
     team: BillingPlanViewModel[]
   }>
+  preview: (input: PlanChangeInput) => Promise<PlanChangeResult>
   startCheckout: (input: {
     currencyCode: string
     itemId: string

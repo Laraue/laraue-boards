@@ -13,6 +13,7 @@ afterEach(async () => {
 })
 
 const createDeps = (overrides: Partial<BillingPageDeps> = {}, canPay = true): BillingPageDeps => ({
+  managementLink: vi.fn<BillingPageDeps['managementLink']>(),
   view: vi.fn<BillingPageDeps['view']>(async () => ({
     canPay,
     freeTeamOrganizations: { limit: 2, remaining: 1, used: 1 },
@@ -125,7 +126,7 @@ it('says when a paid plan ends and that all the purchased tokens expire together
     }),
   )
 
-  await expect.element(page.getByText('Active until Nov 6, 2026')).toBeVisible()
+  await expect.element(page.getByText('Plan ends on Nov 6, 2026')).toBeVisible()
   await expect
     .element(
       page.getByText(
@@ -251,4 +252,19 @@ it('shows the storage left and what to do when it is over the limit', async () =
   await page.getByRole('button', { name: 'Get more storage' }).click()
 
   expect(onChangePlan).toHaveBeenCalled()
+})
+
+it('explains a scheduled storage removal when the tariff stays the same', async () => {
+  const deps = createDeps()
+  const summary = await deps.view({})
+  vi.mocked(deps.view).mockResolvedValue({
+    ...summary,
+    scheduledChange: {
+      effectiveAt: '2027-01-02T12:00:00Z',
+      storageAddonId: null,
+      tariffCode: summary.subscriptionCode,
+    },
+  })
+  await mountPage(deps)
+  await expect.element(page.getByText('Extra storage ends on Jan 2, 2027')).toBeVisible()
 })

@@ -43,10 +43,9 @@
                   {{ t('storageAddonsAvailable', { addons: addonTitles }) }}
                 </li>
               </ul>
-              <!-- A paid plan is extended, or its storage changed, by paying for it again. -->
               <BaseButton
                 v-if="isCurrent(page, plan) && !plan.isFree"
-                :disabled="!page.canPay"
+                :disabled="!paymentsAvailable || !page.canPay"
                 @click="select(page, plan)">
                 <IconRefresh />
                 {{ t('extend') }}
@@ -59,7 +58,7 @@
               </BaseButton>
               <BaseButton
                 v-else-if="!plan.isFree"
-                :disabled="!page.canPay"
+                :disabled="!paymentsAvailable || !page.canPay"
                 @click="select(page, plan)">
                 <IconArrowRight />
                 {{ t('select') }}
@@ -68,20 +67,23 @@
           </div>
 
           <p
-            v-if="!page.canPay"
+            v-if="!paymentsAvailable || !page.canPay"
             class="muted">
-            {{ t('ownerOnly') }}
+            {{ t(paymentsAvailable ? 'ownerOnly' : 'unavailable') }}
           </p>
         </template>
         <PaymentDialog
           ref="paymentDialog"
           :conditions="dialogConditions"
-          :message="checkout.message.value"
-          :note="t('period')"
+          :confirm-label="page.hasPaidPeriod ? (quote ? t('confirm') : t('preview')) : undefined"
+          :message="
+            changeMessage || preview.message.value || apply.message.value || checkout.message.value
+          "
+          :note="quoteNote || t('period')"
           :on-confirm="pay"
-          :pending="checkout.pending.value"
+          :pending="busy"
           :price="price"
-          :price-note="`/ ${t('perMonth')}`"
+          :price-note="t('monthlyBeforeTax')"
           :title="t('dialogTitle', { plan: state.plan?.title ?? '' })">
           <BaseField
             v-if="state.plan?.storageAddonPrices.length"
@@ -89,6 +91,7 @@
             :label="t('extraStorage')">
             <BaseSelect
               v-model="state.storageAddonId"
+              :disabled="busy"
               full-width
               :options="storageOptions" />
           </BaseField>
@@ -111,9 +114,10 @@
 
 <script setup lang="ts">
 import { IconArrowRight, IconCheck, IconRefresh } from '@tabler/icons-vue'
-import { computed, reactive, useTemplateRef } from 'vue'
+import { computed, reactive, useTemplateRef, ref, watch } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 
+import { useRuntimeConfig } from '#app'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseButton from '#layers/core/app/ui/components/BaseButton.vue'
 import BaseEmptyState from '#layers/core/app/ui/components/BaseEmptyState.vue'
@@ -125,6 +129,7 @@ import type {
   ChangePlanPageData,
   ChangePlanPageDeps,
   CheckoutResult,
+  PlanChangeResult,
 } from '#layers/workspace/app/sections/billing/change-plan/ChangePlanPage.deps'
 import PaymentDialog from '#layers/workspace/app/sections/billing/components/PaymentDialog/PaymentDialog.vue'
 import AppBackLink from '#layers/workspace/app/shared/components/AppBackLink.vue'
@@ -141,21 +146,30 @@ const props = defineProps<{
   onPay: (url: string) => void
 }>()
 
-const { t } = useI18n({
+const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
+
+const { locale, t } = useI18n({
   en: {
     active: 'This plan is active',
     back: 'Back to the plan',
+    cancelled: 'Resume renewal in Manage subscription before changing plans.',
+    charge: 'Due today: {amount}, including applicable tax.',
+    confirm: 'Confirm change',
     dialogTitle: 'Plan “{plan}”',
-    extend: 'Extend or change storage',
+    extend: 'Manage this plan',
     extraStorage: 'Extra storage',
     issuesPerMonthLimit: '{count} issues per month',
+    legacy: 'Continue to checkout to buy this plan.',
     loadError: 'Could not load the plans',
     loading: 'Loading the plans…',
+    monthlyBeforeTax: '/ month before tax',
     noPlans: 'There are no plans to buy yet.',
     ownerOnly: 'Only the organization owner can pay for the plan.',
-    period: 'Paid for one month, then the plan ends unless you extend it',
+    period: 'Billed monthly until canceled',
     perMonth: 'month',
     plans: 'Change plan',
+    preview: 'Preview change',
+    refused: 'This change is unavailable. Check your subscription and try again.',
     select: 'Select this plan',
     storage: '{size} of file storage',
     storageAddon: '{title} for {price} / month',
@@ -164,22 +178,32 @@ const { t } = useI18n({
     storageOverLimit:
       'Your files take {used}, and this choice gives {quota}. Delete {excess} of files first, or choose more storage.',
     storageTotal: '{size} of file storage in total',
+    switchOn: 'Nothing due today. Switches on {date}.',
     tokensPerMonth: '{count} tokens per month',
+    unavailable: 'Payments are temporarily unavailable.',
+    unchanged: 'Keep the current plan and clear any scheduled change.',
   },
   ru: {
     active: 'Этот тариф активен',
     back: 'Назад к тарифу',
+    cancelled: 'Сначала возобновите продление в настройках подписки.',
+    charge: 'К оплате сегодня: {amount} с учётом применимого налога.',
+    confirm: 'Подтвердить изменение',
     dialogTitle: 'Тариф «{plan}»',
-    extend: 'Продлить или изменить место',
+    extend: 'Изменить тариф',
     extraStorage: 'Дополнительное место',
     issuesPerMonthLimit: '{count} задач в месяц',
+    legacy: 'Перейдите к оплате, чтобы купить этот тариф.',
     loadError: 'Не удалось загрузить тарифы',
     loading: 'Загрузка тарифов…',
+    monthlyBeforeTax: '/ месяц без налога',
     noPlans: 'Пока нет тарифов для покупки.',
     ownerOnly: 'Оплатить тариф может только владелец организации.',
-    period: 'Оплата за один месяц, затем тариф закончится, если его не продлить',
+    period: 'Ежемесячная оплата до отмены подписки',
     perMonth: 'месяц',
     plans: 'Сменить тариф',
+    preview: 'Рассчитать изменение',
+    refused: 'Изменение недоступно. Проверьте подписку и попробуйте снова.',
     select: 'Выбрать тариф',
     storage: '{size} для файлов',
     storageAddon: '{title} за {price} / месяц',
@@ -188,11 +212,14 @@ const { t } = useI18n({
     storageOverLimit:
       'Ваши файлы занимают {used}, а при таком выборе будет {quota}. Сначала удалите файлы на {excess} или выберите больше места.',
     storageTotal: 'Всего {size} для файлов',
+    switchOn: 'Сегодня списания не будет. Тариф изменится {date}.',
     tokensPerMonth: '{count} токенов в месяц',
+    unavailable: 'Оплата временно недоступна.',
+    unchanged: 'Сохранить текущий тариф и отменить запланированное изменение.',
   },
 })
 
-const { formatNumber, formatStorageSize } = useFormatters()
+const { formatDate, formatNumber, formatStorageSize } = useFormatters()
 const paymentDialog = useTemplateRef('paymentDialog')
 
 // The add-on is chosen in the dialog; '' is "no extra storage", the select needs a string value.
@@ -215,6 +242,41 @@ const { data: planOptions } = await useApiQuery('billing-plans', (signal) =>
 )
 
 const checkout = useApiAction(props.deps.startCheckout)
+
+const preview = useApiAction(props.deps.preview)
+const apply = useApiAction(props.deps.apply)
+const busy = computed(() => checkout.pending.value || preview.pending.value || apply.pending.value)
+const quote = ref<PlanChangeResult>()
+const changeMessage = ref('')
+const quoteNote = computed(() => {
+  const result = quote.value
+  if (!result) {
+    return ''
+  }
+  if (result.refusal === 'NoRenewingPlan') {
+    return t('legacy')
+  }
+  if (result.outcome === 'Scheduled' && result.effectiveAt) {
+    return t('switchOn', { date: formatDate(result.effectiveAt) })
+  }
+  if (result.outcome === 'Unchanged') {
+    return t('unchanged')
+  }
+  return t('charge', {
+    amount: new Intl.NumberFormat(locale.value, {
+      currency: result.currencyCode || 'USD',
+      style: 'currency',
+    }).format(result.chargedMinorUnits / 100),
+  })
+})
+const clearQuote = () => {
+  quote.value = undefined
+  changeMessage.value = ''
+  preview.message.value = undefined
+  apply.message.value = undefined
+  state.overLimit = undefined
+}
+watch(() => state.storageAddonId, clearQuote, { flush: 'sync' })
 
 const selectedAddon = computed(() =>
   planOptions.value?.storageAddons.find((addon) => addon.id === state.storageAddonId),
@@ -265,6 +327,7 @@ const isCurrent = (page: ChangePlanPageData, plan: BillingPlanViewModel) =>
 
 // The add-on the plan has stays chosen, so paying again keeps the storage unless it's changed.
 const select = (page: ChangePlanPageData, plan: BillingPlanViewModel) => {
+  clearQuote()
   state.plan = plan
   state.storageAddonId = plan.storageAddonPrices.some(
     (addonPrice) => addonPrice.addonId === page.storageAddonId,
@@ -278,10 +341,39 @@ const select = (page: ChangePlanPageData, plan: BillingPlanViewModel) => {
 
 const pay = async () => {
   const { plan } = state
-  if (!plan) {
+  if (!plan || busy.value) {
     return
   }
   state.overLimit = undefined
+  if (data.value?.hasPaidPeriod && quote.value?.refusal !== 'NoRenewingPlan') {
+    const input = { storageAddonId: state.storageAddonId || null, tariffId: plan.id }
+    const confirming = Boolean(quote.value)
+    const response = await (confirming ? apply : preview).execute(input)
+    if (!response || state.plan !== plan || state.storageAddonId !== (input.storageAddonId ?? '')) {
+      return
+    }
+    const change = response.value
+    clearQuote()
+    if (change.refusal === 'NoRenewingPlan' && !confirming) {
+      quote.value = change
+    } else if (change.storageOverLimit) {
+      const { quotaBytes, usedBytes } = change.storageOverLimit
+      state.overLimit = {
+        excessBytes: usedBytes - quotaBytes,
+        kind: 'storageOverLimit',
+        quotaBytes,
+        usedBytes,
+      }
+    } else if (change.outcome === 'Refused' || change.outcome === 'Unspecified') {
+      changeMessage.value = t(change.refusal === 'RenewalCancelled' ? 'cancelled' : 'refused')
+    } else if (confirming) {
+      paymentDialog.value?.close()
+      await refresh()
+    } else {
+      quote.value = change
+    }
+    return
+  }
   const result = await checkout.execute({
     currencyCode: plan.currencyCode,
     itemId: plan.id,

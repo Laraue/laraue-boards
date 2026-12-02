@@ -5,8 +5,8 @@ import { createTestApiClient, createTestBillingApiClient } from '#infrastructure
 import { createChangePlanPageDeps } from './ChangePlanPage.deps.impl'
 
 const tariff = (overrides: Record<string, unknown> = {}) => ({
-  currencyCode: 'RUB',
-  formattedPrice: '334₽',
+  currencyCode: 'USD',
+  formattedPrice: '4$',
   id: 'tariff-id',
   includedStorageMegabytes: 1024,
   includedTokensCount: '300000',
@@ -25,13 +25,13 @@ test('offers all plans, priced as Billing returns them', async () => {
       tariff({
         id: 'plus-id',
         limitIssuesPerMonth: 500,
-        storageAddonPrices: [{ formattedPrice: '417₽', price: 417, storageAddonId: 'addon-10' }],
+        storageAddonPrices: [{ formattedPrice: '5$', price: 417, storageAddonId: 'addon-10' }],
       }),
     ],
     storageAddons: [
       {
-        currencyCode: 'RUB',
-        formattedPrice: '84₽',
+        currencyCode: 'USD',
+        formattedPrice: '1$',
         id: 'addon-10',
         price: 84,
         storageMegabytes: 10240,
@@ -47,7 +47,7 @@ test('offers all plans, priced as Billing returns them', async () => {
   const url = new URL(requests[0]!.url)
   assert.equal(url.pathname, '/api/tariffs')
   assert.equal(url.searchParams.get('ServiceId'), 'LaraueBoards')
-  assert.isFalse(url.searchParams.has('CurrencyCode'))
+  assert.equal(url.searchParams.get('CurrencyCode'), 'USD')
   assert.deepEqual(
     plans.personal.map((plan) => [plan.id, plan.isFree]),
     [
@@ -56,18 +56,18 @@ test('offers all plans, priced as Billing returns them', async () => {
     ],
   )
   assert.deepEqual(plans.personal[1], {
-    currencyCode: 'RUB',
-    formattedPrice: '334₽',
+    currencyCode: 'USD',
+    formattedPrice: '4$',
     id: 'plus-id',
     isFree: false,
     issuesPerMonth: 500,
-    storageAddonPrices: [{ addonId: 'addon-10', formattedPrice: '417₽' }],
+    storageAddonPrices: [{ addonId: 'addon-10', formattedPrice: '5$' }],
     storageMegabytes: 1024,
     title: 'Plus',
     tokens: 300_000,
   })
   assert.deepEqual(plans.storageAddons, [
-    { formattedPrice: '84₽', id: 'addon-10', storageMegabytes: 10_240, title: '+10 GB' },
+    { formattedPrice: '1$', id: 'addon-10', storageMegabytes: 10_240, title: '+10 GB' },
   ])
   assert.deepEqual(
     plans.team.map((plan) => plan.id),
@@ -84,7 +84,7 @@ test('starts a subscription checkout and returns the payment address', async () 
 
   const deps = createChangePlanPageDeps(client, createTestBillingApiClient().client)
   const checkout = await deps.startCheckout({
-    currencyCode: 'RUB',
+    currencyCode: 'USD',
     itemId: 'plus-id',
     kind: 'Subscription',
     storageAddonId: 'addon-10',
@@ -93,7 +93,7 @@ test('starts a subscription checkout and returns the payment address', async () 
   assert.deepEqual(checkout, { kind: 'payment', url: 'https://pay.example/checkout' })
   assert.equal(new URL(requests[0]!.url).pathname, '/api/billing/checkout')
   assert.deepEqual(await requests[0]!.json(), {
-    currencyCode: 'RUB',
+    currencyCode: 'USD',
     itemId: 'plus-id',
     kind: 'Subscription',
     storageAddonId: 'addon-10',
@@ -111,7 +111,7 @@ test('returns how much to delete when the checkout gives less storage than is us
 
   assert.deepEqual(
     await deps.startCheckout({
-      currencyCode: 'RUB',
+      currencyCode: 'USD',
       itemId: 'plus-id',
       kind: 'Subscription',
       storageAddonId: null,
@@ -131,6 +131,7 @@ test('maps only the summary needed to choose a plan', async () => {
 
   assert.deepEqual(await deps.view({}), {
     canPay: true,
+    hasPaidPeriod: false,
     kind: 'personal',
     storageAddonId: 'addon-10',
     storageUsedBytes: 2_000,
@@ -173,4 +174,29 @@ test('preserves cancellation of a Billing request', async () => {
     name: 'AbortError',
   })
   assert.lengthOf(requests, 1)
+})
+
+test('forwards the selected items and the quoted charge through preview and apply', async () => {
+  const quote = {
+    chargedMinorUnits: 354,
+    currencyCode: 'USD',
+    effectiveAt: null,
+    outcome: 'Applied',
+    refusal: 'Unspecified',
+    storageOverLimit: null,
+  }
+  const { client, requests } = createTestApiClient(() => quote)
+  const deps = createChangePlanPageDeps(client, createTestBillingApiClient().client)
+  const selection = { storageAddonId: 'addon-50', tariffId: 'plus-id' }
+
+  expect(await deps.preview(selection)).toEqual(quote)
+  expect(await deps.apply(selection)).toEqual(quote)
+  expect(requests.map((request) => [request.method, new URL(request.url).pathname])).toEqual([
+    ['POST', '/api/billing/plan-change/preview'],
+    ['POST', '/api/billing/plan-change'],
+  ])
+  expect(await Promise.all(requests.map((request) => request.json()))).toEqual([
+    selection,
+    selection,
+  ])
 })
