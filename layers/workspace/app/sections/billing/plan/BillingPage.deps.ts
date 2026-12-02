@@ -30,7 +30,11 @@ type BillingPageCommonData = {
   // Whether the allowance starts over then (a Free plan) or the plan ends (a paid one).
   autoRenews?: boolean
   periodResets: boolean
-  scheduledChange?: null | { effectiveAt: string; tariffCode: string }
+  scheduledChange?: null | {
+    effectiveAt: string
+    storageAddonId: null | string
+    tariffCode: string
+  }
   // Tokens bought in packs, on top of the plan and spent after its own.
   purchasedTokens: BillingPurchasedTokensViewModel
   // The organization's file storage.

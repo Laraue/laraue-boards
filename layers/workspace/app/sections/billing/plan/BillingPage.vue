@@ -35,12 +35,7 @@
         </div>
 
         <p v-if="page.scheduledChange">
-          {{
-            t('scheduled', {
-              plan: page.scheduledChange.tariffCode,
-              date: formatDate(page.scheduledChange.effectiveAt),
-            })
-          }}
+          {{ scheduledText(page.scheduledChange, page.subscriptionCode) }}
         </p>
         <BaseButton
           v-if="page.canPay && !page.periodResets && page.periodEndsAt"
@@ -191,6 +186,8 @@ const { t } = useI18n({
     resetsOn: 'Resets on {date}',
     scheduled: 'Switches to {plan} on {date}',
     storage: 'Storage left',
+    storageChanges: 'Extra storage changes on {date}',
+    storageEnds: 'Extra storage ends on {date}',
     storageOver:
       '{used} used of {limit}: new files can’t be attached until you delete some or get more storage',
     teamPlan: 'Team plan',
@@ -220,6 +217,8 @@ const { t } = useI18n({
     resetsOn: 'Обновится {date}',
     scheduled: 'Переход на {plan} — {date}',
     storage: 'Осталось места',
+    storageChanges: 'Объём дополнительного места изменится {date}',
+    storageEnds: 'Дополнительное место отключится {date}',
     storageOver:
       'занято {used} из {limit}: новые файлы нельзя прикрепить, пока вы не удалите часть файлов или не увеличите хранилище',
     teamPlan: 'Командный тариф',
@@ -248,6 +247,16 @@ const manage = async () => {
   } else if (result) {
     management.message.value = t('unavailable')
   }
+}
+const scheduledText = (
+  change: NonNullable<BillingPageData['scheduledChange']>,
+  currentPlan: string,
+) => {
+  const date = formatDate(change.effectiveAt)
+  if (change.tariffCode !== currentPlan) {
+    return t('scheduled', { date, plan: change.tariffCode })
+  }
+  return t(change.storageAddonId ? 'storageChanges' : 'storageEnds', { date })
 }
 const periodText = (page: BillingPageData) =>
   page.periodEndsAt

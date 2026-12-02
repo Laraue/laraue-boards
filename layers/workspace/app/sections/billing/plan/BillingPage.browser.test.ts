@@ -253,3 +253,18 @@ it('shows the storage left and what to do when it is over the limit', async () =
 
   expect(onChangePlan).toHaveBeenCalled()
 })
+
+it('explains a scheduled storage removal when the tariff stays the same', async () => {
+  const deps = createDeps()
+  const summary = await deps.view({})
+  vi.mocked(deps.view).mockResolvedValue({
+    ...summary,
+    scheduledChange: {
+      effectiveAt: '2027-01-02T12:00:00Z',
+      storageAddonId: null,
+      tariffCode: summary.subscriptionCode,
+    },
+  })
+  await mountPage(deps)
+  await expect.element(page.getByText('Extra storage ends on Jan 2, 2027')).toBeVisible()
+})
