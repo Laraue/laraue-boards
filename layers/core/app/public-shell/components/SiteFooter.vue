@@ -53,7 +53,9 @@
       <p>{{ sellerDetails.name[locale] }}, {{ sellerDetails.status[locale] }}</p>
       <p>{{ t('registration_number') }}: {{ sellerDetails.registrationNumber }}</p>
       <p>{{ sellerDetails.address[locale] }}</p>
-      <p><a :href="`mailto:${sellerDetails.email}`">{{ sellerDetails.email }}</a></p>
+      <p>
+        <a :href="`mailto:${sellerDetails.email}`">{{ sellerDetails.email }}</a>
+      </p>
     </div>
   </footer>
 </template>
@@ -78,8 +80,8 @@ const { locale, t } = useI18n({
     compare_trello: 'Boards vs Trello',
     documentation: 'Documentation',
     footer_privacy: 'Privacy policy',
-    footer_terms: 'Public offer',
     footer_refunds: 'Refund policy',
+    footer_terms: 'Public offer',
     registration_number: 'Registration number',
     support: 'Support',
   },
@@ -88,8 +90,8 @@ const { locale, t } = useI18n({
     compare_trello: 'Boards и Trello',
     documentation: 'Документация',
     footer_privacy: 'Политика конфиденциальности',
-    footer_terms: 'Публичная оферта',
     footer_refunds: 'Условия возврата',
+    footer_terms: 'Публичная оферта',
     registration_number: 'Регистрационный номер',
     support: 'Поддержка',
   },
