@@ -29,10 +29,11 @@ export const createChangePlanPageDeps = (
   client: ApiClient,
   billingClient: BillingApiClient,
 ): ChangePlanPageDeps => ({
+  apply: (body) => request(client.POST('/api/billing/plan-change', { body })),
   getPlans: async ({ signal }) => {
     const tariffs = await request(
       billingClient.GET('/api/tariffs', {
-        params: { query: { ServiceId: 'LaraueBoards' } },
+        params: { query: { CurrencyCode: 'USD', ServiceId: 'LaraueBoards' } },
         signal,
       }),
     )
@@ -48,6 +49,7 @@ export const createChangePlanPageDeps = (
       team: tariffs.teamSubscriptions.map(mapPlan),
     }
   },
+  preview: (body) => request(client.POST('/api/billing/plan-change/preview', { body })),
   startCheckout: async ({ currencyCode, itemId, kind, storageAddonId }) => {
     const checkout = await request(
       client.POST('/api/billing/checkout', {
@@ -66,6 +68,7 @@ export const createChangePlanPageDeps = (
 
     return {
       canPay: summary.canPay,
+      hasPaidPeriod: Boolean(summary.autoRenews || (summary.periodEndsAt && !summary.periodResets)),
       kind: summary.$type === 'personal' ? 'personal' : 'team',
       storageAddonId: summary.storage.storageAddonId ?? null,
       storageUsedBytes: summary.storage.usedBytes,

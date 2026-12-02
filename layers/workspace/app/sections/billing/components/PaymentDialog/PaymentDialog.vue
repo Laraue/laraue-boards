@@ -54,7 +54,7 @@
         type="submit"
         variant="primary">
         <IconCreditCard />
-        {{ t('pay', { price: price ?? '' }) }}
+        {{ confirmLabel ?? t('pay', { price: price ?? '' }) }}
       </BaseButton>
     </template>
   </BaseDialog>
@@ -76,6 +76,7 @@ import BaseDialog from '#layers/core/app/ui/components/BaseDialog.vue'
 defineProps<{
   // What is bought, one line each, e.g. the tokens and the limits that come with it.
   conditions: string[]
+  confirmLabel?: string
   message: string | undefined
   // A short remark under the conditions, e.g. how long the purchase lasts.
   note?: string

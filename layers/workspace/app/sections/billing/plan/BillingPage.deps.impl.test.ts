@@ -7,6 +7,7 @@ import { createBillingPageDeps } from './BillingPage.deps.impl'
 test('maps the billing summary and its nullable limits', async () => {
   const { client } = createTestApiClient(() => ({
     $type: 'personal',
+    autoRenews: false,
     canPay: true,
     freeTeamOrganizations: { limit: 2, remaining: 1, used: 1 },
     issuesPerMonth: null,
@@ -16,12 +17,14 @@ test('maps the billing summary and its nullable limits', async () => {
     purchasedTokensCount: 0,
     purchasedTokensExpireAt: null,
     purchasedTokensExpiringCount: 0,
+    scheduledChange: null,
     storage: { quotaBytes: 1_073_741_824, storageAddonId: null, usedBytes: 5_000 },
     subscriptionCode: 'Pro',
     tokens: { limit: 1000, remaining: 850, used: 150 },
   }))
 
   assert.deepEqual(await createBillingPageDeps(client).view({}), {
+    autoRenews: false,
     canPay: true,
     freeTeamOrganizations: { limit: 2, remaining: 1, used: 1 },
     issuesPerMonth: null,
@@ -30,6 +33,7 @@ test('maps the billing summary and its nullable limits', async () => {
     periodEndsAt: null,
     periodResets: false,
     purchasedTokens: { count: 0, expireAt: null, expiringCount: 0 },
+    scheduledChange: null,
     storage: { quotaBytes: 1_073_741_824, usedBytes: 5_000 },
     subscriptionCode: 'Pro',
     tokens: { limit: 1000, remaining: 850, used: 150 },
@@ -66,6 +70,7 @@ test('maps the period and the purchased tokens of the summary', async () => {
 test('maps a team billing summary without personal usage', async () => {
   const { client } = createTestApiClient(() => ({
     $type: 'team',
+    autoRenews: false,
     canPay: false,
     issuesPerMonth: { limit: 100, remaining: 75, used: 25 },
     issuesResetAt: null,
@@ -74,12 +79,14 @@ test('maps a team billing summary without personal usage', async () => {
     purchasedTokensCount: 0,
     purchasedTokensExpireAt: null,
     purchasedTokensExpiringCount: 0,
+    scheduledChange: null,
     storage: { quotaBytes: 104_857_600, storageAddonId: null, usedBytes: 0 },
     subscriptionCode: 'Team',
     tokens: { limit: 5000, remaining: 4200, used: 800 },
   }))
 
   assert.deepEqual(await createBillingPageDeps(client).view({}), {
+    autoRenews: false,
     canPay: false,
     issuesPerMonth: { limit: 100, remaining: 75, used: 25 },
     issuesResetAt: null,
@@ -87,6 +94,7 @@ test('maps a team billing summary without personal usage', async () => {
     periodEndsAt: null,
     periodResets: false,
     purchasedTokens: { count: 0, expireAt: null, expiringCount: 0 },
+    scheduledChange: null,
     storage: { quotaBytes: 104_857_600, usedBytes: 0 },
     subscriptionCode: 'Team',
     tokens: { limit: 5000, remaining: 4200, used: 800 },

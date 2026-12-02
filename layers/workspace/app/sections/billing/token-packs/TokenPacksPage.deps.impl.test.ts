@@ -6,24 +6,24 @@ import { createTokenPacksPageDeps } from './TokenPacksPage.deps.impl'
 
 const small = {
   code: 'small',
-  currencyCode: 'RUB',
+  currencyCode: 'USD',
   expirationDuration: 6,
   expirationPeriod: 'Month',
-  formattedPrice: '250₽',
+  formattedPrice: '3$',
   id: 'small-id',
   price: 250,
   title: 'Small',
   tokensCount: '100000',
 }
 
-test('requests the token packs without choosing a currency', async () => {
+test('requests the token packs in USD', async () => {
   const { client, requests } = createTestBillingApiClient(() => ({ tokenPacks: [] }))
 
   await createTokenPacksPageDeps(createTestApiClient().client, client).getTokenPacks({})
 
   const url = new URL(requests[0]!.url)
   assert.equal(url.pathname, '/api/token-packs')
-  assert.equal(url.searchParams.has('CurrencyCode'), false)
+  assert.equal(url.searchParams.get('CurrencyCode'), 'USD')
 })
 
 test('maps the packs to the view model', async () => {
@@ -38,17 +38,17 @@ test('maps the packs to the view model', async () => {
 
   assert.deepEqual(await deps.getTokenPacks({}), [
     {
-      currencyCode: 'RUB',
+      currencyCode: 'USD',
       expirationMonths: 6,
-      formattedPrice: '250₽',
+      formattedPrice: '3$',
       id: 'small-id',
       title: 'Small',
       tokens: 100_000,
     },
     {
-      currencyCode: 'RUB',
+      currencyCode: 'USD',
       expirationMonths: null,
-      formattedPrice: '250₽',
+      formattedPrice: '3$',
       id: 'forever-id',
       title: 'Forever',
       tokens: 100_000,
@@ -72,14 +72,14 @@ test('starts a token pack checkout and returns the payment address', async () =>
 
   const deps = createTokenPacksPageDeps(client, createTestBillingApiClient().client)
   const checkout = await deps.startCheckout({
-    currencyCode: 'RUB',
+    currencyCode: 'USD',
     itemId: 'small-id',
     kind: 'TokenPack',
   })
 
   assert.equal(checkout.url, 'https://pay.example/checkout')
   assert.deepEqual(await requests[0]!.json(), {
-    currencyCode: 'RUB',
+    currencyCode: 'USD',
     itemId: 'small-id',
     kind: 'TokenPack',
   })

@@ -34,6 +34,22 @@
           </p>
         </div>
 
+        <p v-if="page.scheduledChange">
+          {{
+            t('scheduled', {
+              plan: page.scheduledChange.tariffCode,
+              date: formatDate(page.scheduledChange.effectiveAt),
+            })
+          }}
+        </p>
+        <BaseButton
+          v-if="page.canPay && !page.periodResets && page.periodEndsAt"
+          :loading="management.pending.value"
+          @click="manage">
+          {{ t('manage') }}
+        </BaseButton>
+        <p v-if="management.message.value">{{ management.message.value }}</p>
+
         <div class="usage-grid">
           <article class="usage-card">
             <span class="usage-label">{{ t('tokens') }}</span>
@@ -143,6 +159,7 @@ import type {
   BillingUsageViewModel,
 } from '#layers/workspace/app/sections/billing/plan/BillingPage.deps'
 import QueryState from '#layers/workspace/app/shared/components/QueryState.vue'
+import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
 import { useFormatters } from '#layers/workspace/app/shared/composables/useFormatters'
 
@@ -154,50 +171,60 @@ const props = defineProps<{
 
 const { t } = useI18n({
   en: {
-    activeUntil: 'Active until {date}',
+    activeUntil: 'Plan ends on {date}',
     buyTokens: 'Buy tokens',
     changePlan: 'Change plan',
     currentPlan: 'Current plan',
+
     freeTeamOrganizations: 'Free team organizations left',
     getMoreStorage: 'Get more storage',
     issuesPerMonth: 'Issues left this month',
     loadError: 'Could not load billing summary',
     loading: 'Loading billing summary…',
+    manage: 'Manage subscription',
     personalPlan: 'Personal plan',
     plan: 'Plan and usage',
     purchasedAll: '+ {count} purchased tokens that expire on {date}',
     purchasedNoDate: '+ {count} purchased tokens',
     purchasedPart: '+ {count} purchased tokens, {expiring} of them expire on {date}',
+    renewsOn: 'Renews on {date}',
     resetsOn: 'Resets on {date}',
+    scheduled: 'Switches to {plan} on {date}',
     storage: 'Storage left',
     storageOver:
       '{used} used of {limit}: new files can’t be attached until you delete some or get more storage',
     teamPlan: 'Team plan',
     tokens: 'Tokens left',
+    unavailable: 'No management link is available for this plan.',
     usedOfLimitInPlan: '{used} used of {limit} in the plan',
     usedOfLimitInPlanResets: '{used} used of {limit} in the plan, resets on {date}',
   },
   ru: {
-    activeUntil: 'Действует до {date}',
+    activeUntil: 'Тариф закончится {date}',
     buyTokens: 'Купить токены',
     changePlan: 'Сменить тариф',
     currentPlan: 'Текущий тариф',
+
     freeTeamOrganizations: 'Осталось бесплатных командных организаций',
     getMoreStorage: 'Увеличить хранилище',
     issuesPerMonth: 'Осталось задач в этом месяце',
     loadError: 'Не удалось загрузить информацию о биллинге',
     loading: 'Загрузка информации о биллинге…',
+    manage: 'Управление подпиской',
     personalPlan: 'Персональный тариф',
     plan: 'Тариф и лимиты',
     purchasedAll: '+ {count} купленных токенов, которые сгорят {date}',
     purchasedNoDate: '+ {count} купленных токенов',
     purchasedPart: '+ {count} купленных токенов, {expiring} из них сгорят {date}',
+    renewsOn: 'Продление {date}',
     resetsOn: 'Обновится {date}',
+    scheduled: 'Переход на {plan} — {date}',
     storage: 'Осталось места',
     storageOver:
       'занято {used} из {limit}: новые файлы нельзя прикрепить, пока вы не удалите часть файлов или не увеличите хранилище',
     teamPlan: 'Командный тариф',
     tokens: 'Осталось токенов',
+    unavailable: 'Для этого тарифа нет ссылки для управления.',
     usedOfLimitInPlan: 'использовано {used} из {limit} в тарифе',
     usedOfLimitInPlanResets: 'использовано {used} из {limit} в тарифе, обновится {date}',
   },
@@ -210,9 +237,23 @@ const { data, message, pending, refresh } = await useApiQuery('billing-summary',
 )
 
 // "Resets on 6 Nov" for a Free plan, whose allowance starts over, "Active until 6 Nov" for a paid one.
+const management = useApiAction(props.deps.managementLink)
+const manage = async () => {
+  if (management.pending.value) {
+    return
+  }
+  const result = await management.execute()
+  if (result?.value) {
+    window.location.assign(result.value)
+  } else if (result) {
+    management.message.value = t('unavailable')
+  }
+}
 const periodText = (page: BillingPageData) =>
   page.periodEndsAt
-    ? t(page.periodResets ? 'resetsOn' : 'activeUntil', { date: formatDate(page.periodEndsAt) })
+    ? t(page.periodResets ? 'resetsOn' : page.autoRenews ? 'renewsOn' : 'activeUntil', {
+        date: formatDate(page.periodEndsAt),
+      })
     : ''
 
 // The purchased tokens and when they expire. The date is the nearest one, so unless all the tokens expire
