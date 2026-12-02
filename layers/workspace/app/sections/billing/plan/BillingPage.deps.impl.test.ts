@@ -100,3 +100,11 @@ test('maps a team billing summary without personal usage', async () => {
     tokens: { limit: 5000, remaining: 4200, used: 800 },
   })
 })
+
+test('requests the customer portal link for the current organization', async () => {
+  const url = 'https://portal.example/customer-session'
+  const { client, requests } = createTestApiClient(() => ({ url }))
+  assert.equal(await createBillingPageDeps(client).managementLink(), url)
+  assert.equal(requests[0]?.method, 'POST')
+  assert.equal(new URL(requests[0]!.url).pathname, '/api/billing/management-link')
+})

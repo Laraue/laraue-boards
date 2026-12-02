@@ -207,3 +207,33 @@ it('shows the prorated preview and waits for confirmation before applying it', a
   )
   expect(deps.startCheckout).not.toHaveBeenCalled()
 })
+
+it('previews removal of extra storage at period end before confirming the downgrade', async () => {
+  const deps = createDeps()
+  vi.mocked(deps.view).mockResolvedValue({
+    ...(await deps.view({})),
+    hasPaidPeriod: true,
+    storageAddonId: 'addon-10',
+    subscriptionCode: 'Plus',
+  })
+  const quote = {
+    chargedMinorUnits: 0,
+    currencyCode: 'USD',
+    effectiveAt: '2027-01-02T12:00:00Z',
+    outcome: 'Scheduled',
+    refusal: 'Unspecified',
+    storageOverLimit: null,
+  } as const
+  vi.mocked(deps.preview).mockResolvedValue(quote)
+  vi.mocked(deps.apply).mockResolvedValue(quote)
+  await mountPage(deps)
+  await page.getByRole('button', { name: 'Manage this plan' }).click()
+  await page.getByRole('combobox').click()
+  await page.getByRole('option', { name: 'No extra storage' }).click()
+  await page.getByRole('checkbox').click()
+  await page.getByRole('button', { name: 'Preview change' }).click()
+  await expect.element(page.getByText('Nothing due today. Switches on Jan 2, 2027.')).toBeVisible()
+  expect(deps.apply).not.toHaveBeenCalled()
+  await page.getByRole('button', { name: 'Confirm change' }).click()
+  expect(deps.apply).toHaveBeenCalledExactlyOnceWith({ storageAddonId: null, tariffId: 'plus-id' })
+})

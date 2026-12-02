@@ -175,3 +175,28 @@ test('preserves cancellation of a Billing request', async () => {
   })
   assert.lengthOf(requests, 1)
 })
+
+test('forwards the selected items and the quoted charge through preview and apply', async () => {
+  const quote = {
+    chargedMinorUnits: 354,
+    currencyCode: 'USD',
+    effectiveAt: null,
+    outcome: 'Applied',
+    refusal: 'Unspecified',
+    storageOverLimit: null,
+  }
+  const { client, requests } = createTestApiClient(() => quote)
+  const deps = createChangePlanPageDeps(client, createTestBillingApiClient().client)
+  const selection = { storageAddonId: 'addon-50', tariffId: 'plus-id' }
+
+  expect(await deps.preview(selection)).toEqual(quote)
+  expect(await deps.apply(selection)).toEqual(quote)
+  expect(requests.map((request) => [request.method, new URL(request.url).pathname])).toEqual([
+    ['POST', '/api/billing/plan-change/preview'],
+    ['POST', '/api/billing/plan-change'],
+  ])
+  expect(await Promise.all(requests.map((request) => request.json()))).toEqual([
+    selection,
+    selection,
+  ])
+})
