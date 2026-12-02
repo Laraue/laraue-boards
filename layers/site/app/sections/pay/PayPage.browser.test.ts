@@ -48,7 +48,10 @@ it('shows a paused checkout for a direct transaction link when no client token i
   const config = useRuntimeConfig().public
   const previousToken = config.paddleClientToken
   config.paddleClientToken = ''
-  const paddle = { Initialize: vi.fn(), Checkout: { open: vi.fn() } }
+  const paddle = {
+    Checkout: { open: vi.fn<PaddleCheckout['Checkout']['open']>() },
+    Initialize: vi.fn<PaddleCheckout['Initialize']>(),
+  }
   vi.stubGlobal('Paddle', paddle)
   let wrapper
   try {
