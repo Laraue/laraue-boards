@@ -9,7 +9,8 @@
     <LandingCallToAction variant="start" />
     <LandingPricing
       id="pricing"
-      :tariffs="tariffs" />
+      :tariffs="tariffs"
+      :token-packs="tokenPacks" />
     <LandingOpenSource />
     <LandingFaq />
     <LandingCallToAction variant="final" />
@@ -77,7 +78,10 @@ const { locale, t } = useI18n({
 
 // Prices are loaded on the server for the first render, so they are in the HTML search engines see.
 // Without tariffs the landing still renders, just without prices.
-const { data: tariffs } = await useAsyncData('landing-tariffs', () => props.deps.getTariffs())
+const [{ data: tariffs }, { data: tokenPacks }] = await Promise.all([
+  useAsyncData('landing-tariffs', () => props.deps.getTariffs()),
+  useAsyncData('landing-token-packs', () => props.deps.getTokenPacks()),
+])
 
 const localePath = useLocalePath()
 const pricingUrl = `${useSiteConfig().url.replace(/\/$/, '')}${localePath({ hash: '#pricing', name: 'index' }, locale.value)}`

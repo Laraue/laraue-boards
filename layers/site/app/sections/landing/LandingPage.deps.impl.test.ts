@@ -140,3 +140,24 @@ test('reports a network failure', async () => {
 
   await expect(createLandingPageDeps(client).getTariffs()).rejects.toMatchObject({ status: 0 })
 })
+
+test('loads one-time pack prices and expiry from the public USD catalog', async () => {
+  const { client, requests } = createTestBillingApiClient(() => ({
+    tokenPacks: [
+      {
+        expirationDuration: '6',
+        expirationPeriod: 'Month',
+        formattedPrice: '12$',
+        tokensCount: '600000',
+      },
+      { expirationPeriod: 'Forever', formattedPrice: '40$', tokensCount: 3000000 },
+    ],
+  }))
+  assert.deepEqual(await createLandingPageDeps(client).getTokenPacks(), [
+    { expirationMonths: 6, formattedPrice: '12$', tokens: 600000 },
+    { expirationMonths: null, formattedPrice: '40$', tokens: 3000000 },
+  ])
+  const url = new URL(requests[0]!.url)
+  assert.equal(url.pathname, '/api/token-packs')
+  assert.equal(url.searchParams.get('CurrencyCode'), 'USD')
+})

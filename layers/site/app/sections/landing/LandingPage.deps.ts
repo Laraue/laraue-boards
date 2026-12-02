@@ -27,6 +27,13 @@ export type LandingTariffs = {
   team: LandingTariff[]
 }
 
+export type LandingTokenPack = {
+  expirationMonths: null | number
+  formattedPrice: string
+  tokens: number
+}
+
 export type LandingPageDeps = {
   getTariffs: () => Promise<LandingTariffs>
+  getTokenPacks: () => Promise<LandingTokenPack[]>
 }

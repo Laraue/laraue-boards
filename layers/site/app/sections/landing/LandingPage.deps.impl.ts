@@ -65,4 +65,15 @@ export const createLandingPageDeps = (client: BillingApiClient): LandingPageDeps
       team: data.teamSubscriptions.map((tariff) => mapTariff(tariff)),
     }
   },
+  getTokenPacks: async () => {
+    const data = await request(
+      client.GET('/api/token-packs', { params: { query: { CurrencyCode: 'USD' } } }),
+    )
+    return data.tokenPacks.map((pack) => ({
+      expirationMonths:
+        pack.expirationPeriod === 'Month' ? toNumber(pack.expirationDuration) : null,
+      formattedPrice: pack.formattedPrice,
+      tokens: toNumber(pack.tokensCount),
+    }))
+  },
 })

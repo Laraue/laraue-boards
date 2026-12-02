@@ -67,6 +67,7 @@
       <div class="pricing-extras">
         <LandingInfoCard
           :description="t('tokens_note')"
+          :items="packPrices"
           :link-href="tokensDocsHref"
           :link-text="t('tokens_link')"
           :title="t('tokens_title')">
@@ -106,13 +107,14 @@ import { NuxtLink } from '#components'
 import { useLocalePath } from '#imports'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 
-import type { LandingTariff, LandingTariffs } from '../LandingPage.deps'
+import type { LandingTariff, LandingTariffs, LandingTokenPack } from '../LandingPage.deps'
 import LandingIcon from './LandingIcon.vue'
 import LandingInfoCard from './LandingInfoCard.vue'
 import LandingSection from './LandingSection.vue'
 
 const props = defineProps<{
   tariffs: LandingTariffs | undefined
+  tokenPacks: LandingTokenPack[] | undefined
 }>()
 
 const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
@@ -154,10 +156,13 @@ const { locale, t } = useI18n({
     team_pricing_note:
       'Paid plans are priced per seat, and their included tokens are per seat, combined across your whole team. The Free plan is per organization.',
     terms_link: 'public offer',
-    terms_note: 'Prices exclude applicable taxes. Paying for a plan means you accept the',
+    terms_note: 'Prices are in USD before applicable taxes. Paying for a plan means you accept the',
+    token_pack: '{count} tokens for {price}',
+    token_pack_forever: '{price} · no expiry',
+    token_pack_valid: '{price} · valid for {months} mo.',
     tokens_link: 'How tokens work',
     tokens_note:
-      'Tokens pay for the AI features: /aisave in Telegram and the AI in the web app. Everything else does not use them.',
+      'Tokens pay for the AI features: /aisave in Telegram and the AI in the web app. Packs are one-time purchases used after your plan’s tokens.',
     tokens_title: 'AI tokens',
   },
   ru: {
@@ -197,14 +202,29 @@ const { locale, t } = useI18n({
     team_pricing_note:
       'Платные тарифы оплачиваются за каждое место, токены указаны на одно место и складываются для всей команды. Бесплатный тариф действует на всю организацию.',
     terms_link: 'публичной офертой',
-    terms_note: 'Цены указаны без учёта налогов. Оплата тарифа означает, что вы согласны с',
+    terms_note:
+      'Цены указаны в долларах США без учёта налогов. Оплата тарифа означает, что вы согласны с',
+    token_pack: '{count} токенов за {price}',
+    token_pack_forever: '{price} · без срока действия',
+    token_pack_valid: '{price} · срок действия: {months} мес.',
     tokens_link: 'Как работают токены',
     tokens_note:
-      'Токены расходуют функции ИИ: /aisave в Telegram и ИИ в веб-приложении. Всё остальное работает без них.',
+      'Токены расходуют функции ИИ: /aisave в Telegram и ИИ в веб-приложении. Пакеты покупаются разово и расходуются после токенов тарифа.',
     tokens_title: 'Токены ИИ',
   },
 })
 const localePath = useLocalePath()
+const packPrices = computed(() =>
+  props.tokenPacks?.map((pack) => {
+    const price = t('token_pack', {
+      count: pack.tokens.toLocaleString(locale.value),
+      price: pack.formattedPrice,
+    })
+    return pack.expirationMonths === null
+      ? t('token_pack_forever', { price })
+      : t('token_pack_valid', { months: pack.expirationMonths, price })
+  }),
+)
 const tokensDocsHref = computed(() =>
   localePath(
     { name: 'documentation-path', params: { path: ['features', 'tokens'] } },
