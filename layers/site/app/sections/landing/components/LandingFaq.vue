@@ -49,7 +49,7 @@ import LandingHeading from './LandingHeading.vue'
 const { t } = useI18n({
   en: {
     faq1a:
-      'The Free plan is free forever. Paid plans (Plus, Team, Business) have higher limits, and you can switch to one at any time in the app — see the pricing section above. The AI features (/aisave and the AI in the web app) run on tokens: the Free plan includes 25,000 a month, each paid plan includes more, and the documentation explains how they are spent.',
+      'The Free plan is free forever. Paid plans (Plus, Team, Business) have higher limits. See the pricing section for prices and purchase availability. The AI features (/aisave and the AI in the web app) run on tokens: the Free plan includes 25,000 a month, each paid plan includes more, and the documentation explains how they are spent.',
     faq1q: 'Is it free?',
     faq2a:
       'Yes. Both the backend and the frontend are public on GitHub, so you can read exactly what happens to a message after you send it.',
@@ -89,7 +89,7 @@ const { t } = useI18n({
   },
   ru: {
     faq1a:
-      'Да, бесплатный тариф не ограничен по времени. Платные тарифы (Plus, Team, Business) дают больше лимитов, перейти на них можно в приложении в любой момент — тарифы перечислены выше. Функции ИИ (/aisave и ИИ в веб-приложении) расходуют токены: на бесплатном тарифе их 25 000 в месяц, на платных — больше. Как они расходуются, написано в документации.',
+      'Да, бесплатный тариф не ограничен по времени. Платные тарифы (Plus, Team, Business) предлагают более высокие лимиты. Цены и доступность оплаты указаны в разделе тарифов. Функции ИИ (/aisave и ИИ в веб-приложении) расходуют токены: на бесплатном тарифе их 25 000 в месяц, на платных — больше. Как они расходуются, написано в документации.',
     faq1q: 'Это бесплатно?',
     faq2a:
       'Да. Бэкенд и фронтенд лежат на GitHub — можно посмотреть, что происходит с сообщением после отправки.',
