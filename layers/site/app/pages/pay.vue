@@ -8,22 +8,14 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 
 import { useRoute, useRuntimeConfig, useSeoMeta } from '#app'
 import { definePageMeta } from '#app/composables/pages'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import SiteFooter from '#layers/core/app/public-shell/components/SiteFooter.vue'
 import SiteHeader from '#layers/core/app/public-shell/components/SiteHeader.vue'
-
-interface PaddleCheckout {
-  Environment: { set: (environment: 'sandbox') => void }
-  Initialize: (options: {
-    checkout: { settings: { locale: string } }
-    eventCallback: (event: { name: string }) => void
-    token: string
-  }) => void
-}
+import { loadPaddle } from '#layers/site/app/sections/pay/loadPaddle'
 
 definePageMeta({ layout: 'landing' })
 
@@ -56,7 +48,12 @@ const status = ref<'closed' | 'completed' | 'failed' | 'missing' | 'opening'>(
     : 'missing',
 )
 
-onMounted(() => {
+let active = true
+onUnmounted(() => {
+  active = false
+})
+
+onMounted(async () => {
   if (status.value !== 'opening') return
 
   const token = config.public.paddleClientToken
@@ -65,35 +62,28 @@ onMounted(() => {
     return
   }
 
-  const script = document.createElement('script')
-  script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'
-  script.onerror = () => {
-    status.value = 'failed'
-  }
-  script.onload = () => {
-    const { Paddle } = window as Window & { Paddle?: PaddleCheckout }
-    if (!Paddle) {
-      status.value = 'failed'
-      return
+  try {
+    const paddle = await loadPaddle()
+    if (!active) return
+    const eventCallback = ({ name }: { name: string }) => {
+      if (!active) return
+      if (name === 'checkout.completed') status.value = 'completed'
+      if (name === 'checkout.error') status.value = 'failed'
+      if (name === 'checkout.closed' && status.value === 'opening') status.value = 'closed'
     }
-
-    try {
-      if (token.startsWith('test_')) Paddle.Environment.set('sandbox')
-      Paddle.Initialize({
-        checkout: { settings: { locale: locale.value } },
-        eventCallback: ({ name }) => {
-          if (name === 'checkout.completed') status.value = 'completed'
-          if (name === 'checkout.error') status.value = 'failed'
-          if (name === 'checkout.closed' && status.value === 'opening') status.value = 'closed'
-        },
-        token,
+    if (paddle.Initialized) {
+      paddle.Update({ eventCallback })
+      paddle.Checkout.open({
+        transactionId: String(route.query._ptxn),
+        settings: { locale: locale.value },
       })
-    } catch {
-      status.value = 'failed'
+    } else {
+      if (token.startsWith('test_')) paddle.Environment.set('sandbox')
+      paddle.Initialize({ checkout: { settings: { locale: locale.value } }, eventCallback, token })
     }
+  } catch {
+    if (active) status.value = 'failed'
   }
-
-  document.head.append(script)
 })
 </script>
 

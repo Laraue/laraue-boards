@@ -1060,6 +1060,129 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/billing/plan-change/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ChangePlanRequest"];
+                    "text/json": components["schemas"]["ChangePlanRequest"];
+                    "application/*+json": components["schemas"]["ChangePlanRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["BillingPlanChange"];
+                        "application/json": components["schemas"]["BillingPlanChange"];
+                        "text/json": components["schemas"]["BillingPlanChange"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/billing/plan-change": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ChangePlanRequest"];
+                    "text/json": components["schemas"]["ChangePlanRequest"];
+                    "application/*+json": components["schemas"]["ChangePlanRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["BillingPlanChange"];
+                        "application/json": components["schemas"]["BillingPlanChange"];
+                        "text/json": components["schemas"]["BillingPlanChange"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/billing/management-link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["SubscriptionManagementLink"];
+                        "application/json": components["schemas"]["SubscriptionManagementLink"];
+                        "text/json": components["schemas"]["SubscriptionManagementLink"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/billing/transactions": {
         parameters: {
             query?: never;
@@ -4380,6 +4503,30 @@ export interface components {
         };
         /** @enum {unknown} */
         BillingItemKind: "Subscription" | "TokenPack";
+        BillingPlanChange: {
+            outcome: components["schemas"]["SubscriptionChangeOutcome"];
+            /** Format: int64 */
+            chargedMinorUnits: number;
+            currencyCode: string;
+            /** Format: date-time */
+            effectiveAt: null | string;
+            refusal: components["schemas"]["SubscriptionChangeRefusal"];
+            storageOverLimit: null | components["schemas"]["BillingStorageLimit"];
+        };
+        BillingScheduledChange: {
+            tariffId: string;
+            tariffCode: string;
+            /** Format: uuid */
+            storageAddonId: null | string;
+            /** Format: date-time */
+            effectiveAt: string;
+        };
+        BillingStorageLimit: {
+            /** Format: int64 */
+            usedBytes: number;
+            /** Format: int64 */
+            quotaBytes: number;
+        };
         BillingSummary: components["schemas"]["BillingSummaryPersonalBillingSummary"] | components["schemas"]["BillingSummaryTeamBillingSummary"];
         BillingSummaryPersonalBillingSummary: {
             /** @enum {string} */
@@ -4398,6 +4545,8 @@ export interface components {
             /** Format: date-time */
             periodEndsAt: null | string;
             periodResets: boolean;
+            autoRenews?: boolean;
+            scheduledChange?: null | components["schemas"]["BillingScheduledChange"];
             /** Format: date-time */
             issuesResetAt: null | string;
             storage: components["schemas"]["StorageUsage"];
@@ -4418,6 +4567,8 @@ export interface components {
             /** Format: date-time */
             periodEndsAt: null | string;
             periodResets: boolean;
+            autoRenews?: boolean;
+            scheduledChange?: null | components["schemas"]["BillingScheduledChange"];
             /** Format: date-time */
             issuesResetAt: null | string;
             storage: components["schemas"]["StorageUsage"];
@@ -4434,6 +4585,12 @@ export interface components {
             /** Format: int64 */
             delta: number;
             error: null | string;
+        };
+        ChangePlanRequest: {
+            /** Format: uuid */
+            tariffId: string;
+            /** Format: uuid */
+            storageAddonId: null | string;
         };
         ChangesIssuesOrderRequest: {
             authData?: components["schemas"]["OrganizationAuthData"];
@@ -5367,6 +5524,13 @@ export interface components {
             /** Format: uuid */
             storageAddonId: null | string;
         };
+        /** @enum {unknown} */
+        SubscriptionChangeOutcome: "Unspecified" | "Applied" | "Scheduled" | "Unchanged" | "Refused";
+        /** @enum {unknown} */
+        SubscriptionChangeRefusal: "Unspecified" | "ItemNotForSale" | "NoRenewingPlan" | "RenewalCancelled" | "StorageOverLimit" | "ProviderRefused";
+        SubscriptionManagementLink: {
+            url: null | string;
+        };
         SummarizedContentDto: {
             title: null | string;
             content: string;
@@ -5393,7 +5557,7 @@ export interface components {
             sign_up_referrer?: null | string;
         };
         /** @enum {unknown} */
-        TokenTransactionReason: "TariffGrant" | "DailyGrant" | "Purchase" | "Expiry" | "Spend";
+        TokenTransactionReason: "TariffGrant" | "DailyGrant" | "Purchase" | "Expiry" | "Spend" | "Revoked";
         /** @enum {unknown} */
         TokenTransactionStatus: "Started" | "Canceled" | "Confirmed";
         UpdateAttributeListValueDto: {

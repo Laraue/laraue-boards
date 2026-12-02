@@ -60,6 +60,7 @@ const { t } = useI18n({
     reasonDailyGrant: 'Daily grant',
     reasonExpiry: 'Expiry',
     reasonPurchase: 'Purchase',
+    reasonRevoked: 'Payment reversed',
     reasonSpend: 'Spend',
     reasonTariffGrant: 'Plan grant',
     status: 'Status',
@@ -79,6 +80,7 @@ const { t } = useI18n({
     reasonDailyGrant: 'Ежедневное начисление',
     reasonExpiry: 'Истечение срока',
     reasonPurchase: 'Покупка',
+    reasonRevoked: 'Отмена платежа',
     reasonSpend: 'Списание',
     reasonTariffGrant: 'Начисление по тарифу',
     status: 'Статус',
@@ -108,6 +110,7 @@ const reasonLabel = (reason: TransactionReason) => {
     DailyGrant: t('reasonDailyGrant'),
     Expiry: t('reasonExpiry'),
     Purchase: t('reasonPurchase'),
+    Revoked: t('reasonRevoked'),
     Spend: t('reasonSpend'),
     TariffGrant: t('reasonTariffGrant'),
   }
