@@ -1,16 +1,17 @@
-// The seller's details, as Robokassa and the law require them to be published: on the offer page
-// and in the footer of the site.
+// Seller details shown on the offer page and in the site footer.
 export const sellerDetails = {
   email: 'info@laraue.com',
-  inn: '344714008567',
+  registrationNumber: '305905063',
   name: {
-    en: 'Ilya A. Belyansky',
-    ru: 'Белянский Илья Александрович',
+    en: 'Ilia Belianskii',
+    ru: 'Илья Белянский',
   },
-  phone: '+7-995-599-48-42',
-  phoneHref: '+79955994842',
   status: {
-    en: 'self-employed (tax on professional income)',
-    ru: 'самозанятый (налог на профессиональный доход)',
+    en: 'Individual Entrepreneur',
+    ru: 'индивидуальный предприниматель',
+  },
+  address: {
+    en: '49 B. Zhghenti Street, Floor 1, Apartment 20, Vake-Saburtalo, Tbilisi, Georgia',
+    ru: 'Грузия, Тбилиси, Ваке-Сабуртало, ул. Б. Жгенти, 49, этаж 1, квартира 20',
   },
 } as const
