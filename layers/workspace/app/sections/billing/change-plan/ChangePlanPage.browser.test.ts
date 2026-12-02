@@ -194,8 +194,9 @@ it('shows the prorated preview and waits for confirmation before applying it', a
   await mountPage(deps)
   await page.getByRole('button', { name: 'Manage this plan' }).click()
   await page.getByRole('checkbox').click()
+  await expect.element(page.getByText('/ month before tax', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Preview change' }).click()
-  await expect.element(page.getByText('You pay $2.49 now.')).toBeVisible()
+  await expect.element(page.getByText('Due today: $2.49, including applicable tax.')).toBeVisible()
   expect(deps.apply).not.toHaveBeenCalled()
   await page.getByRole('button', { name: 'Confirm change' }).click()
   await vi.waitFor(() =>

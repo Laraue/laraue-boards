@@ -150,7 +150,7 @@ const { locale, t } = useI18n({
     team_pricing_note:
       'Paid plans are priced per seat, and their included tokens are per seat, combined across your whole team. The Free plan is per organization.',
     terms_link: 'public offer',
-    terms_note: 'Paying for a plan means you accept the',
+    terms_note: 'Prices exclude applicable taxes. Paying for a plan means you accept the',
     tokens_link: 'How tokens work',
     tokens_note:
       'Tokens pay for the AI features: /aisave in Telegram and the AI in the web app. Everything else does not use them.',
@@ -191,7 +191,7 @@ const { locale, t } = useI18n({
     team_pricing_note:
       'Платные тарифы оплачиваются за каждое место, токены указаны на одно место и складываются для всей команды. Бесплатный тариф действует на всю организацию.',
     terms_link: 'публичной офертой',
-    terms_note: 'Оплата тарифа означает, что вы согласны с',
+    terms_note: 'Цены указаны без учёта налогов. Оплата тарифа означает, что вы согласны с',
     tokens_link: 'Как работают токены',
     tokens_note:
       'Токены расходуют функции ИИ: /aisave в Telegram и ИИ в веб-приложении. Всё остальное работает без них.',

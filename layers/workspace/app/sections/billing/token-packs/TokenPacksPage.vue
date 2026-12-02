@@ -58,6 +58,7 @@
           :on-confirm="pay"
           :pending="checkout.pending.value"
           :price="state.pack?.formattedPrice"
+          :price-note="t('beforeTax')"
           :title="t('dialogTitle', { pack: state.pack?.title ?? '' })" />
       </section>
     </template>
@@ -95,6 +96,7 @@ const props = defineProps<{
 const { t } = useI18n({
   en: {
     back: 'Back to the plan',
+    beforeTax: 'before tax',
     description:
       'A token pack tops up your balance once. Its tokens are used after the tokens of your plan are spent.',
     dialogTitle: 'Token pack “{pack}”',
@@ -111,6 +113,7 @@ const { t } = useI18n({
   },
   ru: {
     back: 'Назад к тарифу',
+    beforeTax: 'без налога',
     description:
       'Пакет токенов пополняет баланс один раз. Его токены тратятся после того, как закончатся токены вашего тарифа.',
     dialogTitle: 'Пакет токенов «{pack}»',

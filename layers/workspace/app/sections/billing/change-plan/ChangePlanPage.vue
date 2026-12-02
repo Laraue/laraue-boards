@@ -83,7 +83,7 @@
           :on-confirm="pay"
           :pending="busy"
           :price="price"
-          :price-note="`/ ${t('perMonth')}`"
+          :price-note="t('monthlyBeforeTax')"
           :title="t('dialogTitle', { plan: state.plan?.title ?? '' })">
           <BaseField
             v-if="state.plan?.storageAddonPrices.length"
@@ -150,7 +150,7 @@ const { locale, t } = useI18n({
     active: 'This plan is active',
     back: 'Back to the plan',
     cancelled: 'Resume renewal in Manage subscription before changing plans.',
-    charge: 'You pay {amount} now.',
+    charge: 'Due today: {amount}, including applicable tax.',
     confirm: 'Confirm change',
     dialogTitle: 'Plan “{plan}”',
     extend: 'Manage this plan',
@@ -159,6 +159,7 @@ const { locale, t } = useI18n({
     legacy: 'Continue to checkout to buy this plan.',
     loadError: 'Could not load the plans',
     loading: 'Loading the plans…',
+    monthlyBeforeTax: '/ month before tax',
     noPlans: 'There are no plans to buy yet.',
     ownerOnly: 'Only the organization owner can pay for the plan.',
     period: 'Billed monthly until canceled',
@@ -174,7 +175,7 @@ const { locale, t } = useI18n({
     storageOverLimit:
       'Your files take {used}, and this choice gives {quota}. Delete {excess} of files first, or choose more storage.',
     storageTotal: '{size} of file storage in total',
-    switchOn: 'Switches on {date}.',
+    switchOn: 'Nothing due today. Switches on {date}.',
     tokensPerMonth: '{count} tokens per month',
     unchanged: 'Keep the current plan and clear any scheduled change.',
   },
@@ -182,7 +183,7 @@ const { locale, t } = useI18n({
     active: 'Этот тариф активен',
     back: 'Назад к тарифу',
     cancelled: 'Сначала возобновите продление в настройках подписки.',
-    charge: 'К оплате сейчас: {amount}.',
+    charge: 'К оплате сегодня: {amount} с учётом применимого налога.',
     confirm: 'Подтвердить изменение',
     dialogTitle: 'Тариф «{plan}»',
     extend: 'Изменить тариф',
@@ -191,6 +192,7 @@ const { locale, t } = useI18n({
     legacy: 'Перейдите к оплате, чтобы купить этот тариф.',
     loadError: 'Не удалось загрузить тарифы',
     loading: 'Загрузка тарифов…',
+    monthlyBeforeTax: '/ месяц без налога',
     noPlans: 'Пока нет тарифов для покупки.',
     ownerOnly: 'Оплатить тариф может только владелец организации.',
     period: 'Ежемесячная оплата до отмены подписки',
@@ -206,7 +208,7 @@ const { locale, t } = useI18n({
     storageOverLimit:
       'Ваши файлы занимают {used}, а при таком выборе будет {quota}. Сначала удалите файлы на {excess} или выберите больше места.',
     storageTotal: 'Всего {size} для файлов',
-    switchOn: 'Тариф изменится {date}.',
+    switchOn: 'Сегодня списания не будет. Тариф изменится {date}.',
     tokensPerMonth: '{count} токенов в месяц',
     unchanged: 'Сохранить текущий тариф и отменить запланированное изменение.',
   },
