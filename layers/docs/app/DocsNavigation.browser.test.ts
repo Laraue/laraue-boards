@@ -34,7 +34,10 @@ vi.mock('#layers/docs/app/DocsPage.deps.impl', () => {
 })
 
 vi.mock('#layers/site/app/sections/landing/LandingPage.deps.impl', () => ({
-  createLandingPageDeps: () => ({ getTariffs: async () => undefined, getTokenPacks: async () => [] }),
+  createLandingPageDeps: () => ({
+    getTariffs: async () => undefined,
+    getTokenPacks: async () => [],
+  }),
 }))
 
 let wrapper: Awaited<ReturnType<typeof mountSuspended>> | undefined
