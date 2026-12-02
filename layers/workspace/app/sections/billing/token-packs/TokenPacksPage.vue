@@ -86,8 +86,6 @@ import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAct
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
 import { useFormatters } from '#layers/workspace/app/shared/composables/useFormatters'
 
-const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
-
 // `onPay` receives the provider's payment address: the page is outside the app, so leaving for it
 // is the page's navigation.
 const props = defineProps<{
@@ -96,9 +94,10 @@ const props = defineProps<{
   onPay: (url: string) => void
 }>()
 
+const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
+
 const { t } = useI18n({
   en: {
-    unavailable: 'Payments are temporarily unavailable.',
     back: 'Back to the plan',
     beforeTax: 'before tax',
     description:
@@ -114,9 +113,9 @@ const { t } = useI18n({
     spentAfterPlan: 'Spent after the tokens of your plan',
     title: 'Buy tokens',
     tokens: '{count} tokens',
+    unavailable: 'Payments are temporarily unavailable.',
   },
   ru: {
-    unavailable: 'Оплата временно недоступна.',
     back: 'Назад к тарифу',
     beforeTax: 'без налога',
     description:
@@ -132,6 +131,7 @@ const { t } = useI18n({
     spentAfterPlan: 'Тратится после токенов вашего тарифа',
     title: 'Купить токены',
     tokens: '{count} токенов',
+    unavailable: 'Оплата временно недоступна.',
   },
 })
 

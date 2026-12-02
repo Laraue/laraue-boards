@@ -159,13 +159,13 @@ import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAct
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
 import { useFormatters } from '#layers/workspace/app/shared/composables/useFormatters'
 
-const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
-
 const props = defineProps<{
   deps: BillingPageDeps
   onBuyTokens: () => void
   onChangePlan: () => void
 }>()
+
+const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
 
 const { t } = useI18n({
   en: {

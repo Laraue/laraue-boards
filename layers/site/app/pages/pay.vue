@@ -21,22 +21,22 @@ definePageMeta({ layout: 'landing' })
 
 const { locale, t } = useI18n({
   en: {
-    unavailable: 'Payments are temporarily unavailable.',
     closed: 'Checkout closed. Reload this page to reopen it.',
     completed: 'Payment received. You can close this page.',
     failed: 'Checkout could not open. Reload to try again.',
     missing: 'Open the payment link you received to continue.',
     opening: 'Opening secure checkout…',
     title: 'Checkout',
+    unavailable: 'Payments are temporarily unavailable.',
   },
   ru: {
-    unavailable: 'Оплата временно недоступна.',
     closed: 'Окно оплаты закрыто. Обновите страницу, чтобы открыть его снова.',
     completed: 'Платёж получен. Вы можете закрыть эту страницу.',
     failed: 'Не удалось открыть окно оплаты. Обновите страницу, чтобы попробовать снова.',
     missing: 'Для продолжения откройте полученную ссылку на оплату.',
     opening: 'Открываем защищённое окно оплаты…',
     title: 'Оплата',
+    unavailable: 'Оплата временно недоступна.',
   },
 })
 

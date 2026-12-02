@@ -138,8 +138,6 @@ import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAct
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
 import { useFormatters } from '#layers/workspace/app/shared/composables/useFormatters'
 
-const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
-
 // `onPay` receives the provider's payment address: the page is outside the app, so leaving for it
 // is the page's navigation.
 const props = defineProps<{
@@ -148,9 +146,10 @@ const props = defineProps<{
   onPay: (url: string) => void
 }>()
 
+const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
+
 const { locale, t } = useI18n({
   en: {
-    unavailable: 'Payments are temporarily unavailable.',
     active: 'This plan is active',
     back: 'Back to the plan',
     cancelled: 'Resume renewal in Manage subscription before changing plans.',
@@ -181,10 +180,10 @@ const { locale, t } = useI18n({
     storageTotal: '{size} of file storage in total',
     switchOn: 'Nothing due today. Switches on {date}.',
     tokensPerMonth: '{count} tokens per month',
+    unavailable: 'Payments are temporarily unavailable.',
     unchanged: 'Keep the current plan and clear any scheduled change.',
   },
   ru: {
-    unavailable: 'Оплата временно недоступна.',
     active: 'Этот тариф активен',
     back: 'Назад к тарифу',
     cancelled: 'Сначала возобновите продление в настройках подписки.',
@@ -215,6 +214,7 @@ const { locale, t } = useI18n({
     storageTotal: 'Всего {size} для файлов',
     switchOn: 'Сегодня списания не будет. Тариф изменится {date}.',
     tokensPerMonth: '{count} токенов в месяц',
+    unavailable: 'Оплата временно недоступна.',
     unchanged: 'Сохранить текущий тариф и отменить запланированное изменение.',
   },
 })

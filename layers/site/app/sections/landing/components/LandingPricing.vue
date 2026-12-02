@@ -118,8 +118,6 @@ const props = defineProps<{
 const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
 const { locale, t } = useI18n({
   en: {
-    pricing_paused:
-      'Free plans are available. Payments for paid plans and token packs are temporarily unavailable.',
     billing_label_forever: 'forever',
     billing_label_month: 'month',
     billing_label_n_months: 'every {count} months',
@@ -143,6 +141,8 @@ const { locale, t } = useI18n({
       'Personal plans belong to your account: the included tokens and limits are yours, not shared with a team.',
     price_cta: 'Get started',
     pricing_label: 'Pricing',
+    pricing_paused:
+      'Free plans are available. Payments for paid plans and token packs are temporarily unavailable.',
     pricing_sub: 'Free to start, both for individuals and teams. Upgrade only when you need more.',
     pricing_title: 'Simple, honest pricing',
     storage_addon: '{size} for {price} / {period}',
@@ -161,8 +161,6 @@ const { locale, t } = useI18n({
     tokens_title: 'AI tokens',
   },
   ru: {
-    pricing_paused:
-      'Бесплатные тарифы доступны. Оплата платных тарифов и пакетов токенов временно недоступна.',
     billing_label_forever: 'навсегда',
     billing_label_month: 'месяц',
     billing_label_n_months: 'раз в {count} мес.',
@@ -185,6 +183,8 @@ const { locale, t } = useI18n({
       'Личный тариф привязан к вашей учётной записи: его токены и лимиты — только ваши, а не общие с командой.',
     price_cta: 'Начать',
     pricing_label: 'Цены',
+    pricing_paused:
+      'Бесплатные тарифы доступны. Оплата платных тарифов и пакетов токенов временно недоступна.',
     pricing_sub:
       'Начать можно бесплатно — и одному, и командой. Платите, только когда понадобится больше.',
     pricing_title: 'Просто и честно',
