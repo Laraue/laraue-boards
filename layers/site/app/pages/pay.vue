@@ -54,7 +54,9 @@ onUnmounted(() => {
 })
 
 onMounted(async () => {
-  if (status.value !== 'opening') return
+  if (status.value !== 'opening') {
+    return
+  }
 
   const token = config.public.paddleClientToken
   if (!token.startsWith('test_') && !token.startsWith('live_')) {
@@ -64,25 +66,39 @@ onMounted(async () => {
 
   try {
     const paddle = await loadPaddle()
-    if (!active) return
+    if (!active) {
+      return
+    }
     const eventCallback = ({ name }: { name: string }) => {
-      if (!active) return
-      if (name === 'checkout.completed') status.value = 'completed'
-      if (name === 'checkout.error') status.value = 'failed'
-      if (name === 'checkout.closed' && status.value === 'opening') status.value = 'closed'
+      if (!active) {
+        return
+      }
+      if (name === 'checkout.completed') {
+        status.value = 'completed'
+      }
+      if (name === 'checkout.error') {
+        status.value = 'failed'
+      }
+      if (name === 'checkout.closed' && status.value === 'opening') {
+        status.value = 'closed'
+      }
     }
     if (paddle.Initialized) {
       paddle.Update({ eventCallback })
       paddle.Checkout.open({
-        transactionId: String(route.query._ptxn),
         settings: { locale: locale.value },
+        transactionId: String(route.query._ptxn),
       })
     } else {
-      if (token.startsWith('test_')) paddle.Environment.set('sandbox')
+      if (token.startsWith('test_')) {
+        paddle.Environment.set('sandbox')
+      }
       paddle.Initialize({ checkout: { settings: { locale: locale.value } }, eventCallback, token })
     }
   } catch {
-    if (active) status.value = 'failed'
+    if (active) {
+      status.value = 'failed'
+    }
   }
 })
 </script>

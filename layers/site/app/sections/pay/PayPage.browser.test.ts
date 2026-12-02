@@ -4,17 +4,19 @@ import { expect, it, vi } from 'vitest'
 import { useRuntimeConfig } from '#app'
 import PayPage from '#layers/site/app/pages/pay.vue'
 
+import type { PaddleCheckout } from './loadPaddle'
+
 it('reopens the transaction on a return visit with the existing Paddle instance', async () => {
   const config = useRuntimeConfig().public
   const previousToken = config.paddleClientToken
   const paddle = {
-    Checkout: { open: vi.fn() },
-    Environment: { set: vi.fn() },
-    Initialize: vi.fn(() => {
+    Checkout: { open: vi.fn<PaddleCheckout['Checkout']['open']>() },
+    Environment: { set: vi.fn<PaddleCheckout['Environment']['set']>() },
+    Initialize: vi.fn<PaddleCheckout['Initialize']>(() => {
       paddle.Initialized = true
     }),
     Initialized: false,
-    Update: vi.fn(),
+    Update: vi.fn<PaddleCheckout['Update']>(),
   }
   vi.stubGlobal('Paddle', paddle)
   config.paddleClientToken = 'test_checkout'

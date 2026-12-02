@@ -1,7 +1,7 @@
 type EventCallback = (event: { name: string }) => void
 
-interface PaddleCheckout {
-  Checkout: { open: (options: { transactionId: string; settings: { locale: string } }) => void }
+export interface PaddleCheckout {
+  Checkout: { open: (options: { settings: { locale: string }; transactionId: string }) => void }
   Environment: { set: (environment: 'sandbox') => void }
   Initialize: (options: {
     checkout: { settings: { locale: string } }
@@ -16,7 +16,9 @@ let loading: Promise<PaddleCheckout> | undefined
 
 export function loadPaddle(): Promise<PaddleCheckout> {
   const browser = window as Window & { Paddle?: PaddleCheckout }
-  if (browser.Paddle) return Promise.resolve(browser.Paddle)
+  if (browser.Paddle) {
+    return Promise.resolve(browser.Paddle)
+  }
   loading ??= new Promise<PaddleCheckout>((resolve, reject) => {
     const script = document.createElement('script')
     script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'
