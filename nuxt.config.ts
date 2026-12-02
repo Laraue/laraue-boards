@@ -118,6 +118,7 @@ export default defineNuxtConfig({
       billingApiBaseUrl: '',
       boardsApiBaseUrl: '',
       googleClientId: '',
+      paddleClientToken: '',
       retroApiBaseUrl: '',
       retroHubUrl: '',
       // Nuxt parses a numeric env value into a number, so read it with String(...).
