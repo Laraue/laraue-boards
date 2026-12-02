@@ -42,19 +42,19 @@
           <NuxtLink :to="termsHref">{{ t('footer_terms') }}</NuxtLink>
         </li>
         <li>
+          <NuxtLink :to="refundHref">{{ t('footer_refunds') }}</NuxtLink>
+        </li>
+        <li>
           <a :href="privacyUrl">{{ t('footer_privacy') }}</a>
         </li>
       </ul>
     </div>
     <div class="footer-bottom">
-      <p>
-        {{ sellerDetails.name[locale] }}, {{ sellerDetails.status[locale] }}, {{ t('inn') }}
-        {{ sellerDetails.inn }}
-      </p>
+      <p>{{ sellerDetails.name[locale] }}, {{ sellerDetails.status[locale] }}</p>
+      <p>{{ t('registration_number') }}: {{ sellerDetails.registrationNumber }}</p>
+      <p>{{ sellerDetails.address[locale] }}</p>
       <p>
         <a :href="`mailto:${sellerDetails.email}`">{{ sellerDetails.email }}</a>
-        ·
-        <a :href="`tel:${sellerDetails.phoneHref}`">{{ sellerDetails.phone }}</a>
       </p>
     </div>
   </footer>
@@ -80,8 +80,9 @@ const { locale, t } = useI18n({
     compare_trello: 'Boards vs Trello',
     documentation: 'Documentation',
     footer_privacy: 'Privacy policy',
+    footer_refunds: 'Refund policy',
     footer_terms: 'Public offer',
-    inn: 'INN',
+    registration_number: 'Registration number',
     support: 'Support',
   },
   ru: {
@@ -89,8 +90,9 @@ const { locale, t } = useI18n({
     compare_trello: 'Boards и Trello',
     documentation: 'Документация',
     footer_privacy: 'Политика конфиденциальности',
+    footer_refunds: 'Условия возврата',
     footer_terms: 'Публичная оферта',
-    inn: 'ИНН',
+    registration_number: 'Регистрационный номер',
     support: 'Поддержка',
   },
 })
@@ -101,6 +103,7 @@ const docsHref = computed(() =>
 )
 const privacyUrl = computed(() => laraueWebsiteUrl(locale.value, '/privacy'))
 const termsHref = computed(() => localePath('terms', locale.value))
+const refundHref = computed(() => localePath('refund-policy', locale.value))
 </script>
 
 <style scoped>
