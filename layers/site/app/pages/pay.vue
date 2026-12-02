@@ -50,7 +50,8 @@ const status = ref<'closed' | 'completed' | 'failed' | 'missing' | 'opening' | '
     : 'missing',
 )
 
-if (!config.public.paddleClientToken) {
+const token = config.public.paddleClientToken || config.public.paddleCheckoutClientToken
+if (!token) {
   status.value = 'unavailable'
 }
 
@@ -64,7 +65,6 @@ onMounted(async () => {
     return
   }
 
-  const token = config.public.paddleClientToken
   if (!token.startsWith('test_') && !token.startsWith('live_')) {
     status.value = 'failed'
     return

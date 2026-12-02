@@ -19,7 +19,9 @@ it('reopens the transaction on a return visit with the existing Paddle instance'
     Update: vi.fn<PaddleCheckout['Update']>(),
   }
   vi.stubGlobal('Paddle', paddle)
-  config.paddleClientToken = 'test_checkout'
+  const previousCheckoutToken = config.paddleCheckoutClientToken
+  config.paddleClientToken = ''
+  config.paddleCheckoutClientToken = 'test_checkout'
   const mountCheckout = (id: string) => mountSuspended(PayPage, { route: '/pay?_ptxn=' + id })
   let wrapper
   try {
@@ -40,6 +42,7 @@ it('reopens the transaction on a return visit with the existing Paddle instance'
   } finally {
     wrapper?.unmount()
     config.paddleClientToken = previousToken
+    config.paddleCheckoutClientToken = previousCheckoutToken
     vi.unstubAllGlobals()
   }
 })

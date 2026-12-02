@@ -118,6 +118,7 @@ export default defineNuxtConfig({
       billingApiBaseUrl: '',
       boardsApiBaseUrl: '',
       googleClientId: '',
+      paddleCheckoutClientToken: '',
       paddleClientToken: '',
       retroApiBaseUrl: '',
       retroHubUrl: '',
