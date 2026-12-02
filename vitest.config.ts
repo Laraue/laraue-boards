@@ -5,7 +5,11 @@ import { playwright } from '@vitest/browser-playwright'
 import { defaultExclude, defineConfig } from 'vitest/config'
 
 // Component tests render without SSR and are never indexable pages.
-const componentTestNuxt = { site: { indexable: false }, ssr: false }
+const componentTestNuxt = {
+  runtimeConfig: { public: { paddleClientToken: 'test_checkout' } },
+  site: { indexable: false },
+  ssr: false,
+}
 
 export default defineConfig({
   test: {

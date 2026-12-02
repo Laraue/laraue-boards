@@ -2,6 +2,8 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { afterEach, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 
+import { useRuntimeConfig } from '#app'
+
 import type { ChangePlanPageDeps } from './ChangePlanPage.deps'
 import ChangePlanPage from './ChangePlanPage.vue'
 
@@ -236,4 +238,18 @@ it('previews removal of extra storage at period end before confirming the downgr
   expect(deps.apply).not.toHaveBeenCalled()
   await page.getByRole('button', { name: 'Confirm change' }).click()
   expect(deps.apply).toHaveBeenCalledExactlyOnceWith({ storageAddonId: null, tariffId: 'plus-id' })
+})
+
+it('keeps prices visible and disables purchases while payments are unavailable', async () => {
+  const config = useRuntimeConfig().public
+  const token = config.paddleClientToken
+  config.paddleClientToken = ''
+  try {
+    await mountPage(createDeps())
+    await expect.element(page.getByText('Plus', { exact: true })).toBeVisible()
+    await expect.element(page.getByText('Payments are temporarily unavailable.')).toBeVisible()
+    await expect.element(page.getByRole('button', { name: 'Select this plan' })).toBeDisabled()
+  } finally {
+    config.paddleClientToken = token
+  }
 })

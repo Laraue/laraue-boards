@@ -1,6 +1,6 @@
 <template>
   <LandingSection
-    :post-title="t('pricing_sub')"
+    :post-title="t(paymentsAvailable ? 'pricing_sub' : 'pricing_paused')"
     :pre-title="t('pricing_label')"
     :title="t('pricing_title')"
     type="plain">
@@ -101,6 +101,7 @@
 import { IconCheck } from '@tabler/icons-vue'
 import { computed } from 'vue'
 
+import { useRuntimeConfig } from '#app'
 import { NuxtLink } from '#components'
 import { useLocalePath } from '#imports'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
@@ -114,8 +115,11 @@ const props = defineProps<{
   tariffs: LandingTariffs | undefined
 }>()
 
+const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
 const { locale, t } = useI18n({
   en: {
+    pricing_paused:
+      'Free plans are available. Payments for paid plans and token packs are temporarily unavailable.',
     billing_label_forever: 'forever',
     billing_label_month: 'month',
     billing_label_n_months: 'every {count} months',
@@ -157,6 +161,8 @@ const { locale, t } = useI18n({
     tokens_title: 'AI tokens',
   },
   ru: {
+    pricing_paused:
+      'Бесплатные тарифы доступны. Оплата платных тарифов и пакетов токенов временно недоступна.',
     billing_label_forever: 'навсегда',
     billing_label_month: 'месяц',
     billing_label_n_months: 'раз в {count} мес.',

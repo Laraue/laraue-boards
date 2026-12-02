@@ -21,6 +21,7 @@ definePageMeta({ layout: 'landing' })
 
 const { locale, t } = useI18n({
   en: {
+    unavailable: 'Payments are temporarily unavailable.',
     closed: 'Checkout closed. Reload this page to reopen it.',
     completed: 'Payment received. You can close this page.',
     failed: 'Checkout could not open. Reload to try again.',
@@ -29,6 +30,7 @@ const { locale, t } = useI18n({
     title: 'Checkout',
   },
   ru: {
+    unavailable: 'Оплата временно недоступна.',
     closed: 'Окно оплаты закрыто. Обновите страницу, чтобы открыть его снова.',
     completed: 'Платёж получен. Вы можете закрыть эту страницу.',
     failed: 'Не удалось открыть окно оплаты. Обновите страницу, чтобы попробовать снова.',
@@ -42,11 +44,15 @@ useSeoMeta({ robots: 'noindex', title: t('title') })
 
 const route = useRoute()
 const config = useRuntimeConfig()
-const status = ref<'closed' | 'completed' | 'failed' | 'missing' | 'opening'>(
+const status = ref<'closed' | 'completed' | 'failed' | 'missing' | 'opening' | 'unavailable'>(
   typeof route.query._ptxn === 'string' && route.query._ptxn.startsWith('txn_')
     ? 'opening'
     : 'missing',
 )
+
+if (!config.public.paddleClientToken) {
+  status.value = 'unavailable'
+}
 
 let active = true
 onUnmounted(() => {

@@ -45,7 +45,7 @@
               </ul>
               <BaseButton
                 v-if="isCurrent(page, plan) && !plan.isFree"
-                :disabled="!page.canPay"
+                :disabled="!paymentsAvailable || !page.canPay"
                 @click="select(page, plan)">
                 <IconRefresh />
                 {{ t('extend') }}
@@ -58,7 +58,7 @@
               </BaseButton>
               <BaseButton
                 v-else-if="!plan.isFree"
-                :disabled="!page.canPay"
+                :disabled="!paymentsAvailable || !page.canPay"
                 @click="select(page, plan)">
                 <IconArrowRight />
                 {{ t('select') }}
@@ -67,9 +67,9 @@
           </div>
 
           <p
-            v-if="!page.canPay"
+            v-if="!paymentsAvailable || !page.canPay"
             class="muted">
-            {{ t('ownerOnly') }}
+            {{ t(paymentsAvailable ? 'ownerOnly' : 'unavailable') }}
           </p>
         </template>
         <PaymentDialog
@@ -117,6 +117,7 @@ import { IconArrowRight, IconCheck, IconRefresh } from '@tabler/icons-vue'
 import { computed, reactive, useTemplateRef, ref, watch } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 
+import { useRuntimeConfig } from '#app'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseButton from '#layers/core/app/ui/components/BaseButton.vue'
 import BaseEmptyState from '#layers/core/app/ui/components/BaseEmptyState.vue'
@@ -137,6 +138,8 @@ import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAct
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
 import { useFormatters } from '#layers/workspace/app/shared/composables/useFormatters'
 
+const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
+
 // `onPay` receives the provider's payment address: the page is outside the app, so leaving for it
 // is the page's navigation.
 const props = defineProps<{
@@ -147,6 +150,7 @@ const props = defineProps<{
 
 const { locale, t } = useI18n({
   en: {
+    unavailable: 'Payments are temporarily unavailable.',
     active: 'This plan is active',
     back: 'Back to the plan',
     cancelled: 'Resume renewal in Manage subscription before changing plans.',
@@ -180,6 +184,7 @@ const { locale, t } = useI18n({
     unchanged: 'Keep the current plan and clear any scheduled change.',
   },
   ru: {
+    unavailable: 'Оплата временно недоступна.',
     active: 'Этот тариф активен',
     back: 'Назад к тарифу',
     cancelled: 'Сначала возобновите продление в настройках подписки.',

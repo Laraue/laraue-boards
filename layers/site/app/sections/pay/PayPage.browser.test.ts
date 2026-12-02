@@ -43,3 +43,22 @@ it('reopens the transaction on a return visit with the existing Paddle instance'
     vi.unstubAllGlobals()
   }
 })
+
+it('shows a paused checkout for a direct transaction link when no client token is configured', async () => {
+  const config = useRuntimeConfig().public
+  const previousToken = config.paddleClientToken
+  config.paddleClientToken = ''
+  const paddle = { Initialize: vi.fn(), Checkout: { open: vi.fn() } }
+  vi.stubGlobal('Paddle', paddle)
+  let wrapper
+  try {
+    wrapper = await mountSuspended(PayPage, { route: '/pay?_ptxn=txn_paused' })
+    expect(wrapper.get('[role="status"]').text()).toBe('Payments are temporarily unavailable.')
+    expect(paddle.Initialize).not.toHaveBeenCalled()
+    expect(paddle.Checkout.open).not.toHaveBeenCalled()
+  } finally {
+    wrapper?.unmount()
+    config.paddleClientToken = previousToken
+    vi.unstubAllGlobals()
+  }
+})

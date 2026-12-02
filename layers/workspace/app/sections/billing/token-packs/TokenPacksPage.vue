@@ -36,7 +36,7 @@
                 <li>{{ expiration(pack) }}</li>
               </ul>
               <BaseButton
-                :disabled="!page.canPay"
+                :disabled="!paymentsAvailable || !page.canPay"
                 @click="select(pack)">
                 <IconArrowRight />
                 {{ t('select') }}
@@ -45,9 +45,9 @@
           </div>
 
           <p
-            v-if="!page.canPay"
+            v-if="!paymentsAvailable || !page.canPay"
             class="muted">
-            {{ t('ownerOnly') }}
+            {{ t(paymentsAvailable ? 'ownerOnly' : 'unavailable') }}
           </p>
         </template>
         <PaymentDialog
@@ -70,6 +70,7 @@ import { IconArrowRight } from '@tabler/icons-vue'
 import { computed, reactive, useTemplateRef } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 
+import { useRuntimeConfig } from '#app'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseButton from '#layers/core/app/ui/components/BaseButton.vue'
 import BaseEmptyState from '#layers/core/app/ui/components/BaseEmptyState.vue'
@@ -85,6 +86,8 @@ import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAct
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
 import { useFormatters } from '#layers/workspace/app/shared/composables/useFormatters'
 
+const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
+
 // `onPay` receives the provider's payment address: the page is outside the app, so leaving for it
 // is the page's navigation.
 const props = defineProps<{
@@ -95,6 +98,7 @@ const props = defineProps<{
 
 const { t } = useI18n({
   en: {
+    unavailable: 'Payments are temporarily unavailable.',
     back: 'Back to the plan',
     beforeTax: 'before tax',
     description:
@@ -112,6 +116,7 @@ const { t } = useI18n({
     tokens: '{count} tokens',
   },
   ru: {
+    unavailable: 'Оплата временно недоступна.',
     back: 'Назад к тарифу',
     beforeTax: 'без налога',
     description:

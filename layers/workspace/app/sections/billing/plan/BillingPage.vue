@@ -38,7 +38,7 @@
           {{ scheduledText(page.scheduledChange, page.subscriptionCode) }}
         </p>
         <BaseButton
-          v-if="page.canPay && !page.periodResets && page.periodEndsAt"
+          v-if="paymentsAvailable && page.canPay && !page.periodResets && page.periodEndsAt"
           :loading="management.pending.value"
           @click="manage">
           {{ t('manage') }}
@@ -145,6 +145,7 @@
 <script setup lang="ts">
 import { IconArrowsExchange, IconCoins } from '@tabler/icons-vue'
 
+import { useRuntimeConfig } from '#app'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseButton from '#layers/core/app/ui/components/BaseButton.vue'
 import BaseSectionHeader from '#layers/core/app/ui/components/BaseSectionHeader.vue'
@@ -157,6 +158,8 @@ import QueryState from '#layers/workspace/app/shared/components/QueryState.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
 import { useFormatters } from '#layers/workspace/app/shared/composables/useFormatters'
+
+const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
 
 const props = defineProps<{
   deps: BillingPageDeps

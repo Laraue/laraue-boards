@@ -2,6 +2,8 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { afterEach, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 
+import { useRuntimeConfig } from '#app'
+
 import type { TokenPacksPageDeps } from './TokenPacksPage.deps'
 import TokenPacksPage from './TokenPacksPage.vue'
 
@@ -103,4 +105,18 @@ it('links back to the plan', async () => {
   await expect
     .element(page.getByRole('link', { name: 'Back to the plan' }))
     .toHaveAttribute('href', '/organizations/acme-ab12/account/plan')
+})
+
+it('keeps prices visible and disables purchases while payments are unavailable', async () => {
+  const config = useRuntimeConfig().public
+  const token = config.paddleClientToken
+  config.paddleClientToken = ''
+  try {
+    await mountPage(createDeps())
+    await expect.element(page.getByText('Small', { exact: true })).toBeVisible()
+    await expect.element(page.getByText('Payments are temporarily unavailable.')).toBeVisible()
+    await expect.element(page.getByRole('button', { name: 'Select this pack' })).toBeDisabled()
+  } finally {
+    config.paddleClientToken = token
+  }
 })
