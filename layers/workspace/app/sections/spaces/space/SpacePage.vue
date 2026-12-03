@@ -102,68 +102,86 @@
           </div>
 
           <div
-            v-if="sortedBoards.length"
+            v-if="boardGroups.length"
             :aria-label="t('boards')"
-            class="boards-kanban"
+            class="board-groups"
             role="group">
             <section
               v-for="group in boardGroups"
               :key="group.status"
               :aria-label="statusLabel(group.status)"
-              class="boards-column">
-              <div class="boards-column-header">
-                <h2 class="boards-column-heading">
-                  <StatusIndicator
-                    :category="boardStatusAppearance[group.status].category"
-                    :color="boardStatusAppearance[group.status].color" />
-                  {{ statusLabel(group.status) }}
-                  <span class="muted">{{ group.boards.length }}</span>
+              class="board-group">
+              <div class="board-group-header">
+                <h2 class="board-group-heading">
+                  <button
+                    v-if="group.boards.length"
+                    :aria-expanded="isExpanded(group.status)"
+                    class="group-toggle"
+                    type="button"
+                    @click="expanded[group.status] = !isExpanded(group.status)">
+                    <IconChevronRight
+                      aria-hidden="true"
+                      class="group-chevron" />
+                    <StatusIndicator
+                      :category="boardStatusAppearance[group.status].category"
+                      :color="boardStatusAppearance[group.status].color" />
+                    {{ statusLabel(group.status) }}
+                    <span class="muted">{{ group.boards.length }}</span>
+                  </button>
+                  <span
+                    v-else
+                    class="group-label">
+                    <StatusIndicator
+                      :category="boardStatusAppearance[group.status].category"
+                      :color="boardStatusAppearance[group.status].color" />
+                    {{ statusLabel(group.status) }}
+                    <span class="muted">0</span>
+                  </span>
                 </h2>
                 <BaseIconButton
-                  v-if="group.status === 'New' && data?.canCreateBoards"
+                  v-if="group.canAdd"
                   :label="t('addBoard')"
                   :to="organizationRoutes.newBoard(spaceKey)">
                   <IconPlus />
                 </BaseIconButton>
               </div>
-              <NuxtLink
-                v-for="board in group.boards"
-                :key="board.id"
-                class="board-card"
-                :draggable="false"
-                :to="organizationRoutes.board(spaceKey, board.id)">
-                <span class="board-card-header">
-                  <span class="board-card-icon">
-                    <BoardIcon
+              <div
+                v-if="group.boards.length && isExpanded(group.status)"
+                class="board-cards">
+                <NuxtLink
+                  v-for="board in group.boards"
+                  :key="board.id"
+                  class="board-card"
+                  :draggable="false"
+                  :to="organizationRoutes.board(spaceKey, board.id)">
+                  <span class="board-card-header">
+                    <span class="board-card-icon">
+                      <BoardIcon
+                        aria-hidden="true"
+                        :style="{ color: board.color }" />
+                    </span>
+                    <span class="board-card-name">{{ board.name }}</span>
+                    <IconChevronRight
                       aria-hidden="true"
-                      :style="{ color: board.color }" />
+                      class="board-card-chevron" />
                   </span>
-                  <span class="board-card-name">{{ board.name }}</span>
-                  <IconChevronRight
-                    aria-hidden="true"
-                    class="board-card-chevron" />
-                </span>
-                <span class="board-card-progress">
-                  <span
-                    aria-hidden="true"
-                    class="meter">
+                  <span class="board-card-progress">
                     <span
-                      v-for="status in board.statuses"
-                      :key="status.name"
-                      :style="{ background: status.color, flex: status.count || 0 }" />
+                      aria-hidden="true"
+                      class="meter">
+                      <span
+                        v-for="status in board.statuses"
+                        :key="status.name"
+                        :style="{ background: status.color, flex: status.count || 0 }" />
+                    </span>
+                    <span class="board-card-count">{{ tp('issues', board.issueCount) }}</span>
                   </span>
-                  <span class="board-card-count">{{ tp('issues', board.issueCount) }}</span>
-                </span>
-              </NuxtLink>
-              <p
-                v-if="!group.boards.length"
-                class="boards-column-empty">
-                {{ t('noBoards') }}
-              </p>
+                </NuxtLink>
+              </div>
             </section>
           </div>
           <BaseEmptyState
-            v-else
+            v-if="!regularBoards.length"
             :hint="t('emptyHint')"
             :title="t('emptyTitle')" />
         </section>
@@ -230,15 +248,13 @@ const { t, tp } = useI18n({
     name: 'Name',
     new: 'To do',
     newest: 'Newest first',
-    noBoards: 'No boards',
     oldest: 'Oldest first',
     settings: 'Settings',
     sortBy: 'Sort by',
     space: 'Space',
     spaceSettings: 'Space settings',
     statusActiveHint: 'a mix of issue statuses, or work has started.',
-    statusChangeHint:
-      'To change a board’s status, update the issues inside it. Board cards cannot be dragged between these columns.',
+    statusChangeHint: 'To change a board’s status, update the issues inside it.',
     statusDoneHint: 'all issues are completed.',
     statusToDoHint: 'all issues are still to do.',
   },
@@ -260,15 +276,13 @@ const { t, tp } = useI18n({
     name: 'По названию',
     new: 'К выполнению',
     newest: 'Сначала новые',
-    noBoards: 'Нет досок',
     oldest: 'Сначала старые',
     settings: 'Настройки',
     sortBy: 'Сортировка',
     space: 'Пространство',
     spaceSettings: 'Настройки пространства',
     statusActiveHint: 'задачи в разных статусах или работа уже началась.',
-    statusChangeHint:
-      'Чтобы изменить статус доски, меняйте статусы задач внутри неё. Карточки досок нельзя перетаскивать между этими колонками.',
+    statusChangeHint: 'Чтобы изменить статус доски, меняйте статусы задач внутри неё.',
     statusDoneHint: 'все задачи завершены.',
     statusToDoHint: 'все задачи ещё предстоит выполнить.',
   },
@@ -304,13 +318,23 @@ const compareBoards: Record<BoardSort, (a: SpaceBoardSummary, b: SpaceBoardSumma
 
 const sortedBoards = computed(() => regularBoards.value.toSorted(compareBoards[state.sort]))
 
-const boardStatuses: SpaceBoardStatus[] = ['New', 'Active', 'Done']
+const boardStatuses: SpaceBoardStatus[] = ['Active', 'New', 'Done']
 const boardGroups = computed(() =>
-  boardStatuses.map((status) => ({
-    boards: sortedBoards.value.filter((board) => board.status === status),
-    status,
-  })),
+  boardStatuses
+    .map((status) => ({
+      boards: sortedBoards.value.filter((board) => board.status === status),
+      canAdd: status === 'New' && data.value?.canCreateBoards,
+      status,
+    }))
+    .filter((group) => group.boards.length || group.canAdd),
 )
+
+const expanded = reactive<Partial<Record<SpaceBoardStatus, boolean>>>({})
+const defaultExpandedStatus = computed(
+  () => boardGroups.value.find((group) => group.boards.length)?.status,
+)
+const isExpanded = (status: SpaceBoardStatus) =>
+  expanded[status] ?? (defaultExpandedStatus.value === status)
 
 const statusLabel = (status: SpaceBoardStatus) =>
   ({ Active: t('inProgress'), Done: t('done'), New: t('new') })[status]
@@ -435,17 +459,55 @@ const statusLabel = (status: SpaceBoardStatus) =>
   padding-left: var(--space-4);
 }
 
-.boards-kanban {
-  align-items: stretch;
+.board-groups {
   display: grid;
-  flex: 1;
-  gap: var(--space-4);
-  grid-template-columns: repeat(3, minmax(16rem, 1fr));
-  overflow-x: auto;
-  padding-bottom: var(--space-2);
+  gap: var(--space-2);
 }
 
-.boards-column {
+.board-cards {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+
+.group-label,
+.group-toggle {
+  align-items: center;
+  display: flex;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-2);
+}
+
+.group-toggle {
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  width: 100%;
+}
+
+.group-toggle:hover {
+  background: var(--color-row-hover);
+}
+
+.group-toggle:focus-visible {
+  box-shadow: var(--shadow-focus);
+  outline: none;
+}
+
+.group-chevron {
+  height: var(--icon-size);
+  width: var(--icon-size);
+}
+
+.group-toggle[aria-expanded='true'] .group-chevron {
+  transform: rotate(90deg);
+}
+
+.board-group {
   align-content: start;
   background: var(--color-feed);
   border-radius: var(--radius-popover);
@@ -456,21 +518,17 @@ const statusLabel = (status: SpaceBoardStatus) =>
   padding: var(--space-2);
 }
 
-.boards-column-header {
+.board-group-header {
   align-items: center;
   display: flex;
   justify-content: space-between;
 }
 
-.boards-column-heading {
-  align-items: center;
-  display: flex;
+.board-group-heading {
+  flex: 1;
   font-size: var(--font-size-body);
   font-weight: var(--font-weight-medium);
-  gap: var(--space-2);
   margin: 0;
-  min-height: var(--control-height-small);
-  padding: 0 var(--space-2);
 }
 
 .board-card {
@@ -537,20 +595,10 @@ const statusLabel = (status: SpaceBoardStatus) =>
 }
 
 .board-card-count {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.board-card-count,
-.boards-column-empty {
   color: var(--color-muted);
   font-size: var(--font-size-small);
-}
-
-.boards-column-empty {
-  margin: 0;
-  padding: var(--space-5) var(--space-2);
-  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 @media (max-width: 767px) {
@@ -560,18 +608,6 @@ const statusLabel = (status: SpaceBoardStatus) =>
 
   .space-group {
     width: 100%;
-  }
-
-  .boards-kanban {
-    grid-auto-columns: 90%;
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    overscroll-behavior-inline: contain;
-    scroll-snap-type: x proximity;
-  }
-
-  .boards-column {
-    scroll-snap-align: start;
   }
 }
 </style>
