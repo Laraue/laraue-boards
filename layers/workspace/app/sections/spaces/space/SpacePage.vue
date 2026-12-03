@@ -329,11 +329,9 @@ const boardGroups = computed(() =>
 )
 
 const expanded = reactive<Partial<Record<SpaceBoardStatus, boolean>>>({})
-const defaultExpandedStatus = computed(
-  () => boardGroups.value.find((group) => group.boards.length)?.status,
-)
+const onlyDoneBoards = computed(() => regularBoards.value.every((board) => board.status === 'Done'))
 const isExpanded = (status: SpaceBoardStatus) =>
-  expanded[status] ?? defaultExpandedStatus.value === status
+  expanded[status] ?? (status !== 'Done' || onlyDoneBoards.value)
 
 const statusLabel = (status: SpaceBoardStatus) =>
   ({ Active: t('inProgress'), Done: t('done'), New: t('new') })[status]

@@ -207,8 +207,10 @@ it('groups boards by status and sorts within each group', async () => {
   await expect.element(page.getByRole('heading', { name: 'To do 2' })).toBeInTheDocument()
   await expect.element(page.getByRole('heading', { name: 'In progress 1' })).toBeInTheDocument()
   await expect.element(page.getByRole('heading', { name: 'Done 1' })).toBeInTheDocument()
-  await expect.element(page.getByRole('link', { name: /Alpha/ })).not.toBeInTheDocument()
+  await expect.element(page.getByRole('link', { name: /Alpha/ })).toBeVisible()
   await expect.element(page.getByRole('link', { name: /Archive/ })).not.toBeInTheDocument()
+  await page.getByRole('button', { name: 'To do 2' }).click()
+  await expect.element(page.getByRole('link', { name: /Alpha/ })).not.toBeInTheDocument()
   await page.getByRole('button', { name: 'To do 2' }).click()
   await page.getByRole('button', { name: 'Done 1' }).click()
   await expect
