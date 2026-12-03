@@ -1,17 +1,9 @@
 import type { ApiClient } from '#infrastructure/api/client'
 import { ApiError, request } from '#infrastructure/api/request'
-import type { StatusCategory } from '#layers/workspace/app/shared/components/StatusCategorySelect/StatusCategorySelect.types'
-import { COLORS, DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
+import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
+import { STATUS_COLORS } from '#layers/workspace/app/shared/constants/statusColors'
 
 import type { DemoData, SetupDemoDataDialogDeps } from './SetupDemoDataDialog.deps'
-
-// Status colors by meaning, so a board made in the window reads like the rest of the app.
-const STATUS_COLORS: Record<StatusCategory, string> = {
-  Completed: COLORS.green,
-  Created: COLORS.gray,
-  InProgress: COLORS.blue,
-  Review: COLORS.purple,
-}
 
 const loadStatusIds = async (client: ApiClient, boardId: string): Promise<string[]> => {
   const board = await request(

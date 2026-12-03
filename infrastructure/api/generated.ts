@@ -4795,6 +4795,7 @@ export interface components {
             /** Format: int64 */
             epicId: number;
             epicName: string;
+            spaceName: string;
             epicColor: null | string;
             statuses: components["schemas"]["StatusDto"][];
         };
