@@ -59,18 +59,8 @@
             <div
               v-if="regularBoards.length"
               class="space-group">
-              <div class="space-group-controls">
-                <span>{{ t('sortBy') }}:</span>
-                <BaseSelect
-                  :aria-label="t('sortBy')"
-                  :model-value="state.sort"
-                  :options="sortOptions"
-                  variant="inline"
-                  @update:model-value="changeSort" />
-              </div>
-              <BasePopover
-                align="end"
-                class="boards-status-help">
+              <h2 class="boards-heading">{{ t('boards') }}</h2>
+              <BasePopover class="boards-status-help">
                 <template #trigger="{ open, toggle }">
                   <BaseIconButton
                     :aria-expanded="open"
@@ -98,6 +88,15 @@
                   <p>{{ t('statusChangeHint') }}</p>
                 </div>
               </BasePopover>
+              <div class="space-group-controls">
+                <span class="sort-label">{{ t('sortBy') }}:</span>
+                <BaseSelect
+                  :aria-label="t('sortBy')"
+                  :model-value="state.sort"
+                  :options="sortOptions"
+                  variant="inline"
+                  @update:model-value="changeSort" />
+              </div>
             </div>
           </div>
 
@@ -330,11 +329,9 @@ const boardGroups = computed(() =>
 )
 
 const expanded = reactive<Partial<Record<SpaceBoardStatus, boolean>>>({})
-const defaultExpandedStatus = computed(
-  () => boardGroups.value.find((group) => group.boards.length)?.status,
-)
+const onlyDoneBoards = computed(() => regularBoards.value.every((board) => board.status === 'Done'))
 const isExpanded = (status: SpaceBoardStatus) =>
-  expanded[status] ?? defaultExpandedStatus.value === status
+  expanded[status] ?? (status !== 'Done' || onlyDoneBoards.value)
 
 const statusLabel = (status: SpaceBoardStatus) =>
   ({ Active: t('inProgress'), Done: t('done'), New: t('new') })[status]
@@ -349,13 +346,20 @@ const statusLabel = (status: SpaceBoardStatus) =>
 }
 
 .space-toolbar {
-  align-items: center;
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: var(--space-2);
+}
+
+.space-toolbar:has(> .backlog-link:only-child) {
   border-bottom: 1px solid var(--color-divider);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  margin-bottom: var(--space-3);
-  padding-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+}
+
+.backlog-link + .space-group {
+  border-top: 1px solid var(--color-divider);
+  padding-top: var(--space-2);
 }
 
 .backlog-link {
@@ -428,14 +432,20 @@ const statusLabel = (status: SpaceBoardStatus) =>
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  justify-content: flex-end;
-  margin-left: auto;
+  padding-inline-start: var(--space-2);
+}
+
+.boards-heading {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  margin: 0;
 }
 
 .space-group-controls {
   align-items: center;
   display: flex;
   gap: var(--space-1);
+  margin-inline-start: auto;
 }
 
 .boards-status-help {
@@ -601,13 +611,19 @@ const statusLabel = (status: SpaceBoardStatus) =>
   white-space: nowrap;
 }
 
-@media (max-width: 767px) {
+@media (min-width: 768px) {
   .backlog-link {
-    margin-right: auto;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .backlog-count {
+    margin-inline-start: auto;
   }
 
-  .space-group {
-    width: 100%;
+  .sort-label {
+    display: none;
   }
 }
 </style>
