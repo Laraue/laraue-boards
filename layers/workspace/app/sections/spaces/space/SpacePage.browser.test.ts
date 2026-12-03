@@ -68,8 +68,11 @@ it('shows the space and links to its backlog, board, creation, and settings page
   await expect
     .element(page.getByRole('link', { name: /Roadmap/ }))
     .toHaveAttribute('href', '/organizations/acme-ab12/spaces/product/9')
-  await expect.element(page.getByRole('link', { name: 'Create board' })).toBeInTheDocument()
-  await expect.element(page.getByRole('link', { name: 'Space settings' })).toBeInTheDocument()
+  await expect
+    .element(page.getByRole('link', { name: 'Create board' }))
+    .toHaveAttribute('href', '/organizations/acme-ab12/spaces/product/boards/new')
+  await page.getByRole('button', { name: 'Space actions' }).click()
+  await expect.element(page.getByRole('menuitem', { name: 'Space settings' })).toBeInTheDocument()
   await expect
     .element(
       page
@@ -88,10 +91,13 @@ it('hides management actions when the member lacks permission', async () => {
 
   await mount(view)
 
+  await expect.element(page.getByRole('button', { name: 'Space actions' })).not.toBeInTheDocument()
   await expect.element(page.getByRole('link', { name: 'Create board' })).not.toBeInTheDocument()
   await expect.element(page.getByRole('link', { name: 'Add board' })).not.toBeInTheDocument()
   await expect.element(page.getByRole('region', { name: 'To do' })).not.toBeInTheDocument()
-  await expect.element(page.getByRole('link', { name: 'Space settings' })).not.toBeInTheDocument()
+  await expect
+    .element(page.getByRole('menuitem', { name: 'Space settings' }))
+    .not.toBeInTheDocument()
 })
 
 it('builds links from supplied routes when mounted outside an organization URL', async () => {
@@ -122,7 +128,7 @@ it('reloads the space when the failed request is retried', async () => {
   await expect.element(page.getByRole('heading', { name: 'Product' })).toBeInTheDocument()
 })
 
-it('shows what the space is about from the button next to its name', async () => {
+it('shows what the space is about from the actions menu for a read-only member', async () => {
   const view = vi.fn<SpacePageDeps['view']>(async () => ({
     ...pageData,
     about: {
@@ -135,13 +141,20 @@ it('shows what the space is about from the button next to its name', async () =>
         },
       ],
     },
+    canCreateBoards: false,
+    canManage: false,
   }))
 
   await mount(view)
 
   await expect.element(page.getByText('The product tracker.')).not.toBeInTheDocument()
 
-  await page.getByRole('button', { name: 'About this space' }).click()
+  await page.getByRole('button', { name: 'Space actions' }).click()
+  await expect.element(page.getByRole('link', { name: 'Create board' })).not.toBeInTheDocument()
+  await expect
+    .element(page.getByRole('menuitem', { name: 'Space settings' }))
+    .not.toBeInTheDocument()
+  await page.getByRole('menuitem', { name: 'About this space' }).click()
 
   await expect.element(page.getByText('The product tracker.')).toBeInTheDocument()
   await expect
@@ -152,9 +165,12 @@ it('shows what the space is about from the button next to its name', async () =>
 it('shows nothing about an empty space', async () => {
   await mount(vi.fn<SpacePageDeps['view']>(async () => pageData))
 
-  await expect.element(page.getByRole('link', { name: 'Create board' })).toBeInTheDocument()
   await expect
-    .element(page.getByRole('button', { name: 'About this space' }))
+    .element(page.getByRole('link', { name: 'Create board' }))
+    .toHaveAttribute('href', '/organizations/acme-ab12/spaces/product/boards/new')
+  await page.getByRole('button', { name: 'Space actions' }).click()
+  await expect
+    .element(page.getByRole('menuitem', { name: 'About this space' }))
     .not.toBeInTheDocument()
 })
 

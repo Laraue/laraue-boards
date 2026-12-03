@@ -103,7 +103,7 @@ it('links to the issue creation page only when a space exists', async () => {
   await mount(createDeps())
 
   await expect
-    .element(page.getByRole('link', { name: 'Add issue' }))
+    .element(page.getByRole('link', { name: 'Create issue' }))
     .toHaveAttribute('href', '/organizations/acme-ab12/issues/new')
 })
 
@@ -112,7 +112,7 @@ it('hides the issue creation link when there is no space', async () => {
 
   await mount(createDeps({ view }))
 
-  await expect.element(page.getByRole('link', { name: 'Add issue' })).not.toBeInTheDocument()
+  await expect.element(page.getByRole('link', { name: 'Create issue' })).not.toBeInTheDocument()
 })
 
 it('pushes the typed search into the route query and drops the page', async () => {
