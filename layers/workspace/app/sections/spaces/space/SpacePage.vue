@@ -334,7 +334,7 @@ const defaultExpandedStatus = computed(
   () => boardGroups.value.find((group) => group.boards.length)?.status,
 )
 const isExpanded = (status: SpaceBoardStatus) =>
-  expanded[status] ?? (defaultExpandedStatus.value === status)
+  expanded[status] ?? defaultExpandedStatus.value === status
 
 const statusLabel = (status: SpaceBoardStatus) =>
   ({ Active: t('inProgress'), Done: t('done'), New: t('new') })[status]
