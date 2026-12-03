@@ -90,6 +90,7 @@ it('hides management actions when the member lacks permission', async () => {
 
   await expect.element(page.getByRole('link', { name: 'Create board' })).not.toBeInTheDocument()
   await expect.element(page.getByRole('link', { name: 'Add board' })).not.toBeInTheDocument()
+  await expect.element(page.getByRole('region', { name: 'To do' })).not.toBeInTheDocument()
   await expect.element(page.getByRole('link', { name: 'Space settings' })).not.toBeInTheDocument()
 })
 
@@ -206,6 +207,10 @@ it('groups boards by status and sorts within each group', async () => {
   await expect.element(page.getByRole('heading', { name: 'To do 2' })).toBeInTheDocument()
   await expect.element(page.getByRole('heading', { name: 'In progress 1' })).toBeInTheDocument()
   await expect.element(page.getByRole('heading', { name: 'Done 1' })).toBeInTheDocument()
+  await expect.element(page.getByRole('link', { name: /Alpha/ })).not.toBeInTheDocument()
+  await expect.element(page.getByRole('link', { name: /Archive/ })).not.toBeInTheDocument()
+  await page.getByRole('button', { name: 'To do 2' }).click()
+  await page.getByRole('button', { name: 'Done 1' }).click()
   await expect
     .element(
       page.getByRole('region', { exact: true, name: 'To do' }).getByRole('link', { name: /Alpha/ }),
@@ -223,23 +228,23 @@ it('groups boards by status and sorts within each group', async () => {
     .element(page.getByText(/A board’s status is calculated automatically from its issues:/))
     .toBeInTheDocument()
   await page.getByRole('button', { name: 'How board statuses work' }).click()
-  await expect.element(boardLink(0)).toHaveTextContent('Alpha')
-  await expect.element(boardLink(1)).toHaveTextContent('Launch')
-  await expect.element(boardLink(2)).toHaveTextContent('Roadmap')
+  await expect.element(boardLink(1)).toHaveTextContent('Alpha')
+  await expect.element(boardLink(2)).toHaveTextContent('Launch')
+  await expect.element(boardLink(0)).toHaveTextContent('Roadmap')
   await expect.element(boardLink(3)).toHaveTextContent('Archive')
 
   await page.getByRole('combobox', { name: 'Sort by' }).click()
   await page.getByRole('option', { name: 'Name' }).click()
 
-  await expect.element(boardLink(0)).toHaveTextContent('Alpha')
-  await expect.element(boardLink(1)).toHaveTextContent('Launch')
-  await expect.element(boardLink(2)).toHaveTextContent('Roadmap')
+  await expect.element(boardLink(1)).toHaveTextContent('Alpha')
+  await expect.element(boardLink(2)).toHaveTextContent('Launch')
+  await expect.element(boardLink(0)).toHaveTextContent('Roadmap')
 
   await page.getByRole('combobox', { name: 'Sort by' }).click()
   await page.getByRole('option', { name: 'Oldest first' }).click()
 
-  await expect.element(boardLink(0)).toHaveTextContent('Launch')
-  await expect.element(boardLink(1)).toHaveTextContent('Alpha')
+  await expect.element(boardLink(1)).toHaveTextContent('Launch')
+  await expect.element(boardLink(2)).toHaveTextContent('Alpha')
 })
 
 it('shows the empty state when the space has no regular boards', async () => {
@@ -251,17 +256,17 @@ it('shows the empty state when the space has no regular boards', async () => {
   )
 
   await expect.element(page.getByText('No boards yet')).toBeInTheDocument()
+  await expect.element(page.getByRole('link', { name: 'Add board' })).toBeInTheDocument()
+  await expect.element(page.getByRole('region', { name: 'In progress' })).not.toBeInTheDocument()
   await expect.element(page.getByRole('link', { name: /Backlog/ })).toBeInTheDocument()
 })
 
-it('keeps empty status columns visible without including the backlog', async () => {
+it('keeps the empty To do heading for creation without offering to expand it', async () => {
   await mount(vi.fn<SpacePageDeps['view']>(async () => pageData))
 
   await expect.element(page.getByRole('heading', { name: 'To do 0' })).toBeInTheDocument()
-  await expect.element(page.getByRole('heading', { name: 'Done 0' })).toBeInTheDocument()
-  await expect
-    .element(page.getByRole('region', { exact: true, name: 'To do' }).getByText('No boards'))
-    .toBeInTheDocument()
+  await expect.element(page.getByRole('region', { name: 'Done' })).not.toBeInTheDocument()
+  await expect.element(page.getByRole('button', { name: 'To do 0' })).not.toBeInTheDocument()
   await expect
     .element(
       page
