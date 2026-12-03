@@ -7,33 +7,47 @@
         :on-refresh="refresh"
         :title="data?.name ?? t('space')">
         <template
-          v-if="data"
-          #title-actions>
-          <SpaceAbout :about="data.about" />
-        </template>
-        <template
-          v-if="data"
+          v-if="data && (data.canCreateBoards || hasAbout || data.canManage)"
           #actions>
-          <BaseButton
-            v-if="data.canManage"
-            :aria-label="t('spaceSettings')"
-            icon
-            :to="organizationRoutes.spaceSettings(spaceKey)"
-            :tooltip="t('spaceSettings')">
-            <IconSettings />
-          </BaseButton>
+          <BaseMenu
+            v-if="hasAbout || data.canManage"
+            align="end">
+            <template #trigger>
+              <BaseIconButton :label="t('spaceActions')">
+                <IconDots />
+              </BaseIconButton>
+            </template>
+            <BaseMenuItem
+              v-if="hasAbout"
+              @select="aboutDialog?.open()">
+              <IconInfoCircle />
+              {{ t('aboutSpace') }}
+            </BaseMenuItem>
+            <BaseMenuItem
+              v-if="data.canManage"
+              :to="organizationRoutes.spaceSettings(spaceKey)">
+              <IconSettings />
+              {{ t('spaceSettings') }}
+            </BaseMenuItem>
+          </BaseMenu>
           <BaseButton
             v-if="data.canCreateBoards"
             :aria-label="t('createBoard')"
             icon-on-mobile
             :to="organizationRoutes.newBoard(spaceKey)"
+            :tooltip="t('createBoard')"
             variant="primary">
-            <IconLayoutGridAdd />
+            <IconPlus />
             <template #label>{{ t('createBoard') }}</template>
           </BaseButton>
         </template>
       </PageHeader>
     </template>
+    <SpaceAbout
+      v-if="data && hasAbout"
+      ref="aboutDialog"
+      :about="data.about"
+      :title="t('aboutSpace')" />
     <QueryState
       :data="data"
       :error-title="t('loadError')"
@@ -192,19 +206,21 @@
 <script setup lang="ts">
 import {
   IconChevronRight,
+  IconDots,
   IconInfoCircle,
-  IconLayoutGridAdd,
   IconListDetails,
   IconPlus,
   IconSettings,
 } from '@tabler/icons-vue'
-import { computed, reactive } from 'vue'
+import { computed, reactive, useTemplateRef } from 'vue'
 
 import { NuxtLink } from '#components'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseButton from '#layers/core/app/ui/components/BaseButton.vue'
 import BaseEmptyState from '#layers/core/app/ui/components/BaseEmptyState.vue'
 import BaseIconButton from '#layers/core/app/ui/components/BaseIconButton.vue'
+import BaseMenu from '#layers/core/app/ui/components/BaseMenu.vue'
+import BaseMenuItem from '#layers/core/app/ui/components/BaseMenuItem.vue'
 import BasePopover from '#layers/core/app/ui/components/BasePopover.vue'
 import BaseSelect from '#layers/core/app/ui/components/BaseSelect.vue'
 import SpaceAbout from '#layers/workspace/app/sections/spaces/space/components/SpaceAbout/SpaceAbout.vue'
@@ -231,6 +247,7 @@ const props = defineProps<{
 const { t, tp } = useI18n({
   en: {
     aboutBoardStatus: 'How board statuses work',
+    aboutSpace: 'About this space',
     addBoard: 'Add board',
     automaticStatus: 'A board’s status is calculated automatically from its issues:',
     backlog: 'Backlog',
@@ -251,6 +268,7 @@ const { t, tp } = useI18n({
     settings: 'Settings',
     sortBy: 'Sort by',
     space: 'Space',
+    spaceActions: 'Space actions',
     spaceSettings: 'Space settings',
     statusActiveHint: 'a mix of issue statuses, or work has started.',
     statusChangeHint: 'To change a board’s status, update the issues inside it.',
@@ -259,6 +277,7 @@ const { t, tp } = useI18n({
   },
   ru: {
     aboutBoardStatus: 'Как определяются статусы',
+    aboutSpace: 'Об этом пространстве',
     addBoard: 'Добавить доску',
     automaticStatus: 'Статус доски рассчитывается автоматически по её задачам:',
     backlog: 'Бэклог',
@@ -279,6 +298,7 @@ const { t, tp } = useI18n({
     settings: 'Настройки',
     sortBy: 'Сортировка',
     space: 'Пространство',
+    spaceActions: 'Действия с пространством',
     spaceSettings: 'Настройки пространства',
     statusActiveHint: 'задачи в разных статусах или работа уже началась.',
     statusChangeHint: 'Чтобы изменить статус доски, меняйте статусы задач внутри неё.',
@@ -291,6 +311,9 @@ const { data, message, pending, refresh } = await useApiQuery(
   () => `space:${props.spaceKey}`,
   (signal) => props.deps.view({ signal, spaceKey: props.spaceKey }),
 )
+
+const aboutDialog = useTemplateRef('aboutDialog')
+const hasAbout = computed(() => !!(data.value?.about.description || data.value?.about.links.length))
 
 const boards = computed(() => data.value?.boards ?? [])
 

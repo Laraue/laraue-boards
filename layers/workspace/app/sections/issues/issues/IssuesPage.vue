@@ -2,7 +2,6 @@
   <AppPage>
     <template #header>
       <PageHeader
-        :icon="IconClipboardList"
         :on-refresh="refreshPage"
         :title="t('allIssues')">
         <template
@@ -35,12 +34,13 @@
           #actions>
           <BaseButton
             v-if="data.spaces.length"
-            :aria-label="t('addIssue')"
+            :aria-label="t('createIssue')"
             icon-on-mobile
             :to="organizationRoutes.newIssue()"
+            :tooltip="t('createIssue')"
             variant="primary">
-            <IconClipboardPlus />
-            <template #label>{{ t('addIssue') }}</template>
+            <IconPlus />
+            <template #label>{{ t('createIssue') }}</template>
           </BaseButton>
         </template>
       </PageHeader>
@@ -79,7 +79,7 @@
 </template>
 
 <script setup lang="ts">
-import { IconClipboardList, IconClipboardPlus } from '@tabler/icons-vue'
+import { IconPlus } from '@tabler/icons-vue'
 import { debounce } from 'es-toolkit'
 import { computed, onScopeDispose, reactive, useTemplateRef, watch } from 'vue'
 import type { LocationQuery, LocationQueryRaw } from 'vue-router'
@@ -122,13 +122,13 @@ const props = defineProps<{
 
 const { t } = useI18n({
   en: {
-    addIssue: 'Add issue',
     allIssues: 'All issues',
     completed: 'Done',
     created: 'Not started',
+    createIssue: 'Create issue',
     done: 'Done',
     emptyHint:
-      'An issue is one piece of work — a task, a bug, an idea. It lives in a space, sits in a board column that shows its status, and can be assigned to someone. Add the first one with Add issue, or forward a message to @msgboard_bot in Telegram.',
+      'An issue is one piece of work — a task, a bug, an idea. It lives in a space, sits in a board column that shows its status, and can be assigned to someone. Add the first one with Create issue, or forward a message to @msgboard_bot in Telegram.',
     emptyTitle: 'No issues yet',
     inProgress: 'In progress',
     loadError: 'Could not load issues',
@@ -138,13 +138,13 @@ const { t } = useI18n({
     searchIssues: 'Search issues',
   },
   ru: {
-    addIssue: 'Добавить задачу',
     allIssues: 'Все задачи',
     completed: 'Готово',
     created: 'Не начато',
+    createIssue: 'Создать задачу',
     done: 'Готово',
     emptyHint:
-      'Задача — это отдельная работа: задача, ошибка или идея. Она находится в пространстве и колонке доски со своим статусом, а также может быть назначена исполнителю. Добавьте первую кнопкой «Добавить задачу» или перешлите сообщение боту @msgboard_bot в Telegram.',
+      'Задача — это отдельная работа: задача, ошибка или идея. Она находится в пространстве и колонке доски со своим статусом, а также может быть назначена исполнителю. Добавьте первую кнопкой «Создать задачу» или перешлите сообщение боту @msgboard_bot в Telegram.',
     emptyTitle: 'Задач пока нет',
     inProgress: 'В работе',
     loadError: 'Не удалось загрузить задачи',

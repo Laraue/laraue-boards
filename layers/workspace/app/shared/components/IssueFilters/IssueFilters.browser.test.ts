@@ -146,11 +146,13 @@ it('highlights the trigger when only board statuses are selected and clears it o
   })
 
   expect(trigger().getAttribute('aria-label')).toBe('Filters (2)')
+  expect(trigger().textContent?.trim()).toBe('')
   expect(getComputedStyle(trigger()).color).not.toBe(originalColor)
   expect(getComputedStyle(trigger()).backgroundColor).not.toBe(originalBackground)
   await currentWrapper!.setProps({
     modelValue: { attributes: {}, epicStatuses: [], spaceIds: [] },
   })
+  expect(trigger().textContent?.trim()).toBe('')
   expect(getComputedStyle(trigger()).color).toBe(originalColor)
   expect(getComputedStyle(trigger()).backgroundColor).toBe(originalBackground)
 })
