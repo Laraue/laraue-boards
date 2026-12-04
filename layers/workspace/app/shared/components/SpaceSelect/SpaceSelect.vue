@@ -41,11 +41,14 @@ const props = withDefaults(
     initialOption?: SpaceSelectOption
     organizationId?: string
     placeholder?: string
+    // Loads at once and picks the only space, so a form with one choice needs no click.
+    selectOnly?: boolean
   }>(),
   {
     disabled: false,
     initialOption: undefined,
     organizationId: undefined,
+    selectOnly: false,
   },
 )
 
@@ -71,7 +74,7 @@ const model = defineModel<string>({ required: true })
 const { clear, data, execute, message, pending, status } = await useApiQuery(
   `space-select:${useId()}`,
   (signal) => props.deps.loadSpaces({ organizationId: props.organizationId, signal }),
-  { immediate: false },
+  { immediate: props.selectOnly },
 )
 
 const loaded = computed(() => status.value !== 'idle' && !pending.value)
@@ -94,10 +97,24 @@ const load = () => {
 }
 
 watch(
+  [visibleOptions, model],
+  ([loadedOptions, value]) => {
+    const [only, ...others] = loadedOptions
+    if (props.selectOnly && !value && only && others.length === 0) {
+      model.value = only.value
+    }
+  },
+  { immediate: true },
+)
+
+watch(
   () => props.organizationId,
   () => {
     clear()
     model.value = ''
+    if (props.selectOnly) {
+      void execute()
+    }
   },
 )
 </script>

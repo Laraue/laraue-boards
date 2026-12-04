@@ -8,7 +8,6 @@
         <NuxtLink
           :aria-label="`${t('switchOrganization')}. ${t('currentOrganization')}: ${viewModel.organization.name}`"
           class="organization-select"
-          data-tour="organization-switcher"
           :title="t('switchOrganization')"
           to="/organizations">
           <BaseAvatar
@@ -28,7 +27,6 @@
           :class="{
             active: active('organizations-organizationKey-issues'),
           }"
-          data-tour="all-issues"
           :to="organizationRoutes.issues()">
           <IconClipboardList />
           {{ t('allIssues') }}
@@ -39,9 +37,7 @@
           <IconHistory />
           {{ t('history') }}
         </NuxtLink>
-        <div
-          class="nav-title"
-          data-tour="spaces">
+        <div class="nav-title">
           {{ t('spaces') }}
         </div>
         <p
@@ -71,7 +67,6 @@
           <NuxtLink
             v-if="adminHome"
             :class="{ active: within('organizations-organizationKey-admin') }"
-            data-tour="organization-settings"
             :to="adminHome">
             <IconSettings />
             {{ t('admin') }}

@@ -4,6 +4,10 @@ export type CreateOrganizationInput = {
   slug: string
 }
 
+export type CreatedOrganization = {
+  organizationKey: string
+}
+
 export type CreateOrganizationPageDeps = {
-  create: (input: CreateOrganizationInput) => Promise<void>
+  create: (input: CreateOrganizationInput) => Promise<CreatedOrganization>
 }

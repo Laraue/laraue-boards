@@ -109,7 +109,7 @@
         </p>
         <div class="form-actions">
           <BaseButton
-            :loading="pending"
+            :loading="pending || form.created"
             type="submit"
             variant="primary">
             <IconLayoutGridAdd />
@@ -261,6 +261,8 @@ const draftStatuses = (statuses: BoardStatus[]) =>
 
 const form = reactive({
   color: DEFAULT_COLOR,
+  // Set once the board exists, until the page leaves for it.
+  created: false,
   name: '',
   statuses: draftStatuses(defaultStatuses),
 })
@@ -293,6 +295,11 @@ const copyStatuses = (statuses: BoardStatus[]) => {
 const { execute: submit, message, pending } = useApiAction(props.deps.create)
 
 const create = async () => {
+  // Enter in a field submits even while the button is busy.
+  if (pending.value || form.created) {
+    return
+  }
+
   const created = await submit({
     color: form.color,
     name: form.name,
@@ -300,6 +307,8 @@ const create = async () => {
     statuses: form.statuses.map(({ category, color, name }) => ({ category, color, name })),
   })
   if (created) {
+    // Busy until the page leaves: a second submit would create a second board.
+    form.created = true
     await props.onCreated(created.value)
   }
 }

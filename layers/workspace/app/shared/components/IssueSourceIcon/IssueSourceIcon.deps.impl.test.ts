@@ -14,6 +14,7 @@ test('maps how an issue was created to its source mark', () => {
     keyName: 'Claude Code agent (dev-laptop)',
     kind: 'agent',
   })
+  assert.deepEqual(mapIssueSource('Onboarding', null), { keyName: null, kind: 'onboarding' })
 })
 
 test('leaves the source field out when the API sends none', () => {

@@ -107,7 +107,7 @@ owns element defaults and tokens. Workspace page defaults live in its `app/asset
 are fenced under workspace roots; public-page defaults belong to the `landing` layout.
 
 The UI kit knows nothing about application domains or translations. Workspace-only clients,
-organization routing, tours and composables stay in `layers/workspace/app/`. A page-specific helper
+organization routing and composables stay in `layers/workspace/app/`. A page-specific helper
 stays next to its page. A component gets a dependency contract when it needs external operations;
 ordinary child components do not need empty contracts or factories.
 

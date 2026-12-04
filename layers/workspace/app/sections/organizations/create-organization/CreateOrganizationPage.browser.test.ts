@@ -8,11 +8,13 @@ import { COLORS, DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/co
 import type { CreateOrganizationPageDeps } from './CreateOrganizationPage.deps'
 import CreateOrganizationPage from './CreateOrganizationPage.vue'
 
+const created = { organizationKey: 'acme-studio-AB12' }
+
 let currentWrapper: Awaited<ReturnType<typeof mountSuspended>> | undefined
 
 const mount = async (
   create: CreateOrganizationPageDeps['create'],
-  onCreated: () => void = vi.fn<() => void>(),
+  onCreated: (organizationKey: string) => void = vi.fn<(organizationKey: string) => void>(),
 ) => {
   currentWrapper = await mountSuspended(CreateOrganizationPage, {
     attachTo: document.body,
@@ -33,8 +35,8 @@ afterEach(async () => {
 })
 
 it('submits the entered organization with the default color and reports success', async () => {
-  const create = vi.fn<CreateOrganizationPageDeps['create']>(async () => {})
-  const onCreated = vi.fn<() => void>()
+  const create = vi.fn<CreateOrganizationPageDeps['create']>(async () => created)
+  const onCreated = vi.fn<(organizationKey: string) => void>()
 
   await mount(create, onCreated)
 
@@ -45,11 +47,11 @@ it('submits the entered organization with the default color and reports success'
     name: 'Acme',
     slug: 'acme-studio',
   })
-  expect(onCreated).toHaveBeenCalledTimes(1)
+  expect(onCreated).toHaveBeenCalledWith('acme-studio-AB12')
 })
 
 it('submits the color picked from the palette', async () => {
-  const create = vi.fn<CreateOrganizationPageDeps['create']>(async () => {})
+  const create = vi.fn<CreateOrganizationPageDeps['create']>(async () => created)
 
   await mount(create)
 
@@ -68,7 +70,7 @@ it('keeps the form open and shows the validation message returned by the backend
   const create = vi.fn<CreateOrganizationPageDeps['create']>(async () => {
     throw new ApiError(400, 'Slug is already taken.')
   })
-  const onCreated = vi.fn<() => void>()
+  const onCreated = vi.fn<(organizationKey: string) => void>()
 
   await mount(create, onCreated)
 
@@ -79,7 +81,7 @@ it('keeps the form open and shows the validation message returned by the backend
 })
 
 it('accepts the slugs the backend accepts, the placeholder included', async () => {
-  await mount(vi.fn<CreateOrganizationPageDeps['create']>(async () => {}))
+  await mount(vi.fn<CreateOrganizationPageDeps['create']>(async () => created))
 
   const slug = page.getByLabelText('Slug')
   const placeholder = slug.element().getAttribute('placeholder') ?? ''
@@ -92,7 +94,7 @@ it('accepts the slugs the backend accepts, the placeholder included', async () =
 })
 
 it('blocks the slugs the backend refuses without calling it', async () => {
-  const create = vi.fn<CreateOrganizationPageDeps['create']>(async () => {})
+  const create = vi.fn<CreateOrganizationPageDeps['create']>(async () => created)
 
   await mount(create)
 

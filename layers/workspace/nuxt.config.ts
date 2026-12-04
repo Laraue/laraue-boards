@@ -36,7 +36,6 @@ export default defineNuxtConfig({
   css: [
     here('./app/assets/css/pages.css'),
     here('./app/assets/css/markdown.css'),
-    here('./app/assets/css/tours.css'),
   ],
   hooks: {
     'pages:extend': keepUnprefixed,

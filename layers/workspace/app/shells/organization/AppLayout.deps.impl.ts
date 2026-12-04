@@ -4,11 +4,8 @@ import { mapIssueAttributes } from '#layers/workspace/app/shared/components/Issu
 import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 import { getOrganizationKey } from '#layers/workspace/app/shared/utils/organizationKey'
 import { createFeedbackDialogDeps } from '#layers/workspace/app/shells/organization/components/FeedbackDialog/FeedbackDialog.deps.impl'
-import { createOrganizationSetupDeps } from '#layers/workspace/app/shells/organization/components/OrganizationSetup/OrganizationSetup.deps.impl'
 
 import type { AppLayoutDeps, AppLayoutProblem, AppLayoutResult } from './AppLayout.deps'
-
-const ONBOARDING_ID = 'AppLayoutV1'
 
 const toProblem = (status: number): AppLayoutProblem => {
   if (status === 401) {
@@ -65,8 +62,6 @@ const loadAppLayout = async (
     request(client.GET('/api/billing/tariff', { signal })),
     request(client.GET('/api/organizations/attributes', { signal })),
   ])
-  const setupSpace = organization.setup?.space
-  const setupSpaceColor = spaces.find((space) => space.key === setupSpace?.key)?.color
   return {
     data: {
       attributes: mapIssueAttributes(attributes),
@@ -82,19 +77,6 @@ const loadAppLayout = async (
         initial: organization.name[0] ?? '?',
         name: organization.name,
       },
-      // Only the owner of an organization that isn't set up gets it.
-      ...(organization.setup && {
-        setup: setupSpace
-          ? {
-              space: {
-                color: setupSpaceColor ?? DEFAULT_COLOR,
-                issueCount: Number(setupSpace.issueCount),
-                key: setupSpace.key,
-                name: setupSpace.name,
-              },
-            }
-          : {},
-      }),
       spaces: spaces.map((space) => ({ color: space.color, key: space.key, name: space.name })),
       // How the user is shown in this organization.
       user: {
@@ -113,28 +95,6 @@ export const createAppLayoutDeps = (client: ApiClient): AppLayoutDeps => ({
   logout: async () => {
     await request(client.POST('/api/user/logout')).catch(() => undefined)
   },
-  setup: createOrganizationSetupDeps(client),
-  // The tour is optional: a failure to load or save its state never reaches the layout.
-  tour: {
-    loadStatus: async () => {
-      const onboarding = await request(
-        client.GET('/api/user/onboarding/{onboardingId}', {
-          params: { path: { onboardingId: ONBOARDING_ID } },
-        }),
-      ).catch(() => undefined)
-      const status = onboarding?.status
-      return status === 'Completed' ? 'completed' : status === 'Dismissed' ? 'dismissed' : undefined
-    },
-    saveStatus: async (status) => {
-      await request(
-        client.PUT('/api/user/onboarding/{onboardingId}', {
-          body: { status: status === 'completed' ? 'Completed' : 'Dismissed' },
-          params: { path: { onboardingId: ONBOARDING_ID } },
-        }),
-      ).catch(() => undefined)
-    },
-  },
-
   // Every failure is a problem the layout routes to: sign in, no access or a failed load.
   view: async ({ organizationKey, signal }) => {
     try {

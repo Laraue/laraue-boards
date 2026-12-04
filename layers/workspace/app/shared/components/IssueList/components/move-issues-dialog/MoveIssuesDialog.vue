@@ -13,7 +13,8 @@
           v-model="state.spaceKey"
           :deps="deps.spaceSelect"
           :disabled="moving"
-          required />
+          required
+          select-only />
       </BaseField>
       <BaseField
         :id="`${idPrefix}-board`"
@@ -26,6 +27,7 @@
           :disabled="moving"
           :excluded-value="excludedBoardId"
           required
+          select-only
           :space-key="state.spaceKey" />
       </BaseField>
       <BaseField

@@ -81,7 +81,7 @@ import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 
 const props = defineProps<{
   deps: CreateOrganizationPageDeps
-  onCreated: () => Promise<void> | void
+  onCreated: (organizationKey: string) => Promise<void> | void
 }>()
 
 const { t } = useI18n({
@@ -123,8 +123,9 @@ useHead({ title: t('createOrganization') })
 const { execute: create, message, pending } = useApiAction(props.deps.create)
 
 const submit = async (): Promise<void> => {
-  if (await create({ ...form })) {
-    await props.onCreated()
+  const created = await create({ ...form })
+  if (created) {
+    await props.onCreated(created.value.organizationKey)
   }
 }
 </script>

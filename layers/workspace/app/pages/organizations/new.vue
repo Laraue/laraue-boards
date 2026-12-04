@@ -15,7 +15,11 @@ import { useSignInRedirect } from '#layers/workspace/app/shared/composables/useS
 definePageMeta({ layout: 'account' })
 const client = useApiClient({ onUnauthorized: useSignInRedirect() })
 const deps = createCreateOrganizationPageDeps(client)
-const onCreated = async (): Promise<void> => {
-  await navigateTo('/organizations')
+// A new team starts by inviting its members: the permissions page has the invite link (BRD-398).
+const onCreated = async (organizationKey: string): Promise<void> => {
+  await navigateTo({
+    name: 'organizations-organizationKey-admin-permissions',
+    params: { organizationKey },
+  })
 }
 </script>

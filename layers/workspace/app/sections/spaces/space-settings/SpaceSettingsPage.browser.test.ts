@@ -57,7 +57,7 @@ const mount = async (
       onDeleted,
       onUpdated,
       organizationRoutes: createOrganizationRoutes('acme-ab12'),
-      spaceKey: 'product',
+      spaceKey: 'PRD',
     },
     route,
   })
@@ -84,13 +84,13 @@ it('keeps unsaved settings when leaving is declined and leaves after confirmatio
   expect(router.currentRoute.value.path).toBe('/terms')
 })
 
-it('saves the settings, description and links with one button and reports the trimmed key', async () => {
+it('saves the settings, description and links with one button and reports the uppercased key', async () => {
   const save = vi.fn<SpaceSettingsPageDeps['save']>(async () => {})
   const onUpdated = vi.fn<(spaceKey: string) => void>()
 
   await mount(createDeps({ save }), vi.fn<() => void>(), onUpdated)
   await page.getByLabelText('Name').fill('Product team')
-  await page.getByLabelText('Key').fill(' product-team ')
+  await page.getByLabelText('Key').fill('tem')
   await page.getByRole('button', { name: 'Add link' }).click()
   await page.getByLabelText('URL').last().fill('https://github.com/acme/web')
   await page.getByLabelText('What it is').last().fill('Web app')
@@ -105,10 +105,20 @@ it('saves the settings, description and links with one button and reports the tr
       { description: 'Web app', url: 'https://github.com/acme/web' },
     ],
     name: 'Product team',
-    newKey: 'product-team',
-    oldKey: 'product',
+    newKey: 'TEM',
+    oldKey: 'PRD',
   })
-  expect(onUpdated).toHaveBeenCalledWith('product-team')
+  expect(onUpdated).toHaveBeenCalledWith('TEM')
+})
+
+it('does not save a key that is not three Latin letters', async () => {
+  const save = vi.fn<SpaceSettingsPageDeps['save']>(async () => {})
+
+  await mount(createDeps({ save }))
+  await page.getByLabelText('Key').fill('ПРД')
+  await page.getByRole('button', { exact: true, name: 'Save' }).click()
+
+  expect(save).not.toHaveBeenCalled()
 })
 
 it('saves a removed link and ignores an empty new row', async () => {
@@ -130,7 +140,7 @@ it('deletes the space after confirmation', async () => {
   await mount(createDeps({ remove }), onDeleted)
   await page.getByRole('button', { name: 'Delete space' }).click()
 
-  expect(remove).toHaveBeenCalledWith({ spaceKey: 'product' })
+  expect(remove).toHaveBeenCalledWith({ spaceKey: 'PRD' })
   expect(onDeleted).toHaveBeenCalledTimes(1)
 })
 

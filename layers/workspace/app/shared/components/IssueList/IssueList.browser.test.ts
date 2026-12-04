@@ -450,6 +450,23 @@ it('picks the first status of the chosen board for the user', async () => {
   })
 })
 
+it('preselects the only space and board, so moving takes one click', async () => {
+  const moveIssues = vi.fn<MoveIssuesDialogDeps['moveIssues']>(async () => {})
+
+  await mount(createDeps({ moveIssues }))
+
+  await rowAction(0, 'Move to board')
+  await expect.element(dialog().getByLabelText('Space')).toHaveTextContent('Product')
+  await expect.element(dialog().getByLabelText('Board')).toHaveTextContent('Sprint board')
+  await expect.element(dialog().getByLabelText('Status')).toHaveTextContent('To do')
+  await dialog().getByRole('button', { exact: true, name: 'Move' }).click()
+
+  expect(moveIssues).toHaveBeenCalledWith({
+    issueKeys: ['ISS-1'],
+    target: { kind: 'status', statusId: '3' },
+  })
+})
+
 it('moves an issue to the backlog without asking for a status', async () => {
   const moveIssues = vi.fn<MoveIssuesDialogDeps['moveIssues']>(async () => {})
   const deps = createDeps({

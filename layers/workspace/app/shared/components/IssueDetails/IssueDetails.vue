@@ -445,6 +445,7 @@ const { t } = useI18n({
     saveWarning: 'Changes were saved, but the issue could not be moved. Try again.',
     source: 'Created via',
     sourceAgent: 'Agent',
+    sourceOnboarding: 'Hint from Boards',
     sourcePrivateChat: 'private chat with the bot',
     sourceWeb: 'Web app',
     space: 'Space',
@@ -479,6 +480,7 @@ const { t } = useI18n({
     saveWarning: 'Изменения сохранены, но задачу не удалось переместить. Повторите попытку.',
     source: 'Создана через',
     sourceAgent: 'Агент',
+    sourceOnboarding: 'Подсказка от Boards',
     sourcePrivateChat: 'личный чат с ботом',
     sourceWeb: 'Веб-приложение',
     space: 'Пространство',
@@ -511,6 +513,8 @@ const createdViaLabel = (createdVia: IssueSource) => {
       return t('sourceAgent')
     case 'mcp':
       return 'MCP'
+    case 'onboarding':
+      return t('sourceOnboarding')
     case 'telegram':
       return 'Telegram'
     case 'web':

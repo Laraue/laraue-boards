@@ -5,7 +5,6 @@ import { h } from 'vue'
 
 import { ApiError } from '#infrastructure/api/request'
 import PageHeader from '#layers/workspace/app/shared/components/PageHeader/PageHeader.vue'
-import type { TourStateDeps } from '#layers/workspace/app/shared/composables/useTour'
 import { createOrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'
 
 import type { AppLayoutData, AppLayoutDeps, RoutableProblem } from './AppLayout.deps'
@@ -29,28 +28,9 @@ const data: AppLayoutData = {
   user: { color: '#4774d4', initials: 'AL', name: 'Ada Lovelace', tariffName: 'Free' },
 }
 
-const createTourDeps = () => ({
-  loadStatus: vi.fn<TourStateDeps['loadStatus']>(async () => 'completed'),
-  saveStatus: vi.fn<TourStateDeps['saveStatus']>(async () => undefined),
-})
-
 const createDeps = (overrides: Partial<AppLayoutDeps> = {}): AppLayoutDeps => ({
   feedback: { send: vi.fn<AppLayoutDeps['feedback']['send']>(async () => undefined) },
   logout: vi.fn<AppLayoutDeps['logout']>(async () => undefined),
-  setup: {
-    demoDataDialog: {
-      addDemoData: vi.fn<AppLayoutDeps['setup']['demoDataDialog']['addDemoData']>(
-        async () => undefined,
-      ),
-      complete: vi.fn<AppLayoutDeps['setup']['demoDataDialog']['complete']>(async () => undefined),
-    },
-    spaceDialog: {
-      renameSpace: vi.fn<AppLayoutDeps['setup']['spaceDialog']['renameSpace']>(
-        async () => undefined,
-      ),
-    },
-  },
-  tour: createTourDeps(),
   view: vi.fn<AppLayoutDeps['view']>(async () => ({ data, status: 'success' })),
   ...overrides,
 })
@@ -150,54 +130,6 @@ it('routes admin link to the highest-priority accessible admin tab', async () =>
   await expect
     .element(page.getByRole('link', { name: 'Admin' }))
     .toHaveAttribute('href', expect.stringContaining('permissions'))
-})
-
-it('introduces the workspace navigation once', async () => {
-  const tour = createTourDeps()
-  tour.loadStatus.mockResolvedValue(undefined)
-  await page.viewport(1280, 800)
-
-  await mount(createDeps({ tour }))
-
-  await expect.element(page.getByText('Your organization')).toBeInTheDocument()
-  await page.getByRole('button', { name: 'Next' }).click()
-  await expect.element(page.getByText('Issues are your tasks')).toBeInTheDocument()
-  await page.getByRole('button', { name: 'Next' }).click()
-  await expect.element(page.getByText('Spaces, backlog, and boards')).toBeInTheDocument()
-  await page.getByRole('button', { name: 'Next' }).click()
-  await expect.element(page.getByText('Workspace settings')).toBeInTheDocument()
-  await page.getByRole('button', { name: 'Start working' }).click()
-
-  await vi.waitFor(() => expect(tour.saveStatus).toHaveBeenCalledWith('completed'))
-})
-
-it('finishes the tour before unavailable settings', async () => {
-  const tour = createTourDeps()
-  tour.loadStatus.mockResolvedValue(undefined)
-  await page.viewport(1280, 800)
-  await mount(
-    createDeps({
-      tour,
-      view: vi.fn<AppLayoutDeps['view']>(async () => ({
-        data: {
-          ...data,
-          organization: {
-            ...data.organization,
-            canManage: false,
-            canUpdate: false,
-          },
-        },
-        status: 'success',
-      })),
-    }),
-  )
-
-  await page.getByRole('button', { name: 'Next' }).click()
-  await page.getByRole('button', { name: 'Next' }).click()
-
-  await expect.element(page.getByText('Spaces, backlog, and boards')).toBeInTheDocument()
-  await expect.element(page.getByText('3 of 3')).toBeInTheDocument()
-  await expect.element(page.getByRole('button', { name: 'Start working' })).toBeInTheDocument()
 })
 
 it('sends feedback from the sidebar', async () => {

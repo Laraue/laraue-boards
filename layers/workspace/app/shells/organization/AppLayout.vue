@@ -18,31 +18,12 @@
     error-text=""
     :loading="true"
     :loading-text="t('loadingOrganizations')" />
-  <!-- Finishing reloads every query, so the demo issues show on the page behind the window too. -->
-  <ClientOnly>
-    <OrganizationSetup
-      v-if="data?.setup"
-      :deps="deps.setup"
-      :on-completed="() => refreshNuxtData()"
-      :on-space-renamed="refreshAppLayoutData"
-      :setup="data.setup"
-      :spaces="data.spaces" />
-  </ClientOnly>
 </template>
 
 <script setup lang="ts">
 import { provide, ref, computed, onUnmounted, watch } from 'vue'
 
-import {
-  clearNuxtData,
-  navigateTo,
-  onNuxtReady,
-  refreshNuxtData,
-  useAsyncData,
-  useHead,
-  useSeoMeta,
-} from '#app'
-import { ClientOnly } from '#components'
+import { clearNuxtData, navigateTo, onNuxtReady, useAsyncData, useHead, useSeoMeta } from '#app'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { sidebarOpenKey } from '#layers/workspace/app/shared/composables/useSidebarOpen'
@@ -52,13 +33,8 @@ import type {
   RoutableProblem,
 } from '#layers/workspace/app/shells/organization/AppLayout.deps'
 import AppLayoutContent from '#layers/workspace/app/shells/organization/components/AppLayoutContent.vue'
-import OrganizationSetup from '#layers/workspace/app/shells/organization/components/OrganizationSetup/OrganizationSetup.vue'
 import PageLoadState from '#layers/workspace/app/shells/organization/components/PageLoadState.vue'
-import {
-  appLayoutDataKey,
-  refreshAppLayoutData,
-} from '#layers/workspace/app/shells/organization/useAppLayoutData'
-import { useAppLayoutTour } from '#layers/workspace/app/shells/organization/useAppLayoutTour'
+import { appLayoutDataKey } from '#layers/workspace/app/shells/organization/useAppLayoutData'
 
 const props = defineProps<{
   deps: AppLayoutDeps
@@ -102,7 +78,6 @@ const query = await useAsyncData(
 const data = computed(() =>
   query.data.value?.status === 'success' ? query.data.value.data : undefined,
 )
-useAppLayoutTour(data, props.deps.tour)
 const problem = computed(() =>
   query.data.value?.status === 'problem' ? query.data.value.problem : undefined,
 )
