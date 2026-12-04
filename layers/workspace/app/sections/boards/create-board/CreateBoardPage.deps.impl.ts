@@ -1,6 +1,6 @@
 import type { ApiClient } from '#infrastructure/api/client'
 import { request } from '#infrastructure/api/request'
-import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
+import { COLORS, DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 import type { ReadOrganizationCatalog } from '#layers/workspace/app/shells/organization/AppLayout.deps'
 
 import type { CreateBoardPageDeps } from './CreateBoardPage.deps'
@@ -19,26 +19,30 @@ export const createCreateBoardPageDeps = (
       ),
     ),
 
-  view: async ({ signal, spaceKey }) => {
-    const boards = await request(
+  getSpace: (spaceKey) => {
+    const space = readCatalog().spaces.find((item) => item.key === spaceKey)
+    return { color: space?.color ?? DEFAULT_COLOR, name: space?.name ?? spaceKey }
+  },
+
+  searchBoards: async ({ page, search, signal }) => {
+    const result = await request(
       client.POST('/api/epics/get-with-statuses', {
-        body: { pagination: { page: 0, perPage: 100 }, spaceKey },
+        body: { pagination: { page: page - 1, perPage: 10 }, searchString: search },
         signal,
       }),
     )
-    const space = readCatalog().spaces.find((item) => item.key === spaceKey)
     return {
-      boards: boards.data.map((board) => ({
-        label: board.epicName,
+      boards: result.data.map((board) => ({
+        id: String(board.epicId),
+        name: board.epicName,
+        spaceName: board.spaceName,
         statuses: board.statuses.map((status) => ({
           category: status.category,
-          color: status.color ?? '#808080',
+          color: status.color ?? COLORS.gray,
           name: status.name,
         })),
-        value: String(board.epicId),
       })),
-      spaceColor: space?.color ?? DEFAULT_COLOR,
-      spaceName: space?.name ?? spaceKey,
+      hasNextPage: result.hasNextPage,
     }
   },
 })
