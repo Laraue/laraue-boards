@@ -1,133 +1,173 @@
 <template>
-  <LandingSection
-    :post-title="t('uc_sub')"
-    :pre-title="t('uc_label')"
-    :title="t('uc_title')"
-    type="plain">
-    <div class="cards">
-      <LandingInfoCard
-        :description="t('uc_personal_desc')"
-        external
-        :items="[t('uc_p1'), t('uc_p2'), t('uc_p3'), t('uc_p4')]"
-        :link-href="telegramBotUrl"
-        :link-text="t('uc_p_cta')"
-        :more-href="saveGuideUrl"
-        :more-text="t('uc_more_personal')"
-        :title="t('uc_personal_title')">
-        <template #icon><LandingIcon name="brain" /></template>
-      </LandingInfoCard>
-      <LandingInfoCard
-        :description="t('uc_teams_desc')"
-        :items="[t('uc_t1'), t('uc_t2'), t('uc_t3'), t('uc_t4'), t('uc_t5'), t('uc_t6')]"
-        link-href="/organizations"
-        :link-text="t('open_app')"
-        :more-href="groupGuideUrl"
-        :more-text="t('uc_more_teams')"
-        :title="t('uc_teams_title')">
-        <template #icon><LandingIcon name="partners" /></template>
-      </LandingInfoCard>
+  <section
+    aria-labelledby="capture-stories"
+    class="stories">
+    <LandingHeading
+      id="capture-stories"
+      :title="t('title')" />
+    <div
+      :aria-label="t('title')"
+      class="story-choices"
+      role="group">
+      <button
+        v-for="example in examples"
+        :key="example.mode"
+        aria-controls="story-panel"
+        :aria-pressed="active.mode === example.mode"
+        type="button"
+        @click="active = example">
+        <span class="full-label">{{ t(example.title) }}</span>
+        <span class="short-label">{{ t(example.mode) }}</span>
+      </button>
     </div>
-  </LandingSection>
+    <div
+      id="story-panel"
+      class="story-panel">
+      <div>
+        <h3>{{ t(active.title) }}</h3>
+        <p>{{ t(active.description) }}</p>
+        <a
+          :href="
+            localePath({ name: 'documentation-path', params: { path: [...active.path] } }, locale)
+          ">
+          {{ t(active.guide) }}
+        </a>
+      </div>
+      <div class="chat"><TelegramChatPreview :mode="active.mode" /></div>
+    </div>
+  </section>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { ref } from 'vue'
 
 import { useLocalePath } from '#imports'
-import { telegramBotUrl } from '#layers/core/app/constants/links'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
+import TelegramChatPreview from '#layers/site/app/shared/components/TelegramChatPreview.vue'
 
-import LandingIcon from './LandingIcon.vue'
-import LandingInfoCard from './LandingInfoCard.vue'
-import LandingSection from './LandingSection.vue'
+import LandingHeading from './LandingHeading.vue'
 
+const examples = [
+  {
+    description: 'team_desc',
+    guide: 'team_guide',
+    mode: 'link',
+    path: ['integrations', 'telegram-chat-settings'],
+    title: 'team',
+  },
+  {
+    description: 'brief_desc',
+    guide: 'brief_guide',
+    mode: 'artwork',
+    path: ['features', 'media'],
+    title: 'brief',
+  },
+] as const
+const active = ref<(typeof examples)[number]>(examples[0])
+const localePath = useLocalePath()
 const { locale, t } = useI18n({
   en: {
-    open_app: 'Open App',
-    uc_label: 'Built for two worlds',
-    uc_more_personal: 'How to save links and ideas',
-    uc_more_teams: 'Turn a group chat into a board',
-    uc_p1: 'Forward any message — text, photo, video or album',
-    uc_p2: 'Edit the message in Telegram, the card updates',
-    uc_p3: 'Search everything by keyword',
-    uc_p4: 'Organise into epics and columns when you have time',
-    uc_p_cta: 'Start with the Telegram bot',
-    uc_personal_desc:
-      'Capture thoughts, tasks and links without leaving Telegram. Forward a message to the bot and it lands on your board.',
-    uc_personal_title: 'Personal use',
-    uc_sub:
-      'Laraue Boards adapts to how you work — a solo task manager, or a project tracker for the whole team.',
-    uc_t1: 'Organization mode with shared boards',
-    uc_t2: 'Invite teammates via Telegram',
-    uc_t3: 'Permissions per operation on spaces, epics and issues',
-    uc_t4: 'Custom attributes defined by an admin',
-    uc_t5: 'One space per client, scoped access for contractors',
-    uc_t6: 'AI agents read and update the same board over MCP',
-    uc_teams_desc:
-      'A lightweight Jira alternative built on Telegram, for teams that find Jira overwhelming — and for agencies juggling several clients at once. Create an organization, invite teammates, track work together.',
-    uc_teams_title: 'Small teams & agencies',
-    uc_title: 'Personal productivity\nor team coordination',
+    artwork: 'Files & briefs',
+    brief: 'Keep files with the brief',
+    brief_desc:
+      'Save a client’s artwork and caption together so the designer can open the task and see exactly what was requested.',
+    brief_guide: 'How photo attachments work',
+    link: 'Chat routing',
+    team: 'Route requests from client chats',
+    team_desc:
+      'Several chats can feed one board: set a destination for each chat or let teammates choose the board or column when they save.',
+    team_guide: 'Explore chat settings',
+    title: 'Bring client requests onto the board.',
   },
   ru: {
-    open_app: 'Открыть приложение',
-    uc_label: 'Два сценария',
-    uc_more_personal: 'Как сохранять ссылки и идеи',
-    uc_more_teams: 'Групповой чат — в доску задач',
-    uc_p1: 'Пересылайте что угодно — текст, фото, видео или альбом',
-    uc_p2: 'Отредактировали сообщение в Telegram — карточка обновилась',
-    uc_p3: 'Поиск по ключевым словам',
-    uc_p4: 'Разложите по эпикам и статусам, когда будет время',
-    uc_p_cta: 'Начать с Telegram-бота',
-    uc_personal_desc:
-      'Сохраняйте мысли, задачи и ссылки, не выходя из Telegram. Перешлите сообщение боту — и оно уже на доске.',
-    uc_personal_title: 'Для себя',
-    uc_sub: 'Laraue Boards подходит и как личный список дел, и как трекер задач для всей команды.',
-    uc_t1: 'Организация с общими досками',
-    uc_t2: 'Приглашайте коллег через Telegram',
-    uc_t3: 'Права на каждое действие с пространствами, эпиками и задачами',
-    uc_t4: 'Свои атрибуты, которые настраивает администратор',
-    uc_t5: 'Отдельное пространство для каждого клиента и точечные права для подрядчиков',
-    uc_t6: 'ИИ-агенты читают и обновляют ту же доску через MCP',
-    uc_teams_desc:
-      'Лёгкая альтернатива Jira на базе Telegram — для команд, которым Jira кажется избыточной, и для агентств, которые ведут нескольких клиентов. Создайте организацию, пригласите коллег и работайте над задачами вместе.',
-    uc_teams_title: 'Команды и агентства',
-    uc_title: 'Для себя\nили для команды',
+    artwork: 'Файлы и ТЗ',
+    brief: 'Сохраняйте файлы вместе с заданием',
+    brief_desc:
+      'Сохраните иллюстрацию вместе с подписью клиента, чтобы дизайнер сразу увидел в задаче и материал, и пожелания к нему.',
+    brief_guide: 'Как работают вложения',
+    link: 'Привязка чатов',
+    team: 'Направляйте запросы из клиентских чатов',
+    team_desc:
+      'Задачи из нескольких чатов могут попадать на одну доску: задайте место для каждого чата или позвольте команде выбрать доску или колонку при сохранении.',
+    team_guide: 'Настройки привязанного чата',
+    title: 'Соберите запросы клиентов на доске.',
   },
 })
-
-const localePath = useLocalePath()
-const groupGuideUrl = computed(() =>
-  localePath(
-    {
-      name: 'documentation-path',
-      params: { path: ['use-cases', 'telegram-group-chat-task-board'] },
-    },
-    locale.value,
-  ),
-)
-const saveGuideUrl = computed(() =>
-  localePath(
-    {
-      name: 'documentation-path',
-      params: { path: ['use-cases', 'save-links-and-ideas-from-telegram'] },
-    },
-    locale.value,
-  ),
-)
 </script>
 
 <style scoped>
-/* Top-aligned: the shorter card ends where its list ends, with no gap above its links. */
-.cards {
+.stories {
+  margin: auto;
+  max-width: 1360px;
+  padding: clamp(56px, 8vw, 112px) clamp(16px, 3vw, 32px);
+}
+.story-choices {
+  border-bottom: 1px solid var(--color-divider);
+  display: flex;
+  gap: 24px;
+  margin-block: 24px 32px;
+}
+.story-choices button {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  font: inherit;
+  padding-block: 12px;
+}
+.story-choices [aria-pressed='true'] {
+  border-color: currentColor;
+  color: var(--color-accent);
+}
+.story-panel {
   align-items: start;
   display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 6vw, 80px);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
 }
-
-@media (width <= 900px) {
-  .cards {
+.story-panel h3 {
+  font-size: clamp(1.45rem, 2vw, 2rem);
+  letter-spacing: -0.035em;
+}
+.story-panel p {
+  color: var(--color-muted);
+  line-height: 1.65;
+  margin-block: 12px 20px;
+  max-width: 43ch;
+}
+.story-panel a {
+  color: var(--color-accent);
+  text-underline-offset: 4px;
+}
+.chat {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+@media (width <= 720px) {
+  .story-panel {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+.short-label {
+  display: none;
+}
+@media (width <= 600px) {
+  .full-label {
+    display: none;
+  }
+  .short-label {
+    display: inline;
+  }
+  .story-choices {
+    display: grid;
+    gap: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block: 16px 22px;
+  }
+  .story-choices button {
+    min-height: 44px;
   }
 }
 </style>

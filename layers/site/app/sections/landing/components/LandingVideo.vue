@@ -1,5 +1,5 @@
 <template>
-  <!-- The local poster loads immediately; YouTube's player is requested only after a click. -->
+  <!-- Load the external player only after a click. -->
   <iframe
     v-if="playing"
     ref="player"
@@ -14,14 +14,23 @@
     class="video"
     type="button"
     @click="play">
-    <img
-      alt=""
-      fetchpriority="high"
-      height="720"
-      sizes="(max-width: 1000px) calc(100vw - 32px), (max-width: 1360px) calc((100vw - 112px) / 2.1), 595px"
-      :src="poster640"
-      :srcset="`${poster640} 640w, ${poster960} 960w, ${poster1280} 1280w`"
-      width="1280" />
+    <span
+      aria-hidden="true"
+      class="poster">
+      <span class="poster-caption">Laraue Boards</span>
+      <span class="poster-board">
+        <span class="poster-column">
+          <small>{{ t('todo') }}</small>
+          <strong>WEB-42</strong>
+          <span>{{ t('issue') }}</span>
+        </span>
+        <span class="poster-column">
+          <small>{{ t('progress') }}</small>
+          <strong>WEB-39</strong>
+          <span>{{ t('delivery') }}</span>
+        </span>
+      </span>
+    </span>
     <span class="video-play"><IconPlayerPlayFilled /></span>
   </button>
 </template>
@@ -31,9 +40,6 @@ import { IconPlayerPlayFilled } from '@tabler/icons-vue'
 import { nextTick, ref } from 'vue'
 
 import { useI18n } from '#layers/core/app/i18n/useI18n'
-import poster640 from '#layers/site/app/assets/images/boards-demo-640.webp'
-import poster960 from '#layers/site/app/assets/images/boards-demo-960.webp'
-import poster1280 from '#layers/site/app/assets/images/boards-demo-1280.webp'
 
 // The Product Hunt demo on the Laraue YouTube channel, made in laraue-boards-videos.
 const videoId = '2_myvbHysJc'
@@ -49,10 +55,18 @@ const play = async (): Promise<void> => {
 
 const { t } = useI18n({
   en: {
+    delivery: 'Show delivery estimates',
+    issue: 'Fix expired coupons',
+    progress: 'In progress',
+    todo: 'To do',
     video_play: 'Play the video: Laraue Boards in a minute and a half',
     video_title: 'Laraue Boards in a minute and a half',
   },
   ru: {
+    delivery: 'Показать сроки доставки',
+    issue: 'Исправить проверку промокодов',
+    progress: 'В работе',
+    todo: 'К работе',
     video_play: 'Смотреть видео: Laraue Boards за полторы минуты',
     video_title: 'Laraue Boards за полторы минуты',
   },
@@ -82,11 +96,42 @@ button.video:focus-visible {
   outline: none;
 }
 
-.video img {
-  display: block;
+.poster {
+  background: linear-gradient(130deg, #adc9e6, #d9e7fa 58%, #edf0fa);
+  color: #20354e;
+  display: grid;
+  gap: 8px;
   height: 100%;
-  object-fit: cover;
-  width: 100%;
+  overflow: hidden;
+  padding: 5% 8%;
+  text-align: start;
+}
+
+.poster-caption {
+  font-size: clamp(1rem, 2vw, 1.55rem);
+  font-weight: 700;
+}
+
+.poster-board {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  transform: rotate(-3deg);
+}
+
+.poster-column {
+  align-content: start;
+  background: #fff;
+  border-radius: 9px;
+  display: grid;
+  font-size: 0.9rem;
+  gap: 6px;
+  padding: 12px;
+}
+
+.poster-column small {
+  border-bottom: 2px solid #a8bcdc;
+  padding-bottom: 6px;
 }
 
 .video-play {

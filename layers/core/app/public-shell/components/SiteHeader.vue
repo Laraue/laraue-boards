@@ -1,14 +1,22 @@
 <template>
-  <header class="header">
+  <header
+    class="header"
+    :class="{ landing }">
     <div class="header-inner">
       <BrandLogo :to="homePath" />
       <nav
         :aria-label="t('nav_label')"
         class="nav">
-        <NuxtLink :to="`${homePath}#features`">{{ t('nav_features') }}</NuxtLink>
+        <NuxtLink :to="`${homePath}#features`">
+          {{ t(landing ? 'product' : 'nav_features') }}
+        </NuxtLink>
         <NuxtLink :to="`${homePath}#pricing`">{{ t('nav_pricing') }}</NuxtLink>
-        <NuxtLink :to="`${homePath}#faq`">{{ t('nav_faq') }}</NuxtLink>
-        <NuxtLink :to="docsHref">{{ t('documentation') }}</NuxtLink>
+        <NuxtLink
+          v-if="!landing"
+          :to="`${homePath}#faq`">
+          {{ t('nav_faq') }}
+        </NuxtLink>
+        <NuxtLink :to="docsHref">{{ t(landing ? 'docs' : 'documentation') }}</NuxtLink>
       </nav>
       <div class="actions">
         <BaseIconButton
@@ -47,25 +55,31 @@ import type { Locale } from '#layers/core/app/i18n/useI18n'
 import { useAppPreferences } from '#layers/core/app/preferences/useAppPreferences'
 import BaseIconButton from '#layers/core/app/ui/components/BaseIconButton.vue'
 
+defineProps<{ landing?: boolean }>()
+
 const availableLocales = useAvailableLocales()
 
 const { locale, t } = useI18n({
   en: {
+    docs: 'Docs',
     documentation: 'Documentation',
     nav_faq: 'FAQ',
     nav_features: 'Features',
     nav_label: 'Main',
     nav_pricing: 'Pricing',
     open_app: 'Open App',
+    product: 'Product',
     theme_toggle: 'Switch theme',
   },
   ru: {
+    docs: 'Документы',
     documentation: 'Документация',
     nav_faq: 'Вопросы',
     nav_features: 'Возможности',
     nav_label: 'Основное меню',
     nav_pricing: 'Тарифы',
     open_app: 'Открыть приложение',
+    product: 'Продукт',
     theme_toggle: 'Сменить тему',
   },
 })
@@ -163,5 +177,13 @@ const homePath = computed(() => localePath('index', locale.value))
   .actions {
     margin-left: auto;
   }
+}
+.landing .open-app {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+.landing .open-app:hover {
+  background: var(--color-accent-soft);
 }
 </style>

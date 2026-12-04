@@ -5,7 +5,6 @@
     <div class="section-inner">
       <LandingHeading
         :post-title="postTitle"
-        :pre-title="preTitle"
         :title="title" />
       <div class="section-body">
         <slot />
@@ -19,7 +18,6 @@ import LandingHeading from './LandingHeading.vue'
 
 defineProps<{
   postTitle?: string
-  preTitle?: string
   title: string
   type: 'alt' | 'plain'
 }>()

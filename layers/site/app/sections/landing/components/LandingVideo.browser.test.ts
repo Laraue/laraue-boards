@@ -17,12 +17,7 @@ it("shows the poster and loads YouTube's player only once it's pressed", async (
     route: '/',
   })
   expect(document.querySelector('iframe')).toBeNull()
-  const poster = document.querySelector('img')
-  expect(poster?.getAttribute('src')).toContain('boards-demo-640')
-  expect(poster?.getAttribute('srcset')).toContain('960w')
-  expect(poster?.getAttribute('fetchpriority')).toBe('high')
-  expect(poster?.getAttribute('width')).toBe('1280')
-  expect(poster?.getAttribute('height')).toBe('720')
+  await expect.element(page.getByRole('button', { name: /Play the video/ })).toBeVisible()
 
   await page.getByRole('button', { name: /Play the video/ }).click()
 
