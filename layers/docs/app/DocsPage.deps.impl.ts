@@ -25,4 +25,5 @@ export const createDocsPageDeps = (fetcher: DocsFetcher): DocsPageDeps => ({
   getPage: (locale, path) =>
     load(fetcher, `/docs-content/${locale}/page`, { path: path.join('/') }),
   getTree: (locale) => load(fetcher, `/docs-content/${locale}`),
+  search: (locale, query) => load(fetcher, `/docs-content/${locale}/search`, { q: query }),
 })

@@ -1,16 +1,22 @@
 <template>
   <SiteHeader />
   <div class="docs">
-    <details class="mobile-menu">
-      <summary>{{ t('menu') }}</summary>
-      <DocsSidebar
-        :current="path"
-        :tree="menu" />
-    </details>
     <aside class="docs-sidebar">
-      <DocsSidebar
-        :current="path"
-        :tree="menu" />
+      <DocsSearch
+        :locale="locale"
+        :search="deps.search">
+        <details class="mobile-menu">
+          <summary>{{ t('menu') }}</summary>
+          <DocsSidebar
+            :current="path"
+            :tree="menu" />
+        </details>
+        <div class="desktop-menu">
+          <DocsSidebar
+            :current="path"
+            :tree="menu" />
+        </div>
+      </DocsSearch>
     </aside>
     <DocsArticle :page="page" />
     <aside class="docs-toc">
@@ -37,6 +43,7 @@ import SiteFooter from '#layers/core/app/public-shell/components/SiteFooter.vue'
 import SiteHeader from '#layers/core/app/public-shell/components/SiteHeader.vue'
 
 import DocsArticle from './components/DocsArticle.vue'
+import DocsSearch from './components/DocsSearch.vue'
 import DocsSidebar from './components/DocsSidebar.vue'
 import DocsToc from './components/DocsToc.vue'
 import type { DocsPageDeps } from './DocsPage.deps'
@@ -157,25 +164,33 @@ useSchemaOrg([
   }
 
   .docs-sidebar {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    margin-bottom: 24px;
+    max-height: none;
+    overflow: visible;
+    position: static;
+  }
+
+  .desktop-menu {
     display: none;
   }
 
   .mobile-menu {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
+    border-top: 1px solid var(--color-divider);
     display: block;
-    margin-bottom: 24px;
-    padding: 12px 16px;
+    padding: 0 14px;
   }
 
   .mobile-menu summary {
     cursor: pointer;
     font-weight: var(--font-weight-semibold);
+    padding-block: 12px;
   }
 
-  .mobile-menu[open] summary {
-    margin-bottom: 16px;
+  .mobile-menu[open] {
+    padding-bottom: 14px;
   }
 }
 </style>

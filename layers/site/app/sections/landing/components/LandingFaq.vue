@@ -3,13 +3,25 @@
     id="faq"
     class="faq">
     <div class="faq-inner">
-      <LandingHeading
-        class="faq-heading"
-        :pre-title="t('faq_label')"
-        :title="t('faq_title')" />
+      <div class="faq-heading">
+        <LandingHeading :title="t('faq_title')" />
+        <div
+          :aria-label="t('faq_label')"
+          class="topics"
+          role="group">
+          <button
+            v-for="topic in topics"
+            :key="topic.key"
+            :aria-pressed="selected.key === topic.key"
+            type="button"
+            @click="selected = topic">
+            {{ t(topic.key) }}
+          </button>
+        </div>
+      </div>
       <div class="faq-list">
         <div
-          v-for="(item, index) in items"
+          v-for="index in selected.indices"
           :key="index"
           class="faq-item"
           :data-open="openItem === index ? 'true' : null">
@@ -19,15 +31,17 @@
             class="faq-summary"
             type="button"
             @click="toggleItem(index)">
-            {{ item.question }}
+            {{ items[index]?.question }}
             <IconPlus
               aria-hidden="true"
               class="faq-sign"
               stroke="1.8" />
           </button>
-          <div class="faq-answer-wrap">
+          <div
+            :aria-hidden="openItem !== index"
+            class="faq-answer-wrap">
             <div class="faq-answer-inner">
-              <p :id="`faq-answer-${index}`">{{ item.answer }}</p>
+              <p :id="`faq-answer-${index}`">{{ items[index]?.answer }}</p>
             </div>
           </div>
         </div>
@@ -76,7 +90,7 @@ const { t } = useI18n({
       'Yes. Create an organization, invite your team via Telegram, and forwarded messages route straight to shared boards with permissions per operation. It works as a lightweight project management bot without leaving the app your team already uses to chat.',
     faq9q: 'Can I use Laraue Boards as a Telegram task manager for my team?',
     faq10a:
-      'Forward a message to @msgboard_bot and it becomes a card on your board within seconds, confirmed with a 👍 reaction. Or link a whole chat and pick a save mode: auto mode saves every message (good for a personal chat), manual mode saves only the messages you reply to with /save or /aisave (good for a busy group chat). In auto mode, editing the original message updates the card; in manual mode, run /save again to re-sync.',
+      'Forward a message to @msgboard_bot and it becomes a card on your board within seconds. Or link a whole chat and pick a save mode: auto mode saves every message (good for a personal chat), manual mode saves only the messages you reply to with /save or /aisave (good for a busy group chat). In a linked chat, choose a reply with the card link or a 👍 reaction for new cards. In auto mode, editing the original message updates the card; in manual mode, run /save again to re-sync.',
     faq10q: 'How does a Telegram message turn into a task?',
     faq11a:
       "Yes — Laraue Boards has a remote MCP (Model Context Protocol) server. Create a personal API key from your organization's settings, add it as a custom connector in Claude (or any MCP client), and the agent can list, view, create, edit and move issues, and attach or download files, scoped to your own permissions.",
@@ -86,6 +100,9 @@ const { t } = useI18n({
     faq12q: 'How do I get help or send feedback?',
     faq_label: 'Questions',
     faq_title: 'Common questions',
+    support: 'Plans & support',
+    teams: 'Teams',
+    telegram: 'Telegram',
   },
   ru: {
     faq1a:
@@ -116,7 +133,7 @@ const { t } = useI18n({
       'Да. Создайте организацию и пригласите команду через Telegram: пересланные сообщения будут попадать на общие доски, а права можно настроить для каждого действия. Уходить из чата, где команда и так общается, не нужно.',
     faq9q: 'Подойдёт ли Laraue Boards как таск-менеджер для команды в Telegram?',
     faq10a:
-      'Перешлите сообщение боту @msgboard_bot — через пару секунд оно станет карточкой на доске, а бот поставит реакцию 👍. Можно привязать и весь чат, выбрав режим сохранения: в автоматическом сохраняется каждое сообщение (удобно для личного чата), в ручном — только те, на которые вы ответили /save или /aisave (удобно для активного группового чата). В автоматическом режиме изменённое сообщение обновляет карточку, в ручном для этого нужно снова ответить /save.',
+      'Перешлите сообщение боту @msgboard_bot — через пару секунд оно станет карточкой на доске. Можно привязать и весь чат, выбрав режим сохранения: в автоматическом сохраняется каждое сообщение (удобно для личного чата), в ручном — только те, на которые вы ответили /save или /aisave (удобно для активного группового чата). В привязанном чате можно выбрать, как подтверждать новые карточки: ответом со ссылкой или реакцией 👍. В автоматическом режиме изменённое сообщение обновляет карточку, в ручном для этого нужно снова ответить /save.',
     faq10q: 'Как сообщение из Telegram превращается в задачу?',
     faq11a:
       'Да, у Laraue Boards есть удалённый MCP-сервер (Model Context Protocol). Создайте личный API-ключ в настройках организации и добавьте его в Claude как свой коннектор (или в другой MCP-клиент). Агент сможет просматривать, создавать, изменять и перемещать задачи, прикреплять и скачивать файлы — в пределах ваших прав.',
@@ -126,6 +143,9 @@ const { t } = useI18n({
     faq12q: 'Как получить помощь или оставить отзыв?',
     faq_label: 'Вопросы',
     faq_title: 'Частые вопросы',
+    support: 'Тарифы и поддержка',
+    teams: 'Команды',
+    telegram: 'Telegram',
   },
 })
 
@@ -137,6 +157,13 @@ const items = computed(() =>
     question: t(`faq${index + 1}q` as FaqKey),
   })),
 )
+
+const topics = [
+  { indices: [9, 2, 3, 6], key: 'telegram' },
+  { indices: [8, 4, 7, 10], key: 'teams' },
+  { indices: [0, 5, 1, 11], key: 'support' },
+] as const
+const selected = ref<(typeof topics)[number]>(topics[0])
 
 const openItem = ref<number>()
 const toggleItem = (index: number): void => {
@@ -154,7 +181,8 @@ useSchemaOrg([
 
 <style scoped>
 .faq {
-  border-bottom: 1px solid var(--color-divider);
+  background: color-mix(in srgb, var(--color-text) 6%, var(--color-background));
+  border-block: 1px solid var(--color-divider);
   padding: 112px 24px;
 }
 
@@ -268,5 +296,24 @@ useSchemaOrg([
   .faq-answer-wrap {
     transition: none;
   }
+}
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.topics button {
+  background: transparent;
+  border: 1px solid var(--color-divider);
+  border-radius: 20px;
+  color: var(--color-muted);
+  cursor: pointer;
+  font: inherit;
+  padding: 8px 14px;
+}
+.topics [aria-pressed='true'] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
 }
 </style>

@@ -1,10 +1,10 @@
 <template>
-  <SiteHeader />
+  <SiteHeader landing />
   <main>
     <LandingHero />
-    <LandingPlatforms />
     <LandingUseCases />
     <LandingStructure />
+    <LandingPlatforms />
     <LandingFeaturesGrid id="features" />
     <LandingCallToAction variant="start" />
     <LandingPricing
@@ -55,8 +55,8 @@ const { locale, t } = useI18n({
     offer_unlimited_orgs: 'unlimited team organizations',
     personal_label: 'For individuals',
     seoDescription:
-      'A lightweight task board for small teams. Save Telegram messages as cards, and connect Claude or any MCP agent to the same board. Free, open source.',
-    seoTitle: 'Laraue Boards — a task board for Telegram chats and AI agents',
+      'Turn Telegram messages into tasks. Forward a message or save a request from a linked group chat, then track it with your team. Free to start.',
+    seoTitle: 'Laraue Boards — turn Telegram messages into tasks',
     team_label: 'For teams',
   },
   ru: {
@@ -70,8 +70,8 @@ const { locale, t } = useI18n({
     offer_unlimited_orgs: 'командных организаций — без ограничений',
     personal_label: 'Для себя',
     seoDescription:
-      'Простая доска задач для небольших команд: сообщения из Telegram становятся карточками, а Claude или другой MCP-агент работает с той же доской. Бесплатно, код открыт.',
-    seoTitle: 'Laraue Boards — доска задач для Telegram-чатов и ИИ-агентов',
+      'Превращайте сообщения из Telegram в задачи. Перешлите сообщение боту или сохраните просьбу из привязанного чата на доску команды. Начать можно бесплатно.',
+    seoTitle: 'Laraue Boards — задачи из сообщений Telegram',
     team_label: 'Для команд',
   },
 })

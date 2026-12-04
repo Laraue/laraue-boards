@@ -4,9 +4,6 @@
     class="hero">
     <div class="hero-inner">
       <div class="hero-copy">
-        <div class="platform-badges">
-          <slot name="badges" />
-        </div>
         <p class="hero-eyebrow">{{ preTitle }}</p>
         <h1
           id="hero-heading"
@@ -35,26 +32,10 @@ defineProps<{
 
 <style scoped>
 .hero {
-  /* A board's dotted canvas: the page opens on the surface the product lives on. */
-  background-color: var(--color-background);
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--color-muted) 28%, transparent) 1px,
-    transparent 1px
-  );
-  background-position: -11px -11px;
-  background-size: 24px 24px;
+  background: color-mix(in srgb, var(--color-action) 7%, var(--color-background));
   border-bottom: 1px solid var(--color-divider);
   padding: 120px 24px 96px;
   position: relative;
-}
-
-/* Fades the dots out towards the copy, so the text sits on a calm field. */
-.hero::before {
-  background: linear-gradient(100deg, var(--color-background) 35%, transparent 75%);
-  content: '';
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
 }
 
 .hero-inner {
@@ -66,13 +47,6 @@ defineProps<{
   /* The width of the header and footer (1360px with 24px of padding), so the page lines up with them. */
   max-width: 1312px;
   position: relative;
-}
-
-.platform-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 32px;
 }
 
 .hero-eyebrow {
@@ -95,7 +69,7 @@ defineProps<{
   color: var(--color-muted);
   font-size: var(--font-size-xl);
   line-height: 1.6;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
   max-width: 34em;
 }
 
@@ -123,12 +97,8 @@ defineProps<{
     padding: 96px 16px 72px;
   }
 
-  .hero::before {
-    background: linear-gradient(180deg, var(--color-background) 30%, transparent 70%);
-  }
-
   .hero-inner {
-    gap: 56px;
+    gap: 32px;
     grid-template-columns: minmax(0, 1fr);
   }
 

@@ -1,7 +1,7 @@
-// Brand icons live on the shared CDN, not in this repo.
-const boardsIconsBaseUrl = 'https://laraue.com/static/images/boards/'
+export const boardsImageUrl = (filename: string): string =>
+  `https://laraue.com/static/images/boards/${filename}`
 
-export const boardsIconUrl = (name: string): string => `${boardsIconsBaseUrl}boards-${name}.png`
+export const boardsIconUrl = (name: string): string => boardsImageUrl(`boards-${name}.png`)
 
 export const boardsLogoUrl = boardsIconUrl('android-chrome-black-192x192')
 

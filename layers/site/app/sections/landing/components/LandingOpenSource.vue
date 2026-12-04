@@ -1,32 +1,29 @@
 <template>
-  <LandingSection
-    :post-title="t('os_sub')"
-    :pre-title="t('os_label')"
-    :title="t('os_title')"
-    type="alt">
-    <div class="cards">
-      <LandingInfoCard
-        :description="t('os_code_desc')"
-        external
-        :items="[
-          'Laraue.Apps.Boards — .NET 10 / C#, PostgreSQL 18',
-          'laraue-boards — Nuxt 4, Vue 3, TypeScript',
-        ]"
-        :link-href="githubRepositoryUrl"
-        :link-text="t('os_code_cta')"
-        :title="t('os_code_title')">
-        <template #icon><LandingIcon name="code" /></template>
-      </LandingInfoCard>
-      <LandingInfoCard
-        :description="t('os_devlog_desc')"
-        :link-href="devlogUrl"
-        :link-text="t('os_devlog_cta')"
-        :title="t('os_devlog_title')">
-        <template #icon><LandingIcon name="book" /></template>
-      </LandingInfoCard>
+  <section
+    aria-labelledby="open-heading"
+    class="open">
+    <div class="inner">
+      <div class="sources">
+        <LandingIcon name="code" />
+        <h2 id="open-heading">{{ t('os_title') }}</h2>
+        <p>{{ t('os_code_desc') }}</p>
+        <a :href="githubRepositoryUrl">
+          <strong>{{ t('backend_repo') }}</strong>
+          <span>C# · PostgreSQL</span>
+        </a>
+        <a href="https://github.com/Laraue/laraue-boards">
+          <strong>{{ t('frontend_repo') }}</strong>
+          <span>Vue · TypeScript</span>
+        </a>
+      </div>
+      <article class="journal">
+        <span class="masthead">{{ t('os_devlog_title') }}</span>
+        <h3>{{ t('story') }}</h3>
+        <p>{{ t('os_devlog_desc') }}</p>
+        <a :href="devlogUrl">{{ t('os_devlog_cta') }}</a>
+      </article>
     </div>
-    <p class="pricing-note">{{ t('pr_note') }}</p>
-  </LandingSection>
+  </section>
 </template>
 
 <script setup lang="ts">
@@ -36,39 +33,31 @@ import { githubRepositoryUrl, laraueWebsiteUrl } from '#layers/core/app/constant
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 
 import LandingIcon from './LandingIcon.vue'
-import LandingInfoCard from './LandingInfoCard.vue'
-import LandingSection from './LandingSection.vue'
 
 const { locale, t } = useI18n({
   en: {
-    os_code_cta: 'View on GitHub',
+    backend_repo: 'Backend repository',
+    frontend_repo: 'Frontend repository',
     os_code_desc:
       'Backend and frontend are both on GitHub. People told us they were not ready to trust private notes to a product they did not know — open code is the honest answer to that.',
-    os_code_title: 'The code is public',
     os_devlog_cta: 'Read the full story',
     os_devlog_desc:
       'We write down how the product is being built, including what went wrong — the bot that asked too many questions and had to be rolled back, the database decision we got wrong.',
-    os_devlog_title: 'The devlog',
-    os_label: 'Built in the open',
-    os_sub: 'You can read the code — and you can read how it was written.',
+    os_devlog_title: 'Development journal',
     os_title: 'Open source, mistakes included',
-    pr_note:
-      'The Free plan stays free forever. Paid plans (Plus, Team, Business) raise the limits when you need more. The AI features (/aisave and the AI in the web app) run on tokens: the Free plan includes 25,000 a month, and what each paid plan includes is shown above.',
+    story: 'When the bot asked too many questions',
   },
   ru: {
-    os_code_cta: 'Посмотреть на GitHub',
+    backend_repo: 'Репозиторий бэкенда',
+    frontend_repo: 'Репозиторий фронтенда',
     os_code_desc:
       'Бэкенд и фронтенд лежат на GitHub. Пользователи говорили, что не готовы доверять личные заметки незнакомому сервису, и открытый код — честный ответ на это.',
-    os_code_title: 'Код открыт',
     os_devlog_cta: 'Читать полную историю',
     os_devlog_desc:
       'Мы пишем о том, как разрабатывается продукт, в том числе о том, что пошло не так: о боте, который задавал слишком много вопросов и который пришлось откатить, и о решении в базе данных, которое оказалось ошибкой.',
-    os_devlog_title: 'Цикл статей',
-    os_label: 'Разработка на виду',
-    os_sub: 'Можно прочитать и код, и историю его создания.',
+    os_devlog_title: 'Дневник разработки',
     os_title: 'Открытый код — и ошибки тоже',
-    pr_note:
-      'Бесплатный тариф не ограничен по времени. Платные тарифы (Plus, Team, Business) нужны, когда не хватает лимитов. Функции ИИ (/aisave и ИИ в веб-приложении) расходуют токены: на бесплатном тарифе их 25 000 в месяц, а сколько на платных — указано выше.',
+    story: 'Когда бот задавал слишком много вопросов',
   },
 })
 
@@ -81,23 +70,86 @@ const devlogUrl = computed(() =>
 </script>
 
 <style scoped>
-.cards {
+.open {
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.inner {
+  align-items: center;
   display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(30px, 8vw, 120px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  margin: auto;
+  max-width: 1360px;
+  padding: clamp(64px, 7vw, 108px) clamp(16px, 3vw, 36px);
 }
 
-.pricing-note {
-  color: var(--color-muted);
-  font-size: var(--font-size-md);
+.sources h2 {
+  font-size: clamp(2.2rem, 4.4vw, 4.4rem);
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  margin: 16px 0;
+}
+
+.sources p,
+.journal p {
+  font-size: 1.05rem;
   line-height: 1.6;
-  margin: 40px auto 0;
-  max-width: 70ch;
-  text-align: center;
+  margin-bottom: 26px;
 }
 
-@media (width <= 900px) {
-  .cards {
+.sources p {
+  color: var(--color-muted);
+}
+
+.sources a {
+  align-items: baseline;
+  border-top: 1px solid #65738c;
+  color: inherit;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  justify-content: space-between;
+  padding: 14px 0;
+  text-underline-offset: 4px;
+}
+
+.sources a span {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.journal {
+  background: #fff7e8;
+  border-top: 6px solid #e5a460;
+  color: #27262a;
+  padding: clamp(24px, 4vw, 56px);
+}
+
+.masthead {
+  border-bottom: 1px solid #bba88c;
+  display: block;
+  font-weight: 600;
+  padding-bottom: 14px;
+}
+
+.journal h3 {
+  font-size: clamp(1.85rem, 3.3vw, 3.2rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin: 24px 0 16px;
+}
+
+.journal a {
+  color: #533715;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+@media (width <= 760px) {
+  .inner {
     grid-template-columns: minmax(0, 1fr);
   }
 }

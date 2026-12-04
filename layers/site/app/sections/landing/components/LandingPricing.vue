@@ -1,9 +1,8 @@
 <template>
   <LandingSection
     :post-title="t(paymentsAvailable ? 'pricing_sub' : 'pricing_paused')"
-    :pre-title="t('pricing_label')"
     :title="t('pricing_title')"
-    type="plain">
+    type="alt">
     <div
       v-if="!tariffs"
       class="pricing-error"
@@ -12,46 +11,96 @@
     </div>
     <template v-else>
       <div
-        v-for="group in groups.filter((item) => item.tariffs.length > 0)"
-        :key="group.key"
+        :aria-label="t('pricing_label')"
+        class="plan-switch"
+        role="group">
+        <button
+          v-for="option in availableGroups"
+          :key="option.key"
+          :aria-pressed="group?.key === option.key"
+          type="button"
+          @click="selection = option.key">
+          {{ t(option.label) }}
+        </button>
+      </div>
+      <div
+        v-if="group"
         class="pricing-group">
-        <div class="pricing-group-label">
-          <LandingIcon :name="group.icon" />
-          {{ t(group.label) }}
+        <p class="pricing-group-note">{{ t(group.note) }}</p>
+        <div
+          :aria-label="t(group.label)"
+          class="comparison"
+          role="region"
+          tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{{ t('plan') }}</th>
+                <th
+                  v-for="tariff in group.tariffs"
+                  :key="tariff.id"
+                  scope="col">
+                  {{ tariff.title }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">{{ t('price') }}</th>
+                <td
+                  v-for="tariff in group.tariffs"
+                  :key="tariff.id">
+                  <strong>{{ tariff.formattedPrice }}</strong>
+                  / {{ billingLabel(tariff) }}
+                  <template v-if="group.perSeat && !isFreeTariff(tariff)">
+                    · {{ t('per_seat') }}
+                  </template>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">{{ t('issues') }}</th>
+                <td
+                  v-for="tariff in group.tariffs"
+                  :key="tariff.id">
+                  {{ tariff.issuesPerMonth?.toLocaleString(locale) ?? '—' }}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">{{ t('storage') }}</th>
+                <td
+                  v-for="tariff in group.tariffs"
+                  :key="tariff.id">
+                  {{ formatStorage(tariff.storageMegabytes) }}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">{{ t('tokens_title') }}</th>
+                <td
+                  v-for="tariff in group.tariffs"
+                  :key="tariff.id">
+                  {{ tokensFeature(tariff, group.perSeat) }}
+                </td>
+              </tr>
+              <tr v-if="!group.perSeat">
+                <th scope="row">{{ t('organizations') }}</th>
+                <td
+                  v-for="tariff in group.tariffs"
+                  :key="tariff.id">
+                  {{
+                    tariff.freeOrganizations === null
+                      ? t('feature_unlimited_orgs')
+                      : (tariff.freeOrganizations ?? '—')
+                  }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <p class="pricing-group-note">
-          {{ t(group.note) }}
-        </p>
-        <div class="pricing-cards">
-          <div
-            v-for="tariff in group.tariffs"
-            :key="tariff.id"
-            class="pricing-card">
-            <div class="pricing-card-title">{{ tariff.title }}</div>
-            <div class="pricing-card-price-row">
-              <span class="pricing-card-price">{{ tariff.formattedPrice }}</span>
-              <span class="pricing-card-billing">
-                / {{ billingLabel(tariff) }}
-                <template v-if="group.perSeat && !isFreeTariff(tariff)">
-                  &middot; {{ t('per_seat') }}
-                </template>
-              </span>
-            </div>
-            <ul class="pricing-card-features">
-              <li
-                v-for="feature in features(tariff, group.perSeat)"
-                :key="feature">
-                <IconCheck stroke="2.4" />
-                <span>{{ feature }}</span>
-              </li>
-            </ul>
-            <a
-              class="pricing-card-cta"
-              href="/organizations">
-              {{ t('price_cta') }}
-            </a>
-          </div>
-        </div>
+        <a
+          class="pricing-card-cta"
+          href="/organizations">
+          {{ t('price_cta') }}
+        </a>
       </div>
       <!-- What the plans don't say on their own: what tokens pay for, and how to get more storage. Headed like
            the plan groups above it. -->
@@ -99,8 +148,7 @@
 </template>
 
 <script setup lang="ts">
-import { IconCheck } from '@tabler/icons-vue'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 import { useRuntimeConfig } from '#app'
 import { NuxtLink } from '#components'
@@ -135,18 +183,23 @@ const { locale, t } = useI18n({
     feature_tokens_monthly_org: '{count} tokens / month for the whole organization',
     feature_tokens_per_seat: '{count} tokens per seat',
     feature_unlimited_orgs: 'Unlimited team organizations',
+    issues: 'Issues per month',
     load_error: "Couldn't load pricing right now — please try again later.",
+    organizations: 'Included team organizations',
     per_month: 'month',
     per_seat: 'per seat',
     personal_label: 'For individuals',
     personal_pricing_note:
       'Personal plans belong to your account: the included tokens and limits are yours, not shared with a team.',
+    plan: 'Plan',
+    price: 'Price',
     price_cta: 'Get started',
     pricing_label: 'Pricing',
     pricing_paused:
       'Free plans are available. Payments for paid plans and token packs are temporarily unavailable.',
     pricing_sub: 'Free to start, both for individuals and teams. Upgrade only when you need more.',
     pricing_title: 'Simple, honest pricing',
+    storage: 'File storage',
     storage_addon: '{size} for {price} / {period}',
     storage_link: 'How storage works',
     storage_note:
@@ -180,12 +233,16 @@ const { locale, t } = useI18n({
     feature_tokens_monthly_org: '{count} токенов в месяц на всю организацию',
     feature_tokens_per_seat: '{count} токенов за каждое место',
     feature_unlimited_orgs: 'Командных организаций — без ограничений',
+    issues: 'Задач в месяц',
     load_error: 'Не удалось загрузить тарифы — попробуйте позже.',
+    organizations: 'Командные организации',
     per_month: 'месяц',
     per_seat: 'за место',
     personal_label: 'Для себя',
     personal_pricing_note:
       'Личный тариф привязан к вашей учётной записи: его токены и лимиты — только ваши, а не общие с командой.',
+    plan: 'Тариф',
+    price: 'Цена',
     price_cta: 'Начать',
     pricing_label: 'Цены',
     pricing_paused:
@@ -193,6 +250,7 @@ const { locale, t } = useI18n({
     pricing_sub:
       'Начать можно бесплатно — и одному, и командой. Платите, только когда понадобится больше.',
     pricing_title: 'Просто и честно',
+    storage: 'Место для файлов',
     storage_addon: '{size} за {price} / {period}',
     storage_link: 'Как хранятся файлы',
     storage_note:
@@ -262,20 +320,18 @@ const groups = computed(() => {
 
   return [
     {
-      icon: 'brain',
-      key: 'personal',
-      label: 'personal_label',
-      note: 'personal_pricing_note',
-      perSeat: false,
-      tariffs: props.tariffs.personal,
-    },
-    {
-      icon: 'partners',
       key: 'team',
       label: 'team_label',
       note: 'team_pricing_note',
       perSeat: true,
       tariffs: props.tariffs.team,
+    },
+    {
+      key: 'personal',
+      label: 'personal_label',
+      note: 'personal_pricing_note',
+      perSeat: false,
+      tariffs: props.tariffs.personal,
     },
   ] as const
 })
@@ -301,24 +357,13 @@ const tokensFeature = (tariff: LandingTariff, perSeat: boolean): string => {
   return t(perSeat ? 'feature_tokens_per_seat' : 'feature_tokens', { count })
 }
 
-const features = (tariff: LandingTariff, perSeat: boolean): string[] => [
-  ...(tariff.tokens > 0 ? [tokensFeature(tariff, perSeat)] : []),
-  ...(tariff.issuesPerMonth
-    ? [t('feature_issues', { count: tariff.issuesPerMonth.toLocaleString(locale.value) })]
-    : []),
-  // Storage belongs to the organization: on a team plan it isn't per seat.
-  ...(tariff.storageMegabytes > 0
-    ? [
-        t(perSeat ? 'feature_storage_org' : 'feature_storage', {
-          size: formatStorage(tariff.storageMegabytes),
-        }),
-      ]
-    : []),
-  ...(tariff.freeOrganizations === null ? [t('feature_unlimited_orgs')] : []),
-  ...(tariff.freeOrganizations
-    ? [t('feature_free_orgs', { count: tariff.freeOrganizations })]
-    : []),
-]
+const selection = ref<'personal' | 'team'>('team')
+const availableGroups = computed(() => groups.value.filter((group) => group.tariffs.length))
+const group = computed(
+  () =>
+    availableGroups.value.find((option) => option.key === selection.value) ??
+    availableGroups.value[0],
+)
 </script>
 
 <style scoped>
@@ -377,92 +422,49 @@ const features = (tariff: LandingTariff, perSeat: boolean): string[] => [
   max-width: 70ch;
 }
 
-.pricing-cards {
-  display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-}
-
-.pricing-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-surface);
-  border-radius: 20px;
+.plan-switch {
   display: flex;
-  flex-direction: column;
-  padding: 28px;
+  gap: 4px;
+  margin-bottom: 16px;
 }
-
-.pricing-card-title {
-  color: var(--color-muted);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-medium);
-}
-
-.pricing-card-price-row {
-  align-items: baseline;
-  border-bottom: 1px solid var(--color-divider);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 8px 0 20px;
-  padding-bottom: 20px;
-}
-
-.pricing-card-price {
-  font-size: clamp(32px, 3vw, 40px);
-  font-variant-numeric: tabular-nums;
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.pricing-card-billing {
-  color: var(--color-muted);
-  font-size: var(--font-size-md);
-}
-
-.pricing-card-features {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 28px;
-}
-
-.pricing-card-features li {
-  align-items: flex-start;
-  display: flex;
-  font-size: var(--font-size-md);
-  gap: 10px;
-  line-height: 1.45;
-}
-
-.pricing-card-features li svg {
-  color: var(--color-accent);
-  flex-shrink: 0;
-  height: 16px;
-  margin-top: 2px;
-  width: 16px;
-}
-
-.pricing-card-cta {
-  border: 1px solid var(--color-border);
+.plan-switch button {
+  background: transparent;
+  border: 1px solid var(--color-divider);
   border-radius: var(--radius-control);
-  color: var(--color-text);
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-medium);
-  line-height: 40px;
-  text-align: center;
-  text-decoration: none;
-  transition: border-color var(--duration-base);
+  color: var(--color-muted);
+  cursor: pointer;
+  font: inherit;
+  padding: 9px 16px;
 }
-
-.pricing-card-cta:hover {
-  border-color: var(--color-border-hover);
+.plan-switch [aria-pressed='true'] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
 }
-
-.pricing-card-cta:focus-visible {
-  border-color: var(--color-focus);
-  outline: none;
+.comparison {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  text-align: start;
+  width: 100%;
+}
+th,
+td {
+  border-bottom: 1px solid var(--color-divider);
+  min-width: 9rem;
+  padding: 16px;
+  text-align: start;
+}
+thead {
+  background: var(--color-accent-soft);
+}
+tbody th {
+  color: var(--color-muted);
+  font-weight: 500;
+}
+.pricing-card-cta {
+  color: var(--color-accent);
+  display: inline-block;
+  margin-block: 20px;
 }
 </style>

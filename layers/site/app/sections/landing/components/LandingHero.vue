@@ -1,32 +1,22 @@
 <template>
   <LandingIntro
-    :post-title="t('hero_sub')"
-    :pre-title="t('hero_eyebrow')"
-    :title="t('hero_title')">
-    <template #badges>
-      <LandingPlatformBadge
-        title="Web App"
-        type="web" />
-      <LandingPlatformBadge
-        title="Telegram Mini App"
-        type="tg" />
-    </template>
+    :post-title="t('description')"
+    :pre-title="t('eyebrow')"
+    :title="t('title')">
     <template #actions>
       <LandingActionButton
-        link="/organizations"
-        :title="t('open_app')"
-        type="site" />
-      <LandingActionButton
-        link="https://t.me/msgboard_bot"
-        title="@msgboard_bot"
+        class="telegram-action"
+        :link="telegramBotUrl"
+        :title="t('try_bot')"
         type="telegram" />
-      <div class="hero-quick-links">
-        <a :href="docsUrl">{{ t('documentation') }}</a>
-        <a :href="projectUrl">{{ t('project_description') }}</a>
-      </div>
+      <a
+        class="guide"
+        :href="guideUrl">
+        {{ t('guide') }}
+      </a>
     </template>
     <template #visual>
-      <LandingVideo />
+      <LandingCaptureExample />
     </template>
   </LandingIntro>
 </template>
@@ -35,67 +25,55 @@
 import { computed } from 'vue'
 
 import { useLocalePath } from '#imports'
-import { laraueWebsiteUrl } from '#layers/core/app/constants/links'
+import { telegramBotUrl } from '#layers/core/app/constants/links'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 
 import LandingActionButton from './LandingActionButton.vue'
+import LandingCaptureExample from './LandingHero/components/LandingCaptureExample.vue'
 import LandingIntro from './LandingIntro.vue'
-import LandingPlatformBadge from './LandingPlatformBadge.vue'
-import LandingVideo from './LandingVideo.vue'
 
 const { locale, t } = useI18n({
   en: {
-    documentation: 'Documentation',
-    hero_eyebrow: 'Task board for small teams',
-    hero_sub:
-      'Save messages from Telegram chats as cards, and let Claude or any MCP agent read and update the same board. Lightweight by design: free to start, open source.',
-    hero_title: 'Tasks from your chats,\nmanaged by you and your AI agent',
-    open_app: 'Open App',
-    project_description: 'More details',
+    description:
+      'Reply /save to a client request in a linked Telegram group. Your team gets a task with the original message, photos and sender together on the board.',
+    eyebrow: 'Laraue Boards for Telegram',
+    guide: 'See how it works',
+    title: 'Turn Telegram messages into tasks.',
+    try_bot: 'Try it in Telegram',
   },
   ru: {
-    documentation: 'Документация',
-    hero_eyebrow: 'Доска задач для небольших команд',
-    hero_sub:
-      'Сообщения из Telegram становятся карточками, а Claude или другой MCP-агент помогает их разбирать и обновлять. Бесплатно, код открыт.',
-    hero_title: 'Задачи из ваших чатов.\nВедите их сами или поручите своему ИИ-агенту',
-    open_app: 'Открыть приложение',
-    project_description: 'Подробнее о проекте',
+    description:
+      'Ответьте командой /save на запрос клиента в привязанном чате Telegram. На доске команды появится задача с текстом сообщения, фотографиями и именем автора.',
+    eyebrow: 'Laraue Boards для Telegram',
+    guide: 'Как это работает',
+    title: 'Из сообщения в Telegram — в задачу.',
+    try_bot: 'Попробовать в Telegram',
   },
 })
 
 const localePath = useLocalePath()
-const docsUrl = computed(() =>
-  localePath({ name: 'documentation-path', params: { path: [] } }, locale.value),
+const guideUrl = computed(() =>
+  localePath(
+    {
+      name: 'documentation-path',
+      params: { path: ['use-cases', 'telegram-group-chat-task-board'] },
+    },
+    locale.value,
+  ),
 )
-const projectUrl = computed(() => laraueWebsiteUrl(locale.value, '/blog/projects/boards'))
 </script>
 
 <style scoped>
-.hero-quick-links {
-  display: flex;
-  flex-basis: 100%;
-  flex-wrap: wrap;
-  gap: 0 24px;
-  margin-top: 4px;
+.telegram-action {
+  --btn-alt-bg: var(--color-action);
+  --btn-alt-border: var(--color-action);
+  --btn-alt-color: var(--color-on-action);
 }
 
-.hero-quick-links a {
-  align-items: center;
-  color: var(--color-muted);
-  display: inline-flex;
-  font-size: var(--font-size-md);
-  min-height: var(--control-height);
-  text-decoration: underline;
-  text-decoration-color: var(--color-border);
-  text-underline-offset: 4px;
-  transition:
-    color var(--duration-base),
-    text-decoration-color var(--duration-base);
-}
-
-.hero-quick-links a:hover {
+.guide {
   color: var(--color-text);
-  text-decoration-color: currentcolor;
+  font-weight: var(--font-weight-medium);
+  padding: 12px;
+  text-underline-offset: 4px;
 }
 </style>
