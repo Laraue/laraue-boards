@@ -11,8 +11,8 @@ export const previewImageUrl: Record<Locale, string> = {
 
 // What the preview image says, for its alt text: the same image on every public page, so the same alt.
 export const previewImageAlt: Record<Locale, string> = {
-  en: 'Laraue Boards — a task board for Telegram chats and AI agents',
-  ru: 'Laraue Boards — доска задач для Telegram-чатов и ИИ-агентов',
+  en: 'Laraue Boards — turn Telegram messages into tasks',
+  ru: 'Laraue Boards — задачи из сообщений Telegram',
 }
 
 // A page of laraue.com, the company's separate website. It is not part of this Nuxt app, so
