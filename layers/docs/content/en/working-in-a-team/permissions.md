@@ -8,7 +8,7 @@ type: documentation
 project: boards
 order: 2
 createdAt: 2026-04-22
-updatedAt: 2026-10-28
+updatedAt: 2026-10-29
 ---
 **Admin → Permissions** in the sidebar is where you see everyone who has access to your organization, share the invite link, and configure what each member can do.
 

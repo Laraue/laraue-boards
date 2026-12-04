@@ -5,7 +5,7 @@ keywords: [laraue boards getting started, how to use laraue boards, telegram kan
 type: sectionDefinition
 order: 1
 createdAt: 2026-04-22
-updatedAt: 2026-10-28
+updatedAt: 2026-11-01
 ---
 This section covers everything you need to go from zero to a working board with your first task on it.
 

@@ -7,7 +7,7 @@ type: documentation
 project: boards
 order: 9
 createdAt: 2026-10-18
-updatedAt: 2026-10-18
+updatedAt: 2026-11-05
 ---
 Links connect two issues of the same organization and say how they relate. They're listed in the **Links** section on the issue page, grouped by what they mean from that issue's side.
 

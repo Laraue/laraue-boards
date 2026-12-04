@@ -7,7 +7,7 @@ type: documentation
 project: boards
 order: 9
 createdAt: 2026-10-18
-updatedAt: 2026-10-22
+updatedAt: 2026-10-24
 ---
 You can hand an issue to an AI coding agent — Claude Code or OpenAI Codex on your own machine, with your repositories and your settings. The agent takes the issue, works on it, reports progress in comments, and moves it to review for you to check.
 

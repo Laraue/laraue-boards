@@ -5,7 +5,7 @@ keywords: [laraue boards начало работы, как пользовать�
 type: sectionDefinition
 order: 1
 createdAt: 2026-04-22
-updatedAt: 2026-10-28
+updatedAt: 2026-11-01
 ---
 В этом разделе — всё, что нужно, чтобы с нуля получить рабочую доску с первым issue.
 
