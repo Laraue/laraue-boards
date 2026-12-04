@@ -407,8 +407,12 @@ const group = computed(
   padding: 16px 20px;
 }
 
+/* The plans and what comes on top of them are two different answers, so a hairline across the section
+   divides them instead of one running into the other. */
 .pricing-group + .pricing-group {
-  margin-top: 48px;
+  border-top: 1px solid var(--color-divider);
+  margin-top: clamp(48px, 6vw, 72px);
+  padding-top: clamp(48px, 6vw, 72px);
 }
 
 .pricing-group-note {

@@ -20,8 +20,11 @@
         </div>
       </div>
       <div class="faq-list">
+        <!-- Every question stays in the HTML and the other topics are only hidden: the FAQPage structured data
+             below lists all of them, and search engines expect to find its answers on the page. -->
         <div
-          v-for="index in selected.indices"
+          v-for="index in topicIndices"
+          v-show="selected.indices.includes(index)"
           :key="index"
           class="faq-item"
           :data-open="openItem === index ? 'true' : null">
@@ -158,12 +161,15 @@ const items = computed(() =>
   })),
 )
 
-const topics = [
+type FaqTopic = { indices: readonly number[]; key: 'support' | 'teams' | 'telegram' }
+
+const topics: readonly [FaqTopic, ...FaqTopic[]] = [
   { indices: [9, 2, 3, 6], key: 'telegram' },
   { indices: [8, 4, 7, 10], key: 'teams' },
   { indices: [0, 5, 1, 11], key: 'support' },
-] as const
-const selected = ref<(typeof topics)[number]>(topics[0])
+]
+const selected = ref<FaqTopic>(topics[0])
+const topicIndices = topics.flatMap((topic) => topic.indices)
 
 const openItem = ref<number>()
 const toggleItem = (index: number): void => {

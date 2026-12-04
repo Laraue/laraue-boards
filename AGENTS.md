@@ -13,3 +13,8 @@
 - A component used by one parent belongs in that parent's `components/` directory, together with its
   types, deps, implementation, and tests. Promote it to `app/shared/components` only when multiple
   independent parents use it; tests and deps wiring do not count as extra parents.
+- Docs pages (`layers/docs/content`): when you change a page's text, set its `updatedAt` to today in
+  the same change, in each language you changed. It feeds the sitemap `lastmod` and the page's
+  `dateModified`. Don't change it for edits that leave the text the same: frontmatter only (titles,
+  descriptions, keywords), link targets or anchors, swapped screenshots or videos, or moved files.
+  Keep `createdAt` as the date the page was first published.

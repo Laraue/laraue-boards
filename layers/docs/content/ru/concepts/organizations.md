@@ -7,7 +7,7 @@ type: documentation
 project: boards
 order: 4
 createdAt: 2026-04-22
-updatedAt: 2026-10-28
+updatedAt: 2026-10-29
 ---
 
 Организация в Laraue Boards — общее место работы команды. Доски и пространства организации видны её участникам в соответствии с выданными им правами.

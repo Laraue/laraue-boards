@@ -7,7 +7,7 @@ type: documentation
 project: boards
 order: 4
 createdAt: 2026-04-22
-updatedAt: 2026-10-28
+updatedAt: 2026-10-29
 ---
 
 An organization is a shared workspace in Laraue Boards. When you work inside an organization, boards and spaces are visible to members according to the permissions they have been given.
