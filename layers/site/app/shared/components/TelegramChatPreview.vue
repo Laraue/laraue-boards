@@ -39,10 +39,10 @@
             v-if="artwork"
             :alt="t('artworkAlt')"
             class="artwork"
-            height="653"
+            height="480"
             loading="lazy"
-            :src="trailPrint"
-            width="980" />
+            :src="boardsImageUrl('mountain.avif')"
+            width="720" />
           <CheckoutPreview v-else />
           <p>
             {{ caption }}
@@ -92,8 +92,8 @@ import {
 } from '@tabler/icons-vue'
 import { computed } from 'vue'
 
+import { boardsImageUrl } from '#layers/core/app/branding/brandIcons'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
-import trailPrint from '#layers/site/app/assets/images/saved-trail-print.jpg'
 
 import CheckoutPreview from './CheckoutPreview.vue'
 
