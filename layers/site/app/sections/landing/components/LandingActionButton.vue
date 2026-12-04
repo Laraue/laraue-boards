@@ -9,6 +9,9 @@
     <IconWorld
       v-if="type === 'site'"
       stroke="2.2" />
+    <IconArrowRight
+      v-else-if="type === 'start'"
+      stroke="2.2" />
     <svg
       v-else
       fill="currentColor"
@@ -22,13 +25,14 @@
 </template>
 
 <script setup lang="ts">
-import { IconWorld } from '@tabler/icons-vue'
+import { IconArrowRight, IconWorld } from '@tabler/icons-vue'
 import { computed } from 'vue'
 
 const props = defineProps<{
   link: string
   title: string
-  type: 'site' | 'telegram'
+  // `start` looks like `site` with an arrow, for a call to action that opens the app at a given page.
+  type: 'site' | 'start' | 'telegram'
 }>()
 
 const isExternal = computed(() => props.link.startsWith('http'))
@@ -62,12 +66,14 @@ const isExternal = computed(() => props.link.startsWith('http'))
   outline-offset: -1px;
 }
 
-.btn.site {
+.btn.site,
+.btn.start {
   background: var(--btn-site-bg, var(--color-action));
   color: var(--btn-site-color, var(--color-on-action));
 }
 
-.btn.site:hover {
+.btn.site:hover,
+.btn.start:hover {
   background: var(--btn-site-hover, var(--color-action-hover));
 }
 

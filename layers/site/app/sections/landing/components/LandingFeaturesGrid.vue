@@ -151,12 +151,16 @@ const features = computed<{ group: Group; link: string; title: string }[]>(() =>
 </script>
 
 <style scoped>
+/* A peek at the product, not the whole screen: the mockup fades out at the bottom instead of being cut
+   off mid-card, so it doesn't look like the heading below is covering it. */
 .preview {
   background: var(--color-surface);
   border: 1px solid var(--color-divider);
-  border-radius: 12px;
-  height: 180px;
-  margin-bottom: 24px;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  height: 220px;
+  margin-bottom: 20px;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
   overflow: hidden;
 }
 .feature-columns {

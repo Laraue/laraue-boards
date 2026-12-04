@@ -96,58 +96,93 @@
             </tbody>
           </table>
         </div>
-        <a
-          class="pricing-card-cta"
-          href="/organizations">
-          {{ t('price_cta') }}
-        </a>
-      </div>
-      <!-- What the plans don't say on their own: what tokens pay for, and how to get more storage. Headed like
-           the plan groups above it. -->
-      <div class="pricing-group">
-        <div class="pricing-group-label">
-          <LandingIcon name="gear" />
-          {{ t('extras_label') }}
+        <!-- The call to action and the terms that come with it, right under the plans they are about.
+             The period is an element of its own: Vue drops the line break between two elements, but not one
+             before plain text, which would show as a space before the period. -->
+        <div class="pricing-footer">
+          <LandingActionButton
+            link="/organizations"
+            :title="t('price_cta')"
+            type="start" />
+          <p class="pricing-terms">
+            {{ t('terms_note') }}
+            <NuxtLink :to="localePath('terms', locale)">{{ t('terms_link') }}</NuxtLink>
+            <span>.</span>
+          </p>
         </div>
-        <p class="pricing-group-note">
-          {{ t('extras_note') }}
-        </p>
       </div>
-      <div class="pricing-extras">
-        <LandingInfoCard
-          :description="t('tokens_note')"
-          :items="packPrices"
-          :link-href="tokensDocsHref"
-          :link-text="t('tokens_link')"
-          :title="t('tokens_title')">
-          <template #icon>
-            <LandingIcon name="sparkle" />
-          </template>
-        </LandingInfoCard>
-        <LandingInfoCard
-          v-if="storageAddons.length"
-          :description="t('storage_note')"
-          :items="storageAddons"
-          :link-href="storageDocsHref"
-          :link-text="t('storage_link')"
-          :title="t('storage_title')">
-          <template #icon>
-            <LandingIcon name="database" />
-          </template>
-        </LandingInfoCard>
+      <!-- What the plans don't say on their own: what tokens pay for, and how to get more storage. One strip
+           split by a hairline, like the platforms: two ways to get more than the plan includes. -->
+      <div class="pricing-group">
+        <h3 class="extras-title">{{ t('extras_label') }}</h3>
+        <p class="pricing-group-note">{{ t('extras_note') }}</p>
+        <div class="extras">
+          <article class="extra">
+            <header class="extra-head">
+              <div class="extra-icon"><LandingIcon name="sparkle" /></div>
+              <div>
+                <h4 class="extra-name">{{ t('tokens_title') }}</h4>
+                <p class="extra-tag">{{ t('tokens_tag') }}</p>
+              </div>
+            </header>
+            <p class="extra-desc">{{ t('tokens_note') }}</p>
+            <dl
+              v-if="packRows.length"
+              class="extra-prices">
+              <div
+                v-for="row in packRows"
+                :key="row.label">
+                <dt>{{ row.label }}</dt>
+                <dd>
+                  <strong>{{ row.price }}</strong>
+                  <span>{{ row.meta }}</span>
+                </dd>
+              </div>
+            </dl>
+            <a
+              class="extra-link"
+              :href="tokensDocsHref">
+              {{ t('tokens_link') }}
+              <IconArrowRight stroke="2" />
+            </a>
+          </article>
+          <article
+            v-if="storageRows.length"
+            class="extra">
+            <header class="extra-head">
+              <div class="extra-icon"><LandingIcon name="database" /></div>
+              <div>
+                <h4 class="extra-name">{{ t('storage_title') }}</h4>
+                <p class="extra-tag">{{ t('storage_tag') }}</p>
+              </div>
+            </header>
+            <p class="extra-desc">{{ t('storage_note') }}</p>
+            <dl class="extra-prices">
+              <div
+                v-for="row in storageRows"
+                :key="row.label">
+                <dt>{{ row.label }}</dt>
+                <dd>
+                  <strong>{{ row.price }}</strong>
+                  <span>{{ row.meta }}</span>
+                </dd>
+              </div>
+            </dl>
+            <a
+              class="extra-link"
+              :href="storageDocsHref">
+              {{ t('storage_link') }}
+              <IconArrowRight stroke="2" />
+            </a>
+          </article>
+        </div>
       </div>
-      <!-- The period is an element of its own: Vue drops the line break between two elements, but not one
-           before plain text, which would show as a space before the period. -->
-      <p class="pricing-terms">
-        {{ t('terms_note') }}
-        <NuxtLink :to="localePath('terms', locale)">{{ t('terms_link') }}</NuxtLink>
-        <span>.</span>
-      </p>
     </template>
   </LandingSection>
 </template>
 
 <script setup lang="ts">
+import { IconArrowRight } from '@tabler/icons-vue'
 import { computed, ref } from 'vue'
 
 import { useRuntimeConfig } from '#app'
@@ -156,14 +191,16 @@ import { useLocalePath } from '#imports'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 
 import type { LandingTariff, LandingTariffs, LandingTokenPack } from '../LandingPage.deps'
+import LandingActionButton from './LandingActionButton.vue'
 import LandingIcon from './LandingIcon.vue'
-import LandingInfoCard from './LandingInfoCard.vue'
 import LandingSection from './LandingSection.vue'
 
 const props = defineProps<{
   tariffs: LandingTariffs | undefined
   tokenPacks: LandingTokenPack[] | undefined
 }>()
+
+type PriceRow = { label: string; meta: string; price: string }
 
 const paymentsAvailable = Boolean(useRuntimeConfig().public.paddleClientToken)
 const { locale, t } = useI18n({
@@ -174,10 +211,6 @@ const { locale, t } = useI18n({
     extras_label: 'Tokens and storage',
     extras_note:
       'What every plan comes with beyond its limits: tokens for the AI features and space for the files you attach.',
-    feature_free_orgs: '{count} free team organization(s)',
-    feature_issues: 'Up to {count} issues / month',
-    feature_storage: '{size} of file storage',
-    feature_storage_org: '{size} of file storage for the whole organization',
     feature_tokens: '{count} tokens included',
     feature_tokens_monthly: '{count} tokens / month',
     feature_tokens_monthly_org: '{count} tokens / month for the whole organization',
@@ -186,7 +219,6 @@ const { locale, t } = useI18n({
     issues: 'Issues per month',
     load_error: "Couldn't load pricing right now — please try again later.",
     organizations: 'Included team organizations',
-    per_month: 'month',
     per_seat: 'per seat',
     personal_label: 'For individuals',
     personal_pricing_note:
@@ -200,22 +232,24 @@ const { locale, t } = useI18n({
     pricing_sub: 'Free to start, both for individuals and teams. Upgrade only when you need more.',
     pricing_title: 'Simple, honest pricing',
     storage: 'File storage',
-    storage_addon: '{size} for {price} / {period}',
+    storage_addon_period: 'per month',
     storage_link: 'How storage works',
     storage_note:
       'Files you attach count toward your plan’s storage. A paid plan can get more, paid together with it every month:',
+    storage_tag: 'with a paid plan',
     storage_title: 'Extra storage',
     team_label: 'For teams',
     team_pricing_note:
       'Paid plans are priced per seat, and their included tokens are per seat, combined across your whole team. The Free plan is per organization.',
     terms_link: 'public offer',
     terms_note: 'Prices are in USD before applicable taxes. Paying for a plan means you accept the',
-    token_pack: '{count} tokens for {price}',
-    token_pack_forever: '{price} · no expiry',
-    token_pack_valid: '{price} · valid for {months} mo.',
+    token_pack: '{count} tokens',
+    token_pack_forever: 'no expiry',
+    token_pack_valid: 'valid for {months} mo.',
     tokens_link: 'How tokens work',
     tokens_note:
       'Tokens pay for the AI features: /aisave in Telegram and the AI in the web app. Packs are one-time purchases used after your plan’s tokens.',
+    tokens_tag: 'one-time packs',
     tokens_title: 'AI tokens',
   },
   ru: {
@@ -224,10 +258,6 @@ const { locale, t } = useI18n({
     billing_label_n_months: 'раз в {count} мес.',
     extras_label: 'Токены и место',
     extras_note: 'Что ещё входит в каждый тариф: токены для функций ИИ и место для файлов.',
-    feature_free_orgs: 'Бесплатных командных организаций: {count}',
-    feature_issues: 'До {count} задач в месяц',
-    feature_storage: '{size} для файлов',
-    feature_storage_org: '{size} для файлов на всю организацию',
     feature_tokens: '{count} токенов в тарифе',
     feature_tokens_monthly: '{count} токенов в месяц',
     feature_tokens_monthly_org: '{count} токенов в месяц на всю организацию',
@@ -236,7 +266,6 @@ const { locale, t } = useI18n({
     issues: 'Задач в месяц',
     load_error: 'Не удалось загрузить тарифы — попробуйте позже.',
     organizations: 'Командные организации',
-    per_month: 'месяц',
     per_seat: 'за место',
     personal_label: 'Для себя',
     personal_pricing_note:
@@ -251,10 +280,11 @@ const { locale, t } = useI18n({
       'Начать можно бесплатно — и одному, и командой. Платите, только когда понадобится больше.',
     pricing_title: 'Просто и честно',
     storage: 'Место для файлов',
-    storage_addon: '{size} за {price} / {period}',
+    storage_addon_period: 'в месяц',
     storage_link: 'Как хранятся файлы',
     storage_note:
       'Прикреплённые файлы занимают место тарифа. К платному тарифу можно докупить место, оно оплачивается вместе с тарифом каждый месяц:',
+    storage_tag: 'к платному тарифу',
     storage_title: 'Дополнительное место',
     team_label: 'Для команд',
     team_pricing_note:
@@ -262,26 +292,28 @@ const { locale, t } = useI18n({
     terms_link: 'публичной офертой',
     terms_note:
       'Цены указаны в долларах США без учёта налогов. Оплата тарифа означает, что вы согласны с',
-    token_pack: '{count} токенов за {price}',
-    token_pack_forever: '{price} · без срока действия',
-    token_pack_valid: '{price} · срок действия: {months} мес.',
+    token_pack: '{count} токенов',
+    token_pack_forever: 'без срока действия',
+    token_pack_valid: 'действует {months} мес.',
     tokens_link: 'Как работают токены',
     tokens_note:
       'Токены расходуют функции ИИ: /aisave в Telegram и ИИ в веб-приложении. Пакеты покупаются разово и расходуются после токенов тарифа.',
+    tokens_tag: 'разовые пакеты',
     tokens_title: 'Токены ИИ',
   },
 })
 const localePath = useLocalePath()
-const packPrices = computed(() =>
-  props.tokenPacks?.map((pack) => {
-    const price = t('token_pack', {
-      count: pack.tokens.toLocaleString(locale.value),
+// One row per pack: "50,000 tokens · $5 · no expiry".
+const packRows = computed<PriceRow[]>(
+  () =>
+    props.tokenPacks?.map((pack) => ({
+      label: t('token_pack', { count: pack.tokens.toLocaleString(locale.value) }),
+      meta:
+        pack.expirationMonths === null
+          ? t('token_pack_forever')
+          : t('token_pack_valid', { months: pack.expirationMonths }),
       price: pack.formattedPrice,
-    })
-    return pack.expirationMonths === null
-      ? t('token_pack_forever', { price })
-      : t('token_pack_valid', { months: pack.expirationMonths, price })
-  }),
+    })) ?? [],
 )
 const tokensDocsHref = computed(() =>
   localePath(
@@ -302,15 +334,13 @@ const formatStorage = (megabytes: number): string =>
     unitDisplay: 'short',
   }).format(megabytes >= 1024 ? megabytes / 1024 : megabytes)
 
-// One line per add-on: "+10 GB for 84₽ / month".
-const storageAddons = computed(() =>
-  (props.tariffs?.storageAddons ?? []).map((addon) =>
-    t('storage_addon', {
-      period: t('per_month'),
-      price: addon.formattedPrice,
-      size: `+${formatStorage(addon.storageMegabytes)}`,
-    }),
-  ),
+// One row per add-on: "+10 GB · $1 · per month".
+const storageRows = computed<PriceRow[]>(() =>
+  (props.tariffs?.storageAddons ?? []).map((addon) => ({
+    label: `+${formatStorage(addon.storageMegabytes)}`,
+    meta: t('storage_addon_period'),
+    price: addon.formattedPrice,
+  })),
 )
 
 const groups = computed(() => {
@@ -381,39 +411,6 @@ const group = computed(
   margin-top: 48px;
 }
 
-.pricing-extras {
-  display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-
-.pricing-terms {
-  color: var(--color-muted);
-  font-size: var(--font-size-sm);
-  line-height: 1.6;
-  margin-top: 24px;
-}
-
-.pricing-terms a {
-  color: var(--color-accent);
-}
-
-.pricing-group-label {
-  align-items: center;
-  color: var(--color-text);
-  display: flex;
-  font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-semibold);
-  gap: 10px;
-  margin-bottom: 6px;
-}
-
-.pricing-group-label :deep(.landing-icon) {
-  color: var(--color-accent);
-  height: 22px;
-  width: 22px;
-}
-
 .pricing-group-note {
   color: var(--color-muted);
   font-size: var(--font-size-md);
@@ -462,9 +459,167 @@ tbody th {
   color: var(--color-muted);
   font-weight: 500;
 }
-.pricing-card-cta {
+
+.pricing-footer {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: 28px;
+}
+
+.pricing-terms {
+  color: var(--color-muted);
+  flex: 1 1 320px;
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
+.pricing-terms a {
   color: var(--color-accent);
-  display: inline-block;
-  margin-block: 20px;
+}
+
+.extras-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.015em;
+  line-height: var(--line-height-heading);
+  margin-bottom: 8px;
+}
+
+.extras {
+  /* One strip split by a hairline, the way the platforms are: two ways to get more than the plan has. */
+  background: var(--color-border-surface);
+  border: 1px solid var(--color-border-surface);
+  border-radius: 20px;
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  overflow: hidden;
+}
+
+.extra {
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  padding: 36px;
+}
+
+.extra-head {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.extra-icon {
+  align-items: center;
+  background: var(--color-accent-soft);
+  border-radius: 12px;
+  color: var(--color-accent);
+  display: flex;
+  flex-shrink: 0;
+  height: 48px;
+  justify-content: center;
+  width: 48px;
+}
+
+.extra-icon :deep(.landing-icon) {
+  height: 24px;
+  width: 24px;
+}
+
+.extra-name {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+.extra-tag {
+  color: var(--color-muted);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  margin-top: 2px;
+}
+
+.extra-desc {
+  color: var(--color-muted);
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+  margin-bottom: 24px;
+  max-width: 52ch;
+}
+
+/* A price list rather than cards: what you get on the left, what it costs on the right. */
+.extra-prices {
+  border-top: 1px solid var(--color-divider);
+  margin-bottom: 24px;
+}
+
+.extra-prices div {
+  align-items: baseline;
+  border-bottom: 1px solid var(--color-divider);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+
+.extra-prices dt {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+}
+
+.extra-prices dd {
+  align-items: baseline;
+  display: flex;
+  gap: 10px;
+}
+
+.extra-prices strong {
+  font-size: var(--font-size-md);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+}
+
+.extra-prices span {
+  color: var(--color-muted);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+}
+
+.extra-link {
+  align-items: center;
+  align-self: flex-start;
+  color: var(--color-accent);
+  display: inline-flex;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  gap: 6px;
+  margin-top: auto;
+  min-height: var(--control-height);
+  text-decoration: none;
+}
+
+.extra-link svg {
+  height: 16px;
+  transition: transform var(--duration-base);
+  width: 16px;
+}
+
+.extra-link:hover {
+  color: var(--color-accent-hover);
+}
+
+.extra-link:hover svg {
+  transform: translateX(3px);
+}
+
+@media (width <= 560px) {
+  .extra {
+    padding: 24px;
+  }
 }
 </style>
