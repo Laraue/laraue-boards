@@ -17,8 +17,11 @@ export type AppLayoutData = {
     adminSections: AdminSection[]
     canCreateSpaces: boolean
     color: string
+    /** Whether the organization still has the Getting started board sign-up made (BRD-398). */
+    hasGettingStartedBoard: boolean
     id: string
     initial: string
+    isPersonal: boolean
     name: string
   }
   // The organization's issue attributes, for the pages that filter or fill them in.

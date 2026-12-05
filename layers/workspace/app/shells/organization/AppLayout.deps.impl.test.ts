@@ -18,6 +18,7 @@ test('loads the requested organization layout', async () => {
           id: 1,
           memberProfile: { color: '#456', displayName: 'Ada Lovelace', initials: 'AL' },
           name: 'Acme',
+          onboardingBoard: null,
         }
       case '/api/organizations':
         return [
@@ -49,8 +50,10 @@ test('loads the requested organization layout', async () => {
         adminSections: ['general', 'permissions', 'attributes', 'transactions'],
         canCreateSpaces: true,
         color: '#123',
+        hasGettingStartedBoard: false,
         id: '1',
         initial: 'A',
+        isPersonal: false,
         name: 'Acme',
       },
       spaces: [{ color: '#789', key: 'DEV', name: 'Development' }],
