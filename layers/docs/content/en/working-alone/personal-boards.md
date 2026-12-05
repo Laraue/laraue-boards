@@ -7,13 +7,13 @@ type: documentation
 project: boards
 order: 1
 createdAt: 2026-04-22
-updatedAt: 2026-08-06
+updatedAt: 2026-12-05
 ---
 Laraue Boards works just as well for one person as it does for a team. Your personal organization is private by default — no invites, nothing to configure, and it already exists the moment you log in.
 
 ## Your personal organization
 
-When you log in, you land on the organization selection screen and can choose **Personal** — your own private organization. Everything you create here — boards, spaces, issues — is visible only to you.
+When you log in, you land in **Personal** — your own private organization. Everything you create here — boards, spaces, issues — is visible only to you. Once you belong to other organizations too, logging in shows the organization selection screen first, and **Switch organization** at the top of the sidebar opens it anytime.
 
 ![The organization selection screen, listing Personal and a team organization, with a Create organization button](https://laraue.com/static/images/blog/docs/laraue-boards/login-organization.jpg)
 
@@ -22,8 +22,8 @@ You can always create a team organization later and move boards into it. Persona
 ## The typical solo workflow
 
 1. **Messages arrive in Telegram** — a client sends a request, a colleague flags a bug, you receive a task in a group chat
-2. **Forward to the bot** — forward the message to **@msgboard_bot**. It becomes an issue on your default board immediately, no setup required
-3. **Move it when you're ready** — open the issue whenever you get to it and change its board or status, if you want it somewhere other than the default
+2. **Forward to the bot** — forward the message to **@msgboard_bot**. It becomes an issue in the Backlog of your **My tasks** space immediately, no setup required
+3. **Move it when you're ready** — open the issue whenever you get to it and change its board or status, if you want it somewhere other than the Backlog
 4. **Work the board** — drag cards through columns as you progress through the work
 5. **Done** — cards in your Done column are out of the way but still searchable
 

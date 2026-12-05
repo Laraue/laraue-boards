@@ -7,9 +7,9 @@ type: documentation
 project: boards
 order: 3
 createdAt: 2026-08-19
-updatedAt: 2026-11-19
+updatedAt: 2026-12-05
 ---
-A message sent to the `@msgboard_bot` bot initially lands in the Backlog of your personal organization's first space (`Default Space`, unless you renamed it). **Linking** lets you change this behavior by choosing the board that messages from this chat will be sent to.
+A message sent to the `@msgboard_bot` bot initially lands in the Backlog of your personal organization's first space (`My tasks`, or `Default Space` in accounts created before December 2026, unless you renamed it). **Linking** lets you change this behavior by choosing the board that messages from this chat will be sent to.
 
 Linking works both in team and personal modes. Any chat can be linked — your own private 1:1 with the bot, a group, or a supergroup — with any organization you have permission for.
 
