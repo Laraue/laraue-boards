@@ -7,7 +7,7 @@ keywords: [интеграция telegram mini app, telegram бот управл�
 type: sectionDefinition
 order: 6
 createdAt: 2026-04-22
-updatedAt: 2026-11-19
+updatedAt: 2026-12-06
 ---
 Laraue Boards построен вокруг Telegram и подключается к ИИ-агентам вроде Claude. В этом разделе — как устроена каждая интеграция и как извлечь из неё максимум.
 
@@ -27,4 +27,3 @@ Laraue Boards построен вокруг Telegram и подключается
 
 - [Подключение Claude и других ИИ-агентов через MCP](/ru/documentation/integrations/mcp) — просматривайте, создавайте, редактируйте и удаляйте issues и комментируйте их прямо из Claude.
 
-- [Передача issues ИИ-агенту](/ru/documentation/integrations/agent-hand-off) — передайте issue своему агенту для разработки: он берёт issue, выполняет работу и переводит его на проверку, а пока агент работает, issue нельзя изменить.

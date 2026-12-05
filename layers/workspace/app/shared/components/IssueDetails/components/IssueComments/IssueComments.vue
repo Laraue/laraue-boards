@@ -24,31 +24,14 @@
         class="issue-comment">
         <div class="issue-comment-body">
           <div class="issue-comment-head">
-            <!-- An agent's comment is the agent's, not the person's: its own avatar and name, the person it acts
-                 for and where it runs on the second line. -->
-            <template v-if="comment.owner.agent">
-              <AgentAvatar />
-              <span class="issue-comment-name">{{ t('agent') }}</span>
-              <span class="issue-comment-key">
-                {{
-                  t('agentFor', {
-                    client: comment.owner.agent.clientName,
-                    machine: comment.owner.agent.machineName,
-                    name: comment.owner.name,
-                  })
-                }}
-              </span>
-            </template>
-            <template v-else>
-              <BaseAvatar
-                :color="comment.owner.color"
-                :initials="comment.owner.initials"
-                size="sm" />
-              <span class="issue-comment-name">{{ comment.owner.name }}</span>
-            </template>
-            <!-- Like the history: a comment a script wrote through an API key made by hand says which key. -->
+            <BaseAvatar
+              :color="comment.owner.color"
+              :initials="comment.owner.initials"
+              size="sm" />
+            <span class="issue-comment-name">{{ comment.owner.name }}</span>
+            <!-- Like the history: a comment written through an API key says which key. -->
             <span
-              v-if="comment.owner.apiKeyName && !comment.owner.agent"
+              v-if="comment.owner.apiKeyName"
               class="issue-comment-key">
               <IconKey />
               {{ t('viaKey', { key: comment.owner.apiKeyName }) }}
@@ -179,7 +162,7 @@ import {
   IconTrash,
   IconX,
 } from '@tabler/icons-vue'
-import { reactive, watch } from 'vue'
+import { reactive } from 'vue'
 
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseAvatar from '#layers/core/app/ui/components/BaseAvatar.vue'
@@ -188,7 +171,6 @@ import BaseIconButton from '#layers/core/app/ui/components/BaseIconButton.vue'
 import BaseMenu from '#layers/core/app/ui/components/BaseMenu.vue'
 import BaseMenuItem from '#layers/core/app/ui/components/BaseMenuItem.vue'
 import { useConfirm } from '#layers/core/app/ui/composables/useConfirm'
-import AgentAvatar from '#layers/workspace/app/shared/components/AgentAvatar.vue'
 import IssueAttachments from '#layers/workspace/app/shared/components/IssueAttachments/IssueAttachments.vue'
 import MarkdownEditor from '#layers/workspace/app/shared/components/MarkdownEditor/MarkdownEditor.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
@@ -201,8 +183,6 @@ import type { IssueCommentsDeps, IssueCommentViewModel } from './IssueComments.d
 const props = defineProps<{
   deps: IssueCommentsDeps
   issueKey: string
-  /** Changes when something else may have posted a comment (sending the issue back to the agent), to reload them. */
-  reloadToken?: number
 }>()
 
 defineExpose({ refresh: () => refreshComments() })
@@ -213,8 +193,6 @@ const { t } = useI18n({
     actionsFor: 'Actions for the comment by',
     addComment: 'Add comment',
     addCommentShortcut: 'Add comment (Ctrl+Enter)',
-    agent: 'Agent',
-    agentFor: '{name} via {client}, {machine}',
     cancel: 'Cancel',
     comments: 'Comments',
     delete: 'Delete',
@@ -235,8 +213,6 @@ const { t } = useI18n({
     actionsFor: 'Действия с комментарием пользователя',
     addComment: 'Добавить комментарий',
     addCommentShortcut: 'Добавить комментарий (Ctrl+Enter)',
-    agent: 'Агент',
-    agentFor: '{name} через {client}, {machine}',
     cancel: 'Отмена',
     comments: 'Комментарии',
     delete: 'Удалить',
@@ -266,11 +242,6 @@ const {
   () => `issue-comments:${props.issueKey}`,
   (signal) => props.deps.load({ issueKey: props.issueKey, signal }),
   { lazy: true },
-)
-
-watch(
-  () => props.reloadToken,
-  () => refreshComments(),
 )
 
 const state = reactive({

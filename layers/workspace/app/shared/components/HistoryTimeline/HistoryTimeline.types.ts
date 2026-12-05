@@ -1,7 +1,6 @@
 import type { RouteLocationRaw } from 'vue-router'
 
 import type { components } from '#infrastructure/api/generated'
-import type { AgentRunState } from '#layers/workspace/app/shared/components/AgentRunBadge/AgentRunBadge.types'
 import type { IssueLinkRelation } from '#layers/workspace/app/shared/components/IssueDetails/components/IssueLinks/IssueLinks.types'
 
 import type { IssueDescriptionDiffLine } from './components/IssueDescriptionDiff/IssueDescriptionDiff.types'
@@ -20,13 +19,6 @@ export type HistoryAttachmentChangeViewModel = {
   fileName: null | string
   imageUrl: null | string
   kind: 'attachment'
-}
-
-// An agent run of the issue moved from one state to another; no old state when it was handed off.
-export type HistoryAgentRunChangeViewModel = {
-  kind: 'agentRun'
-  newState: AgentRunState
-  oldState: AgentRunState | null
 }
 
 // A link to another issue added or removed; `relation` is what it means from this issue's side.
@@ -71,7 +63,6 @@ export type HistoryStatusChangeViewModel = HistoryValueChange<'status'> & {
 export type HistoryTitleChangeViewModel = HistoryValueChange<'title'>
 
 export type HistoryChangeViewModel =
-  | HistoryAgentRunChangeViewModel
   | HistoryAssigneeChangeViewModel
   | HistoryAttachmentChangeViewModel
   | HistoryBoardChangeViewModel
@@ -93,10 +84,7 @@ export type HistoryItemViewModel = {
     label: string
     to: RouteLocationRaw
   }
-  // agent: set when the change was made with a key issued to a coding agent - the change is the agent's, acting
-  // for the owner.
   owner: {
-    agent?: { clientName: string; machineName: string }
     apiKeyName?: string
     color: string
     initials: string

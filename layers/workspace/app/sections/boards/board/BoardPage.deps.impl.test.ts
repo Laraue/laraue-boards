@@ -139,7 +139,7 @@ test('maps board columns in status order with their issues', async () => {
   ])
 })
 
-test('maps the latest agent run and the source of a card', async () => {
+test('maps the source of a card', async () => {
   const { client } = createTestApiClient((_request, path) => {
     if (path === '/api/issues/board') {
       return [
@@ -152,12 +152,11 @@ test('maps the latest agent run and the source of a card', async () => {
                 assigneeInitial: 'A',
                 attributes: [],
                 content: null,
-                createdByApiKeyName: 'Claude Code agent (dev-laptop)',
-                createdVia: 'Agent',
+                createdByApiKeyName: 'My laptop',
+                createdVia: 'Mcp',
                 epicId: 7,
                 id: 1,
                 key: 'ISS-1',
-                latestAgentRun: { id: 5, state: 'Working' },
                 spaceKey: 'product',
                 statusId: 1,
                 time: '2026-01-01T00:00:00Z',
@@ -182,10 +181,9 @@ test('maps the latest agent run and the source of a card', async () => {
     take: 25,
   })
 
-  expect(result.columns[0]?.issues[0]?.agentRunState).toBe('working')
   expect(result.columns[0]?.issues[0]?.source).toEqual({
-    keyName: 'Claude Code agent (dev-laptop)',
-    kind: 'agent',
+    keyName: 'My laptop',
+    kind: 'mcp',
   })
 })
 

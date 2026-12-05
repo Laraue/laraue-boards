@@ -21,7 +21,6 @@ const keepUnprefixed = (pages: NuxtPage[]): void => {
 // The app's pages are private: kept out of search results and of the sitemap.
 const privatePaths = [
   '/account',
-  '/agent-sign-in',
   '/dev/**',
   '/join/**',
   '/login',

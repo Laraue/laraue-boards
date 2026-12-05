@@ -1,13 +1,13 @@
 ---
 title: Issue links — blocks, relates to, duplicates
-description: Link issues in Laraue Boards to show that one must be done before another, that two are related, or that one duplicates another. Blocked issues are marked on the board, and agents won't start them.
+description: Link issues in Laraue Boards to show that one must be done before another, that two are related, or that one duplicates another. Blocked issues are marked on the board.
 seoDescription: Link issues to show that one blocks another, that two are related, or that one duplicates another. Blocked issues are marked on the board.
 keywords: [issue links, blocked by issue, issue dependencies kanban, task dependencies tracker, duplicate issue, related issues]
 type: documentation
 project: boards
 order: 9
 createdAt: 2026-10-18
-updatedAt: 2026-11-05
+updatedAt: 2026-12-06
 ---
 Links connect two issues of the same organization and say how they relate. They're listed in the **Links** section on the issue page, grouped by what they mean from that issue's side.
 
@@ -33,6 +33,6 @@ Adding or removing a link appears in the [change history](/documentation/feature
 
 An issue is **blocked** while an issue that blocks it isn't finished yet — it's in a not started, in progress, or in review status. Only a done status releases it.
 
-Blocked issues get a small **Blocked** mark on their card on the board. An issue handed to the [agent](/documentation/integrations/agent-hand-off) waits while it's blocked and starts once every blocker is done.
+Blocked issues get a small **Blocked** mark on their card on the board.
 
 AI agents connected [over MCP](/documentation/integrations/mcp) see the same links on each issue, and can leave blocked issues out when they look for work to start.

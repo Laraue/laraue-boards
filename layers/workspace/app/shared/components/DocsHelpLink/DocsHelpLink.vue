@@ -21,7 +21,7 @@ import BaseIconButton from '#layers/core/app/ui/components/BaseIconButton.vue'
 defineProps<{
   // The page under /documentation, e.g. ['features', 'issue-links'].
   path: string[]
-  // What the page explains, for the link's accessible name: "Links", "Agent".
+  // What the page explains, for the link's accessible name: "Links".
   topic: string
 }>()
 

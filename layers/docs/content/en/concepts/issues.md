@@ -6,7 +6,7 @@ type: documentation
 project: boards
 order: 1
 createdAt: 2026-04-22
-updatedAt: 2026-12-05
+updatedAt: 2026-12-06
 ---
 An issue is the core unit of work in Laraue Boards. Every task, request, bug report, or action item is an issue. What makes Laraue Boards different is where issues come from: most of them start as Telegram messages.
 
@@ -16,7 +16,7 @@ Every issue has:
 
 - **Title** — a short one-line name. Lists, board cards, search results and history show it, so it's what you recognize an issue by
 - **Description** — the text of the message, or manually entered text
-- **Created via** — how the issue was created, as an icon: in the web app, from Telegram, through MCP or by an AI agent (with the key's name for the last two). Board cards and issue lists show the same icon; hover it to see the source. For an issue from Telegram it's the chat, with a link that opens the message — see [Where the issue came from](/documentation/working-alone/telegram-messages#where-the-issue-came-from)
+- **Created via** — how the issue was created, as an icon: in the web app, from Telegram or through MCP (with the key's name for MCP). Board cards and issue lists show the same icon; hover it to see the source. For an issue from Telegram it's the chat, with a link that opens the message — see [Where the issue came from](/documentation/working-alone/telegram-messages#where-the-issue-came-from)
 - **Status** — which column on the board it currently sits in
 - **Issue key** — a unique identifier like `WRK-42`
 - **Assignee** — who the issue is assigned to

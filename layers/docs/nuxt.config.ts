@@ -13,6 +13,19 @@ export default defineNuxtConfig({
   routeRules: {
     '/en/documentation': { redirect: { statusCode: 301, to: '/documentation' } },
     '/en/documentation/**': { redirect: { statusCode: 301, to: '/documentation/**' } },
+    // Removed with the coding agent.
+    '/documentation/integrations/agent-hand-off': {
+      redirect: { statusCode: 301, to: '/documentation/integrations/mcp' },
+    },
+    '/documentation/use-cases/delegate-issues-to-ai-agent': {
+      redirect: { statusCode: 301, to: '/documentation/use-cases/ai-agent-backlog' },
+    },
+    '/ru/documentation/integrations/agent-hand-off': {
+      redirect: { statusCode: 301, to: '/ru/documentation/integrations/mcp' },
+    },
+    '/ru/documentation/use-cases/delegate-issues-to-ai-agent': {
+      redirect: { statusCode: 301, to: '/ru/documentation/use-cases/ai-agent-backlog' },
+    },
     // Data for the pages and the sitemap, not pages themselves.
     '/docs-content/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
     '/docs-sitemap-urls': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },

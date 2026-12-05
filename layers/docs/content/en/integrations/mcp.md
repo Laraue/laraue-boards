@@ -8,7 +8,7 @@ type: documentation
 project: boards
 order: 8
 createdAt: 2026-09-23
-updatedAt: 2026-11-20
+updatedAt: 2026-12-06
 ---
 Laraue Boards runs a remote **MCP** (Model Context Protocol) server, so an AI agent like Claude can work with your issues directly — listing them, opening one, moving it between statuses, or leaving a comment — without you copying anything back and forth by hand.
 
@@ -94,7 +94,6 @@ Every action runs with your own permissions, live — Claude can't do anything i
 - **Organization structure** — look up spaces (with a space's [description and links](/documentation/concepts/spaces#description-and-links)), statuses, custom attributes (all of them, or only those a board uses), and members, so Claude can resolve names to the right ids on its own
 - **Attachments** — attach images and documents to issues and comments, and read them back: an image as an image, Markdown, TXT and JSON as text, PDF and Word as a file — see [Attachments](/documentation/features/media#what-you-can-attach) for formats and limits
 - **Issue links** — link issues (blocks, relates to, duplicates), remove a link, and leave blocked issues out when looking for work to start — see [Issue links](/documentation/features/issue-links)
-- **Agent runs** — hand an issue to your coding agent, and, for a runner, pick up and finish the issues handed off to you — see [Hand issues to an AI agent](/documentation/integrations/agent-hand-off)
 
 Claude only offers actions you're actually allowed to take — for example, it won't suggest deleting an issue in a space where you don't have delete permission.
 

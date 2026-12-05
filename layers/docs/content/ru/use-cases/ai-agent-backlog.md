@@ -8,13 +8,11 @@ type: documentation
 project: boards
 order: 3
 createdAt: 2026-10-01
-updatedAt: 2026-10-28
+updatedAt: 2026-12-06
 ---
 ИИ-агент для разработки работает с кодом, а список дел обычно лежит в другом месте, и вы вручную копируете баги в чат с агентом, а статусы — обратно. Laraue Boards убирает этот шаг: агент читает бэклог, создаёт карточки и переносит их по ходу работы.
 
 ![Видео (на английском): Claude Code через MCP читает доску, заводит баг и переводит issue в In progress](https://youtu.be/6s0JcGa7ylU)
-
-Эта страница — о работе **вместе** с агентом, в диалоге. Если хотите передавать issues агенту, чтобы он делал их сам, пока вы заняты другим, см. [Передайте issues ИИ-агенту и проверяйте его работу](/ru/documentation/use-cases/delegate-issues-to-ai-agent).
 
 ## Что такое MCP-сервер?
 
@@ -65,7 +63,6 @@ updatedAt: 2026-10-28
 
 ## См. также
 
-- [Передайте issues ИИ-агенту и проверяйте его работу](/ru/documentation/use-cases/delegate-issues-to-ai-agent)
 - [Подключение Claude и других ИИ-агентов через MCP](/ru/documentation/integrations/mcp)
 - [API-ключи — подключение ваших инструментов к Boards](/ru/documentation/integrations/api-keys)
 - [Управление правами](/ru/documentation/working-in-a-team/permissions)

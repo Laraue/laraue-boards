@@ -52,7 +52,6 @@
             :can-save="canSave"
             :deleting="deleting"
             :form-id="formId"
-            :locked="fieldsLocked(data)"
             :on-delete="remove"
             :saving="saving" />
         </template>
@@ -98,7 +97,7 @@
                     id="issue-title"
                     :aria-label="t('title')"
                     class="issue-title-input"
-                    :disabled="!canEditFields(issue)"
+                    :disabled="!issue.canEdit"
                     :maxlength="256"
                     :placeholder="t('titlePlaceholder')"
                     rows="1"
@@ -109,7 +108,7 @@
                     v-model="state.content"
                     v-model:title="state.title"
                     :deps="deps.description"
-                    :disabled="!canEditFields(issue)">
+                    :disabled="!issue.canEdit">
                     <template #after-insert-block>
                       <BaseIconButton
                         :disabled="!state.content.trim()"
@@ -121,7 +120,7 @@
                     </template>
                     <template #actions>
                       <BaseIconButton
-                        :disabled="!canEditFields(issue) || saving || deleting"
+                        :disabled="!issue.canEdit || saving || deleting"
                         :label="t('attachImages')"
                         :tooltip="t('attachImagesHint')"
                         @click="attachments?.pick()">
@@ -134,7 +133,7 @@
                   :key="issue.issueKey"
                   ref="attachments"
                   :attachments="issue.attachments"
-                  :disabled="!canEditFields(issue) || saving || deleting"
+                  :disabled="!issue.canEdit || saving || deleting"
                   :files="state.files"
                   :on-change="changeFiles"
                   :on-remove-attachment="removeAttachment"
@@ -155,8 +154,7 @@
                       :key="issue.issueKey"
                       ref="comments"
                       :deps="deps.comments"
-                      :issue-key="issue.issueKey"
-                      :reload-token="state.commentsReloadToken" />
+                      :issue-key="issue.issueKey" />
                   </template>
                   <template #history>
                     <IssueHistory
@@ -233,7 +231,7 @@
                     :key="`assignee-${issue.issueKey}`"
                     v-model="state.assigneeId"
                     :deps="deps.assigneeSelect"
-                    :disabled="!canEditFields(issue)"
+                    :disabled="!issue.canEdit"
                     :initial-option="{
                       color: issue.assigneeColor,
                       initials: issue.assigneeInitial,
@@ -255,12 +253,12 @@
                     v-if="activeAttributes(issue).length"
                     v-model="state.attributeValues"
                     :attributes="activeAttributes(issue)"
-                    :disabled="!canEditFields(issue)"
+                    :disabled="!issue.canEdit"
                     select-variant="inline" />
                   <IssueUnusedAttributes
                     v-model="state.attributeValues"
                     :attributes="inactiveAttributes(issue)"
-                    :disabled="!canEditFields(issue)" />
+                    :disabled="!issue.canEdit" />
                 </div>
                 <IssueLinks
                   :key="`links-${issue.issueKey}`"
@@ -270,17 +268,6 @@
                   :links="issue.links"
                   :on-changed="refreshAfterChange"
                   :organization-routes="organizationRoutes" />
-                <IssueAgentRun
-                  :key="`agent-${issue.issueKey}`"
-                  :blocked-by="openBlockers(issue)"
-                  :can-edit="issue.canEdit"
-                  :completed="issue.statusCategory === 'Completed'"
-                  :deps="deps.agentRun"
-                  :hand-off="issue.agentHandOff"
-                  :in-review="issue.statusCategory === 'Review'"
-                  :issue-key="issue.issueKey"
-                  :on-changed="refreshAfterChange"
-                  :run="issue.agentRun" />
                 <dl class="issue-dates">
                   <template v-if="issue.source">
                     <dt>{{ t('source') }}</dt>
@@ -301,7 +288,7 @@
                       </a>
                     </dd>
                   </template>
-                  <!-- The web app, or the key an MCP client or an agent created it with. -->
+                  <!-- The web app, or the key an MCP client created it with. -->
                   <template v-else-if="issue.createdVia">
                     <dt>{{ t('source') }}</dt>
                     <dd class="issue-source">
@@ -334,7 +321,6 @@
                   :can-save="canSave"
                   :deleting="deleting"
                   :form-id="formId"
-                  :locked="fieldsLocked(issue)"
                   :on-delete="remove"
                   :saving="saving" />
               </footer>
@@ -387,7 +373,6 @@ import { BoardIcon, SpaceIcon } from '#layers/workspace/app/shared/constants/ico
 import { assertNever } from '#layers/workspace/app/shared/utils/assertNever'
 import type { OrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'
 
-import IssueAgentRun from './components/IssueAgentRun/IssueAgentRun.vue'
 import IssueComments from './components/IssueComments/IssueComments.vue'
 import IssueDetailsActions from './components/IssueDetailsActions/IssueDetailsActions.vue'
 import IssueHistory from './components/IssueHistory/IssueHistory.vue'
@@ -444,7 +429,6 @@ const { t } = useI18n({
     properties: 'Properties',
     saveWarning: 'Changes were saved, but the issue could not be moved. Try again.',
     source: 'Created via',
-    sourceAgent: 'Agent',
     sourceOnboarding: 'Hint from Boards',
     sourcePrivateChat: 'private chat with the bot',
     sourceWeb: 'Web app',
@@ -479,7 +463,6 @@ const { t } = useI18n({
     properties: 'Свойства',
     saveWarning: 'Изменения сохранены, но задачу не удалось переместить. Повторите попытку.',
     source: 'Создана через',
-    sourceAgent: 'Агент',
     sourceOnboarding: 'Подсказка от Boards',
     sourcePrivateChat: 'личный чат с ботом',
     sourceWeb: 'Веб-приложение',
@@ -501,16 +484,13 @@ const TELEGRAM_SOURCE: IssueSource = { keyName: null, kind: 'telegram' }
 const sourceChatLabel = (source: IssueSourceViewModel) =>
   source.isPrivateChat ? t('sourcePrivateChat') : source.chatTitle
 
-// Next to the icon, which says how: the key's name for MCP and agents ("My laptop", "Claude Code agent
-// (dev-laptop)": an agent's key is named after its client and machine), else the source itself.
+// Next to the icon, which says how: the key's name for MCP ("My laptop"), else the source itself.
 const createdViaLabel = (createdVia: IssueSource) => {
   if (createdVia.keyName) {
     return createdVia.keyName
   }
 
   switch (createdVia.kind) {
-    case 'agent':
-      return t('sourceAgent')
     case 'mcp':
       return 'MCP'
     case 'onboarding':
@@ -531,7 +511,6 @@ const state = reactive({
   boardId: '',
   // The backlog has no statuses to pick, so the status field is hidden while it's picked.
   boardIsBacklog: false,
-  commentsReloadToken: 0,
   content: '',
   contentCopied: false,
   copied: false,
@@ -617,13 +596,6 @@ const syncState = (issue: IssueDetailsViewModel) => {
   })
 }
 
-// An open agent run locks the issue's fields (the agent works from what was handed off); status, comments and
-// cancelling the run stay available.
-const fieldsLocked = (issue?: IssueDetailsViewModel | null) =>
-  issue?.agentRun?.state === 'ready' || issue?.agentRun?.state === 'working'
-
-const canEditFields = (issue: IssueDetailsViewModel) => issue.canEdit && !fieldsLocked(issue)
-
 const activeAttributes = (issue: IssueDetailsViewModel) =>
   issue.attributes.filter((attribute) => !attribute.inactive)
 const inactiveAttributes = (issue: IssueDetailsViewModel) =>
@@ -639,15 +611,9 @@ watch(
   { flush: 'post' },
 )
 
-const openBlockers = (issue: IssueDetailsViewModel) =>
-  issue.links
-    .filter((link) => link.relation === 'blockedBy' && link.statusCategory !== 'Completed')
-    .map((link) => link.issueKey)
-
-// Agent run and link changes also show in the comments (send back posts one) and the history, which load separately.
+// Link changes also show in the history, which loads separately.
 const refreshAfterChange = async () => {
   await refresh()
-  state.commentsReloadToken++
   void history.value?.refresh()
 }
 
@@ -696,7 +662,6 @@ const save = async () => {
     boardId: state.boardId,
     boardIsBacklog: state.boardIsBacklog,
     content: state.content,
-    fieldsLocked: fieldsLocked(issue),
     files: state.files,
     issueKey: issue.issueKey,
     previousBoardId: issue.boardId,
