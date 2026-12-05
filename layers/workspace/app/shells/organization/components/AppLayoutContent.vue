@@ -28,7 +28,6 @@
           :class="{
             active: active('organizations-organizationKey-issues'),
           }"
-          data-tour="all-issues"
           :to="organizationRoutes.issues()">
           <IconClipboardList />
           {{ t('allIssues') }}

@@ -17,8 +17,10 @@ const data: AppLayoutData = {
     adminSections: ['general', 'permissions', 'transactions'],
     canCreateSpaces: true,
     color: '#4774d4',
+    hasGettingStartedBoard: false,
     id: '1',
     initial: 'A',
+    isPersonal: false,
     name: 'Acme',
   },
   spaces: [{ color: '#4774d4', key: 'product', name: 'Product' }],
@@ -147,9 +149,8 @@ it('introduces a new user to everything they can do, in one tour', async () => {
   await mount(createDeps({ tours }))
 
   await expect.element(page.getByText('Your organizations')).toBeInTheDocument()
-  await expect.element(page.getByText('1 of 5')).toBeInTheDocument()
+  await expect.element(page.getByText('1 of 4')).toBeInTheDocument()
   for (const title of [
-    'Issues are your tasks',
     'Spaces, backlog, and boards',
     'Spaces for your projects',
     'Organization admin',
@@ -176,6 +177,37 @@ it('shows only the tours the user has not seen', async () => {
   await expect.element(page.getByText('Spaces for your projects')).toBeInTheDocument()
   await expect.element(page.getByText('1 of 2')).toBeInTheDocument()
   await expect.element(page.getByText('Your organizations')).not.toBeInTheDocument()
+})
+
+it('starts a new personal organization with its hint cards, and leaves its admin for later', async () => {
+  const tours = createTours(['admin', 'basics', 'createSpaces'])
+  await page.viewport(1280, 800)
+
+  await mount(
+    createDeps({
+      tours,
+      view: vi.fn<AppLayoutDeps['view']>(async () => ({
+        data: {
+          ...data,
+          organization: {
+            ...data.organization,
+            hasGettingStartedBoard: true,
+            isPersonal: true,
+            name: 'Personal',
+          },
+        },
+        status: 'success',
+      })),
+    }),
+  )
+
+  await expect.element(page.getByText('Start with the hint cards')).toBeInTheDocument()
+  await expect.element(page.getByText('1 of 4')).toBeInTheDocument()
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect
+    .element(page.getByText('Personal is just for you', { exact: false }))
+    .toBeInTheDocument()
+  expect(tours.admin.loadStatus).not.toHaveBeenCalled()
 })
 
 const member = (
@@ -220,7 +252,7 @@ it('introduces a member only to what they were given', async () => {
   await mount(createDeps({ tours, view: member(data.spaces) }))
 
   await expect.element(page.getByText('Your organizations')).toBeInTheDocument()
-  await expect.element(page.getByText('1 of 3')).toBeInTheDocument()
+  await expect.element(page.getByText('1 of 2')).toBeInTheDocument()
   expect(tours.createSpaces.loadStatus).not.toHaveBeenCalled()
   expect(tours.admin.loadStatus).not.toHaveBeenCalled()
 })

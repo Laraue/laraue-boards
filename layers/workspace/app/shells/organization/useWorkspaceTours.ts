@@ -6,13 +6,13 @@ import { useTour } from '#layers/workspace/app/shared/composables/useTour'
 
 import type { AdminSection, AppLayoutData, WorkspaceTourStates } from './AppLayout.deps'
 
-/** Any admin right: what puts the Admin link in the sidebar. */
-
 /**
  * The user's workspace tours (BRD-398). Each runs the first time the user can do what it shows, in
  * whichever organization that is: the basics once they see a space (a member who just joined sees
  * none until an admin gives access), creating spaces once they may, the admin section once they have
- * any admin right. Due at once, they run as one sequence in that order.
+ * any admin right in a team organization (a personal one's settings can wait; creating a team
+ * organization lands on its members). Due at once, they run as one sequence in that order. The basics
+ * start with the Getting started board when there is one: its cards teach the rest by being done.
  */
 export const useWorkspaceTours = (
   data: Readonly<Ref<AppLayoutData | undefined>>,
@@ -28,15 +28,16 @@ export const useWorkspaceTours = (
       adminMove: 'Move issues between spaces in bulk.',
       adminSettings: 'Rename the organization and change its settings.',
       adminTitle: 'Organization admin',
-      createSpaceDescription:
-        'Create a space for each project or area of work. It starts with a backlog; add boards when you plan the work.',
+      boardDescription:
+        'Your personal organization has a board of hint cards, one for each first step. Do what a card says, then drag it to Done.',
+      boardTitle: 'Start with the hint cards',
+      createSpaceDescription: 'Add a space for each new project.',
       createSpaceTitle: 'Spaces for your projects',
-      issuesDescription:
-        'An issue is a task or request. All issues shows them across every space you can see, so nothing gets lost between projects.',
-      issuesTitle: 'Issues are your tasks',
       organizationDescription:
-        'Switch between organizations here. {organization} has its own spaces and issues, and your personal organization is for your own tasks.',
+        'Switch between organizations here. {organization} has its own spaces and issues, and your personal organization stays just for you.',
       organizationTitle: 'Your organizations',
+      personalOrganizationDescription:
+        'Switch between organizations here. {organization} is just for you; to work with others, create a team organization.',
       spacesDescription:
         'A space is a project or an area of work. Its backlog keeps issues you haven’t planned yet, and its boards show what stage each issue is at.',
       spacesTitle: 'Spaces, backlog, and boards',
@@ -50,33 +51,35 @@ export const useWorkspaceTours = (
       adminMove: 'Переносите задачи между пространствами пачкой.',
       adminSettings: 'Меняйте название и настройки организации.',
       adminTitle: 'Администрирование',
-      createSpaceDescription:
-        'Создавайте пространство для каждого проекта или направления работы. Сначала в нём есть бэклог, а доски добавляйте, когда планируете работу.',
+      boardDescription:
+        'В личной организации есть доска с карточками-подсказками, по одной на каждый первый шаг. Сделайте, что написано в карточке, и перетащите её в «Готово».',
+      boardTitle: 'Начните с карточек-подсказок',
+      createSpaceDescription: 'Добавляйте пространство для каждого нового проекта.',
       createSpaceTitle: 'Пространства для проектов',
-      issuesDescription:
-        'Задача — это поручение или запрос. На странице «Все задачи» они собраны из всех видимых вам пространств, чтобы ничего не потерялось между проектами.',
-      issuesTitle: 'Задачи — это ваша работа',
       organizationDescription:
-        'Здесь можно переключаться между организациями. У {organization} свои пространства и задачи, а личная организация — для ваших собственных.',
+        'Здесь можно переключаться между организациями. У {organization} свои пространства и задачи, а личная организация остаётся только вашей.',
       organizationTitle: 'Ваши организации',
+      personalOrganizationDescription:
+        'Здесь можно переключаться между организациями. {organization} — только для вас; чтобы работать с другими, создайте командную организацию.',
       spacesDescription:
         'Пространство — это проект или направление работы. В его бэклоге лежат задачи, которые ещё не запланированы, а на досках видно, на каком этапе каждая задача.',
       spacesTitle: 'Пространства, бэклог и доски',
     },
   })
 
-  const basicsSteps = (current: AppLayoutData): TourStep[] => [
+  const basicsSteps = ({ organization }: AppLayoutData): TourStep[] => [
+    // Not pinned to the board: the tour can start on any page.
+    ...(organization.hasGettingStartedBoard
+      ? [{ description: t('boardDescription'), title: t('boardTitle') }]
+      : []),
     {
-      description: t('organizationDescription', { organization: current.organization.name }),
+      description: t(
+        organization.isPersonal ? 'personalOrganizationDescription' : 'organizationDescription',
+        { organization: organization.name },
+      ),
       placement: 'right',
       target: '[data-tour="organization-switcher"]',
       title: t('organizationTitle'),
-    },
-    {
-      description: t('issuesDescription'),
-      placement: 'right',
-      target: '[data-tour="all-issues"]',
-      title: t('issuesTitle'),
     },
     {
       description: t('spacesDescription'),
@@ -136,7 +139,9 @@ export const useWorkspaceTours = (
         ],
       },
       {
-        due: when((current) => current.organization.adminSections.length > 0),
+        due: when(
+          ({ organization }) => !organization.isPersonal && organization.adminSections.length > 0,
+        ),
         state: states.admin,
         steps: stepsOf(adminSteps),
       },
