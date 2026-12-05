@@ -6,7 +6,7 @@ keywords: [доска задач из чата telegram, задачи из гр�
 type: sectionDefinition
 order: 7
 createdAt: 2026-10-01
-updatedAt: 2026-10-28
+updatedAt: 2026-12-06
 ---
 Каждое руководство в этом разделе начинается с цели и шаг за шагом ведёт к ней, а за подробностями отсылает к справочным страницам.
 
@@ -18,4 +18,3 @@ updatedAt: 2026-10-28
 
 - [Бэклог для разработки с ИИ: Claude Code и Cursor](/ru/documentation/use-cases/ai-agent-backlog) — пусть ИИ-агент для разработки читает ваш бэклог, заводит баги и переносит issues по ходу работы.
 
-- [Передайте issues ИИ-агенту и проверяйте его работу](/ru/documentation/use-cases/delegate-issues-to-ai-agent) — передавайте понятные issues Claude Code или Codex на вашем компьютере, проверяйте результат там, где работаете, и просите доработку командой `lba continue`.

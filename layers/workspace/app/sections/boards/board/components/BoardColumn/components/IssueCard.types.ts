@@ -1,4 +1,3 @@
-import type { AgentRunState } from '#layers/workspace/app/shared/components/AgentRunBadge/AgentRunBadge.types'
 import type { AssigneeSelectDeps } from '#layers/workspace/app/shared/components/AssigneeSelect/AssigneeSelect.deps'
 import type { IssueAttributeLabel } from '#layers/workspace/app/shared/components/IssueAttributeLabels/IssueAttributeLabels.types'
 import type { IssueSource } from '#layers/workspace/app/shared/components/IssueSourceIcon/IssueSourceIcon.types'
@@ -9,8 +8,6 @@ export type IssueCardDeps = {
 }
 
 export type IssueCardViewModel = {
-  // The latest agent run's state; absent when the issue was never handed to the agent.
-  agentRunState?: AgentRunState
   assigneeColor: string
   assigneeId: string
   assigneeInitial: string

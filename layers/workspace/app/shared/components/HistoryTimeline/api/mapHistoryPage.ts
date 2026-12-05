@@ -1,5 +1,4 @@
 import type { components } from '#infrastructure/api/generated'
-import { mapAgentRunState } from '#layers/workspace/app/shared/components/AgentRunBadge/AgentRunBadge.deps.impl'
 import { mapIssueLinkRelation } from '#layers/workspace/app/shared/components/IssueDetails/components/IssueLinks/IssueLinks.deps.impl'
 
 import { diffLines } from '../diffLines'
@@ -88,12 +87,6 @@ const mapChange = (
         oldColor: change.oldSpaceColor,
         oldValue: change.oldSpaceName,
       }
-    case 'agentRun':
-      return {
-        kind: 'agentRun',
-        newState: mapAgentRunState(change.newState),
-        oldState: change.oldState ? mapAgentRunState(change.oldState) : null,
-      }
     case 'link':
       return {
         action: change.action === 'Removed' ? 'removed' : 'added',
@@ -116,7 +109,6 @@ export const mapHistoryPage = (
       .map((change) => mapChange(change, item.action, item.entityType, baseUrl))
       .filter((change) => {
         if (
-          change.kind === 'agentRun' ||
           change.kind === 'attachment' ||
           change.kind === 'description' ||
           change.kind === 'event' ||
@@ -139,7 +131,6 @@ export const mapHistoryPage = (
       ...(item.issueKey ? { issueKey: item.issueKey } : {}),
       ...(item.issueTitle ? { issueTitle: item.issueTitle } : {}),
       owner: {
-        ...(item.agent ? { agent: item.agent } : {}),
         ...(item.apiKeyName ? { apiKeyName: item.apiKeyName } : {}),
         color: item.owner.color,
         initials: item.owner.initials,

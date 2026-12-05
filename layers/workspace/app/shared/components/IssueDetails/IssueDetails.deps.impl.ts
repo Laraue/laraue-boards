@@ -1,7 +1,6 @@
 import type { ApiClient } from '#infrastructure/api/client'
 import type { components } from '#infrastructure/api/generated'
 import { ApiError, isApiError, request } from '#infrastructure/api/request'
-import { mapAgentRunState } from '#layers/workspace/app/shared/components/AgentRunBadge/AgentRunBadge.deps.impl'
 import { createAssigneeSelectDeps } from '#layers/workspace/app/shared/components/AssigneeSelect/AssigneeSelect.deps.impl'
 import { createBoardSelectDeps } from '#layers/workspace/app/shared/components/BoardSelect/BoardSelect.deps.impl'
 import { mapIssueAttachments } from '#layers/workspace/app/shared/components/IssueAttachments/IssueAttachments.deps.impl'
@@ -15,11 +14,6 @@ import { createStatusSelectDeps } from '#layers/workspace/app/shared/components/
 import { COLORS, DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 import { assertNever } from '#layers/workspace/app/shared/utils/assertNever'
 
-import type {
-  AgentHandOffBlocker,
-  AgentHandOffViewModel,
-} from './components/IssueAgentRun/IssueAgentRun.deps'
-import { createIssueAgentRunDeps } from './components/IssueAgentRun/IssueAgentRun.deps.impl'
 import { createIssueCommentsDeps } from './components/IssueComments/IssueComments.deps.impl'
 import { createIssueHistoryDeps } from './components/IssueHistory/IssueHistory.deps.impl'
 import { createIssueLinksDeps } from './components/IssueLinks/IssueLinks.deps.impl'
@@ -61,35 +55,7 @@ const mapAttribute = (
   }
 }
 
-const AGENT_HAND_OFF_BLOCKERS = {
-  BoardNotReady: 'boardNotReady',
-  IssueStarted: 'issueStarted',
-  NoApiKey: 'noApiKey',
-  NotAllowed: 'notAllowed',
-  RunOpen: 'runOpen',
-} as const satisfies Record<NonNullable<Schemas['AgentHandOffBlocker']>, AgentHandOffBlocker>
-
-// An API older than the agent runs sends nothing: offer no hand-off.
-const mapAgentHandOff = (handOff: Schemas['AgentHandOffDto'] | undefined): AgentHandOffViewModel =>
-  handOff
-    ? {
-        available: handOff.available,
-        blocker: handOff.blocker ? AGENT_HAND_OFF_BLOCKERS[handOff.blocker] : null,
-        canSendBack: handOff.canSendBack,
-        missingStatusCategories: handOff.missingStatusCategories,
-      }
-    : { available: false, blocker: 'notAllowed', canSendBack: false, missingStatusCategories: [] }
-
 const mapIssue = (issue: Schemas['IssueDetailDto'], baseUrl: string): IssueDetailsViewModel => ({
-  agentHandOff: mapAgentHandOff(issue.agentHandOff),
-  agentRun: issue.latestAgentRun
-    ? {
-        failureReason: issue.latestAgentRun.failureReason,
-        finishedAt: issue.latestAgentRun.finishedAt,
-        id: String(issue.latestAgentRun.id),
-        state: mapAgentRunState(issue.latestAgentRun.state),
-      }
-    : null,
   assignee: issue.assignee.displayName,
   assigneeColor: issue.assignee.color,
   assigneeId: issue.assigneeId,
@@ -136,7 +102,6 @@ const mapIssue = (issue: Schemas['IssueDetailDto'], baseUrl: string): IssueDetai
 })
 
 export const createIssueDetailsDeps = (client: ApiClient): IssueDetailsDeps => ({
-  agentRun: createIssueAgentRunDeps(client),
   assigneeSelect: createAssigneeSelectDeps(client),
   boardSelect: createBoardSelectDeps(client),
   comments: createIssueCommentsDeps(client),
@@ -152,19 +117,17 @@ export const createIssueDetailsDeps = (client: ApiClient): IssueDetailsDeps => (
   // Saving and moving to another status are two requests: when only the move fails, the
   // save still stands and the issue stays where it was.
   saveIssue: async (input) => {
-    if (!input.fieldsLocked) {
-      await request(
-        client.PUT('/api/issues/{key}', {
-          body: {},
-          bodySerializer: () =>
-            updateIssueFormData({
-              ...input,
-              attributeValues: mapIssueAttributeValues(input.attributeValues),
-            }),
-          params: { path: { key: input.issueKey } },
-        }),
-      )
-    }
+    await request(
+      client.PUT('/api/issues/{key}', {
+        body: {},
+        bodySerializer: () =>
+          updateIssueFormData({
+            ...input,
+            attributeValues: mapIssueAttributeValues(input.attributeValues),
+          }),
+        params: { path: { key: input.issueKey } },
+      }),
+    )
     const saved = {
       boardId: input.boardId,
       boardIsBacklog: input.boardIsBacklog,

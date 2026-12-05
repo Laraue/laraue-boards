@@ -12,11 +12,6 @@ import type { IssueSource } from '#layers/workspace/app/shared/components/IssueS
 import type { SpaceSelectDeps } from '#layers/workspace/app/shared/components/SpaceSelect/SpaceSelect.deps'
 import type { StatusSelectDeps } from '#layers/workspace/app/shared/components/StatusSelect/StatusSelect.deps'
 
-import type {
-  AgentHandOffViewModel,
-  IssueAgentRunDeps,
-  IssueAgentRunViewModel,
-} from './components/IssueAgentRun/IssueAgentRun.deps'
 import type { IssueCommentsDeps } from './components/IssueComments/IssueComments.deps'
 import type { IssueHistoryDeps } from './components/IssueHistory/IssueHistory.deps'
 import type { IssueLinksDeps } from './components/IssueLinks/IssueLinks.deps'
@@ -66,10 +61,6 @@ export type IssueSourceViewModel = {
 }
 
 export type IssueDetailsViewModel = {
-  // Whether the user can hand the issue to the agent now, and if not, why - decided by the backend.
-  agentHandOff: AgentHandOffViewModel
-  // The latest agent run; null when the issue was never handed to the agent.
-  agentRun: IssueAgentRunViewModel | null
   assignee: string
   assigneeColor: string
   assigneeId: string
@@ -107,7 +98,6 @@ export type IssueDetailsViewModel = {
 }
 
 export type IssueDetailsDeps = {
-  agentRun: IssueAgentRunDeps
   assigneeSelect: AssigneeSelectDeps
   boardSelect: BoardSelectDeps
   comments: IssueCommentsDeps
@@ -119,8 +109,6 @@ export type IssueDetailsDeps = {
   // A move to the backlog resolves an empty `statusId`: the backlog has no status to show.
   saveIssue: (
     input: IssueDetailsInput & {
-      // The issue is handed to the agent: only the status move is saved, its fields are locked.
-      fieldsLocked?: boolean
       issueKey: string
       previousBoardId: string
       previousBoardIsBacklog: boolean

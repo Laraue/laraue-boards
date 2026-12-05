@@ -7,7 +7,7 @@ keywords: [telegram mini app integration, telegram bot project management, teleg
 type: sectionDefinition
 order: 6
 createdAt: 2026-04-22
-updatedAt: 2026-11-19
+updatedAt: 2026-12-06
 ---
 Laraue Boards is built around Telegram, and also connects to AI agents like Claude. This section covers how each integration works and how to get the most out of it.
 
@@ -27,4 +27,3 @@ Laraue Boards is built around Telegram, and also connects to AI agents like Clau
 
 - [Connecting Claude and other AI agents via MCP](/documentation/integrations/mcp) — List, view, create, edit, delete, and comment on issues directly from Claude.
 
-- [Handing issues to an AI agent](/documentation/integrations/agent-hand-off) — Hand an issue to your own coding agent: it takes the issue, works on it, and moves it to review while the issue stays locked.

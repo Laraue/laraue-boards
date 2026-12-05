@@ -308,7 +308,7 @@ watch(model, (markdown) => {
 })
 
 // Without an update: Tiptap emits one by default, which would write the editor's own markdown (e.g. "- " for
-// "* " bullets) back as if the text was edited - locking an issue for the agent made its page look unsaved.
+// "* " bullets) back as if the text was edited - disabling the editor made its page look unsaved.
 watch(
   () => props.disabled,
   (disabled) => editor.value?.setEditable(!disabled, false),

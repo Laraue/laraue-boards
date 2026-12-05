@@ -7,7 +7,7 @@ type: documentation
 project: boards
 order: 3
 createdAt: 2026-04-22
-updatedAt: 2026-12-05
+updatedAt: 2026-12-06
 ---
 
 A Space is a label that groups related boards together. If you work on multiple products, clients, or areas, spaces keep your navigation clean by letting you focus on one context at a time.
@@ -50,7 +50,7 @@ A space can say what it is about: a description, and links to where its work liv
 
 They're shown to everyone who can open the space, in **About this space** at the top of the space page. Fold it away with its arrow; it stays folded for you. The description supports Markdown.
 
-They're also context for AI agents: [Claude over MCP](/documentation/integrations/mcp) can read them, and an agent you [hand an issue to](/documentation/integrations/agent-hand-off) gets them with every issue of the space — and works in the repositories the links point to. A URL can be in a space once; the same URL can be in other spaces, with their own notes.
+They're also context for AI agents: [Claude over MCP](/documentation/integrations/mcp) can read them. A URL can be in a space once; the same URL can be in other spaces, with their own notes.
 
 ## Editing and deleting a space
 

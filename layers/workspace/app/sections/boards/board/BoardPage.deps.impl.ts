@@ -1,7 +1,6 @@
 import type { ApiClient } from '#infrastructure/api/client'
 import type { components } from '#infrastructure/api/generated'
 import { ApiError, request } from '#infrastructure/api/request'
-import { mapAgentRunState } from '#layers/workspace/app/shared/components/AgentRunBadge/AgentRunBadge.deps.impl'
 import { saveIssueAssignee } from '#layers/workspace/app/shared/components/AssigneeSelect/AssigneeSelect.deps.impl'
 import { createAssigneeSelectDeps } from '#layers/workspace/app/shared/components/AssigneeSelect/AssigneeSelect.deps.impl'
 import { mapAttributeLabels } from '#layers/workspace/app/shared/components/IssueAttributeLabels/IssueAttributeLabels.deps.impl'
@@ -19,7 +18,6 @@ import type { BoardPageDeps, SearchBoardIssuesResult } from './BoardPage.deps'
 type Schemas = components['schemas']
 
 const mapIssueListItem = (issue: Schemas['IssueListDto']) => ({
-  ...(issue.latestAgentRun ? { agentRunState: mapAgentRunState(issue.latestAgentRun.state) } : {}),
   ...issueSourceField(issue.createdVia, issue.createdByApiKeyName),
   assigneeColor: issue.assigneeColor,
   assigneeId: issue.assigneeId,

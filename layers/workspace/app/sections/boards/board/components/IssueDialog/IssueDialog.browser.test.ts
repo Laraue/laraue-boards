@@ -13,8 +13,6 @@ import { createOrganizationRoutes } from '#layers/workspace/app/shared/utils/org
 import IssueDialog from './IssueDialog.vue'
 
 const issue: IssueDetailsViewModel = {
-  agentHandOff: { available: true, blocker: null, canSendBack: false, missingStatusCategories: [] },
-  agentRun: null,
   assignee: 'Ada Lovelace',
   assigneeColor: '#4774d4',
   assigneeId: '9',
@@ -48,11 +46,6 @@ const issue: IssueDetailsViewModel = {
 }
 
 const createDeps = (overrides: Partial<IssueDetailsDeps> = {}): IssueDetailsDeps => ({
-  agentRun: {
-    cancel: vi.fn<IssueDetailsDeps['agentRun']['cancel']>(async () => {}),
-    handOff: vi.fn<IssueDetailsDeps['agentRun']['handOff']>(async () => {}),
-    sendBack: vi.fn<IssueDetailsDeps['agentRun']['sendBack']>(async () => {}),
-  },
   assigneeSelect: {
     loadAssignees: vi.fn<IssueDetailsDeps['assigneeSelect']['loadAssignees']>(),
   },

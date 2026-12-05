@@ -62,11 +62,6 @@
           size="sm" />
         <span class="visually-hidden">{{ viewModel.assigneeName }}</span>
       </template>
-      <AgentRunBadge
-        v-if="viewModel.agentRunState"
-        :completed="completed"
-        :in-review="inReview"
-        :state="viewModel.agentRunState" />
       <!-- A native title: a board renders hundreds of cards, too many for tooltip components. -->
       <IssueSourceIcon
         v-if="viewModel.source"
@@ -101,7 +96,6 @@ import { computed, useTemplateRef } from 'vue'
 import { NuxtLink } from '#components'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseAvatar from '#layers/core/app/ui/components/BaseAvatar.vue'
-import AgentRunBadge from '#layers/workspace/app/shared/components/AgentRunBadge/AgentRunBadge.vue'
 import AssigneeSelect from '#layers/workspace/app/shared/components/AssigneeSelect/AssigneeSelect.vue'
 import IssueAttributeLabels from '#layers/workspace/app/shared/components/IssueAttributeLabels/IssueAttributeLabels.vue'
 import IssueSourceIcon from '#layers/workspace/app/shared/components/IssueSourceIcon/IssueSourceIcon.vue'

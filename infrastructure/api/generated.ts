@@ -496,332 +496,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/agent-runs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["CreateAgentRunRequest"];
-                    "text/json": components["schemas"]["CreateAgentRunRequest"];
-                    "application/*+json": components["schemas"]["CreateAgentRunRequest"];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["AgentRunDto"];
-                        "application/json": components["schemas"]["AgentRunDto"];
-                        "text/json": components["schemas"]["AgentRunDto"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/agent-runs/send-back": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["SendBackAgentRunRequest"];
-                    "text/json": components["schemas"]["SendBackAgentRunRequest"];
-                    "application/*+json": components["schemas"]["SendBackAgentRunRequest"];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["AgentRunDto"];
-                        "application/json": components["schemas"]["AgentRunDto"];
-                        "text/json": components["schemas"]["AgentRunDto"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/agent-runs/{id}/cancel": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    id: number;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": boolean;
-                        "application/json": boolean;
-                        "text/json": boolean;
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/agent-sign-in": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["StartAgentSignInRequest"];
-                    "text/json": components["schemas"]["StartAgentSignInRequest"];
-                    "application/*+json": components["schemas"]["StartAgentSignInRequest"];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["StartAgentSignInResponse"];
-                        "application/json": components["schemas"]["StartAgentSignInResponse"];
-                        "text/json": components["schemas"]["StartAgentSignInResponse"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/agent-sign-in/token": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["PollAgentSignInRequest"];
-                    "text/json": components["schemas"]["PollAgentSignInRequest"];
-                    "application/*+json": components["schemas"]["PollAgentSignInRequest"];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["PollAgentSignInResponse"];
-                        "application/json": components["schemas"]["PollAgentSignInResponse"];
-                        "text/json": components["schemas"]["PollAgentSignInResponse"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/agent-sign-in/{userCode}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    userCode: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["AgentSignInDto"];
-                        "application/json": components["schemas"]["AgentSignInDto"];
-                        "text/json": components["schemas"]["AgentSignInDto"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/agent-sign-in/{userCode}/approve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    userCode: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["ApproveAgentSignInRequest"];
-                    "text/json": components["schemas"]["ApproveAgentSignInRequest"];
-                    "application/*+json": components["schemas"]["ApproveAgentSignInRequest"];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/agent-sign-in/{userCode}/deny": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    userCode: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/api-keys": {
         parameters: {
             query?: never;
@@ -4237,45 +3911,6 @@ export interface components {
             delta: number;
             error: null | string;
         };
-        AgentDetails: {
-            clientName: string;
-            machineName: string;
-        };
-        /** @enum {unknown} */
-        AgentHandOffBlocker: "NotAllowed" | "RunOpen" | "NoApiKey" | "BoardNotReady" | "IssueStarted" | null;
-        AgentHandOffDto: {
-            available: boolean;
-            canSendBack: boolean;
-            blocker: null | components["schemas"]["AgentHandOffBlocker"];
-            missingStatusCategories: components["schemas"]["StatusCategory"][];
-        };
-        AgentRunDto: {
-            /** Format: int64 */
-            id: number;
-            state: components["schemas"]["AgentRunState"];
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            claimedAt: null | string;
-            claimedByApiKeyName: null | string;
-            /** Format: date-time */
-            finishedAt: null | string;
-            failureReason: null | string;
-        };
-        /** @enum {unknown} */
-        AgentRunState: "Ready" | "Working" | "Done" | "Failed" | "Cancelled";
-        AgentSignInDto: {
-            userCode: string;
-            clientName: string;
-            machineName: string;
-            keyName: string;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            expiresAt: string;
-        };
-        /** @enum {unknown} */
-        AgentSignInPollOutcome: "Pending" | "SlowDown" | "Denied" | "Expired" | "Approved";
         ApiKeyDto: {
             /** Format: uuid */
             id: string;
@@ -4287,10 +3922,6 @@ export interface components {
             lastUsedAt: null | string;
             /** Format: date-time */
             revokedAt: null | string;
-        };
-        ApproveAgentSignInRequest: {
-            /** Format: int64 */
-            organizationId: number;
         };
         ApproveOAuthRequest: {
             /** Format: int64 */
@@ -4458,8 +4089,6 @@ export interface components {
             signUpLandingUrl?: null | string;
             signUpReferrer?: null | string;
         };
-        /** @enum {unknown} */
-        AuthorKind: "User" | "Agent";
         BatchResultOfIssueListDto: {
             /** Format: int64 */
             offset: number;
@@ -4595,8 +4224,6 @@ export interface components {
             canModify: boolean;
             owner: components["schemas"]["UserDetails"];
             apiKeyName: null | string;
-            authorKind: components["schemas"]["AuthorKind"];
-            agent: null | components["schemas"]["AgentDetails"];
         };
         ConnectAccountResponse: {
             outcome: components["schemas"]["AccountLinkOutcome"];
@@ -4604,9 +4231,6 @@ export interface components {
         ConnectGoogleAccountRequest: {
             idToken?: null | string;
             code?: null | string;
-        };
-        CreateAgentRunRequest: {
-            issueKey: string;
         };
         CreateApiKeyRequest: {
             name: string;
@@ -4861,15 +4485,7 @@ export interface components {
             signUpLandingUrl?: null | string;
             signUpReferrer?: null | string;
         };
-        HistoryItemChange: components["schemas"]["HistoryItemChangeIssueHistoryContentChange"] | components["schemas"]["HistoryItemChangeIssueHistoryTitleChange"] | components["schemas"]["HistoryItemChangeIssueHistoryAssigneeChange"] | components["schemas"]["HistoryItemChangeIssueHistoryStatusChange"] | components["schemas"]["HistoryItemChangeIssueHistoryPropertyChange"] | components["schemas"]["HistoryItemChangeIssueHistoryAttachmentChange"] | components["schemas"]["HistoryItemChangeIssueHistoryEpicChange"] | components["schemas"]["HistoryItemChangeIssueHistorySpaceChange"] | components["schemas"]["HistoryItemChangeIssueHistoryAgentRunChange"] | components["schemas"]["HistoryItemChangeIssueHistoryLinkChange"];
-        HistoryItemChangeIssueHistoryAgentRunChange: {
-            /** @enum {string} */
-            $type?: "agentRun";
-            /** Format: int64 */
-            runId: number;
-            oldState: null | components["schemas"]["AgentRunState"];
-            newState: components["schemas"]["AgentRunState"];
-        };
+        HistoryItemChange: components["schemas"]["HistoryItemChangeIssueHistoryContentChange"] | components["schemas"]["HistoryItemChangeIssueHistoryTitleChange"] | components["schemas"]["HistoryItemChangeIssueHistoryAssigneeChange"] | components["schemas"]["HistoryItemChangeIssueHistoryStatusChange"] | components["schemas"]["HistoryItemChangeIssueHistoryPropertyChange"] | components["schemas"]["HistoryItemChangeIssueHistoryAttachmentChange"] | components["schemas"]["HistoryItemChangeIssueHistoryEpicChange"] | components["schemas"]["HistoryItemChangeIssueHistorySpaceChange"] | components["schemas"]["HistoryItemChangeIssueHistoryLinkChange"];
         HistoryItemChangeIssueHistoryAssigneeChange: {
             /** @enum {string} */
             $type?: "assignee";
@@ -4951,11 +4567,6 @@ export interface components {
             hasNext: boolean;
             data: components["schemas"]["IssueListDto"][];
         };
-        IssueAgentRunShortDto: {
-            /** Format: int64 */
-            id: number;
-            state: components["schemas"]["AgentRunState"];
-        };
         IssueAssigneeDetails: {
             isCurrentUser: boolean;
             /** Format: uuid */
@@ -4970,7 +4581,7 @@ export interface components {
             name: string;
         };
         /** @enum {unknown} */
-        IssueCreatedVia: "Web" | "Telegram" | "Mcp" | "Agent" | "Onboarding";
+        IssueCreatedVia: "Web" | "Telegram" | "Mcp" | "Onboarding";
         IssueDetailDto: {
             /** Format: int64 */
             id: number;
@@ -5006,8 +4617,6 @@ export interface components {
             source: null | components["schemas"]["IssueSourceDto"];
             createdVia: components["schemas"]["IssueCreatedVia"];
             createdByApiKeyName: null | string;
-            latestAgentRun: null | components["schemas"]["AgentRunDto"];
-            agentHandOff: components["schemas"]["AgentHandOffDto"];
         };
         /** @enum {unknown} */
         IssueLinkAction: "Added" | "Removed";
@@ -5051,7 +4660,6 @@ export interface components {
             createdVia: components["schemas"]["IssueCreatedVia"];
             createdByApiKeyName: null | string;
             isBlocked: boolean;
-            latestAgentRun: null | components["schemas"]["IssueAgentRunShortDto"];
         };
         /** @enum {unknown} */
         IssueProperty: "Content" | "CreatedAt" | "UpdatedAt" | "Title";
@@ -5204,8 +4812,6 @@ export interface components {
             createdAt: string;
             owner: components["schemas"]["UserDetails"];
             apiKeyName: null | string;
-            authorKind: components["schemas"]["AuthorKind"];
-            agent: null | components["schemas"]["AgentDetails"];
             changes: components["schemas"]["HistoryItemChange"][];
             entityType: components["schemas"]["LogEntityType"];
             action: components["schemas"]["LogAction"];
@@ -5251,20 +4857,6 @@ export interface components {
             name: string;
             color: string;
         };
-        PollAgentSignInRequest: {
-            deviceCode: string;
-        };
-        PollAgentSignInResponse: {
-            outcome: components["schemas"]["AgentSignInPollOutcome"];
-            apiKey?: null | string;
-            /** Format: uuid */
-            apiKeyId?: null | string;
-            /** Format: int64 */
-            organizationId?: null | number;
-            organizationName?: null | string;
-            /** Format: uuid */
-            userId?: null | string;
-        };
         ReorderAttributesRequest: {
             authData?: components["schemas"]["OrganizationAuthData"];
             attributeIds: number[];
@@ -5301,7 +4893,6 @@ export interface components {
             createdVia: components["schemas"]["IssueCreatedVia"];
             createdByApiKeyName: null | string;
             isBlocked: boolean;
-            latestAgentRun: null | components["schemas"]["IssueAgentRunShortDto"];
         };
         SearchIssueStatusDto: {
             category: components["schemas"]["StatusCategory"];
@@ -5324,10 +4915,6 @@ export interface components {
                 [key: string]: components["schemas"]["AttributeFilterValue"];
             };
             sorting?: null | components["schemas"]["IssueSorting"];
-        };
-        SendBackAgentRunRequest: {
-            issueKey: string;
-            comment: string;
         };
         SendFeedbackRequest: {
             type: null | components["schemas"]["FeedbackType"];
@@ -5447,20 +5034,6 @@ export interface components {
             initials: string;
             color: string;
             isCurrentUser: boolean;
-        };
-        StartAgentSignInRequest: {
-            clientName: string;
-            machineName: string;
-            replacesApiKey?: null | string;
-        };
-        StartAgentSignInResponse: {
-            deviceCode: string;
-            userCode: string;
-            verificationPath: string;
-            /** Format: date-time */
-            expiresAt: string;
-            /** Format: int32 */
-            intervalSeconds: number;
         };
         /** @enum {unknown} */
         StatusCategory: "Created" | "InProgress" | "Completed" | "Review";

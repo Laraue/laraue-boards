@@ -10,10 +10,6 @@ test('maps how an issue was created to its source mark', () => {
   assert.isNull(mapIssueSource(undefined, undefined))
   assert.deepEqual(mapIssueSource('Telegram', null), { keyName: null, kind: 'telegram' })
   assert.deepEqual(mapIssueSource('Mcp', 'My laptop'), { keyName: 'My laptop', kind: 'mcp' })
-  assert.deepEqual(mapIssueSource('Agent', 'Claude Code agent (dev-laptop)'), {
-    keyName: 'Claude Code agent (dev-laptop)',
-    kind: 'agent',
-  })
   assert.deepEqual(mapIssueSource('Onboarding', null), { keyName: null, kind: 'onboarding' })
 })
 
