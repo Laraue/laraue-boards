@@ -111,14 +111,10 @@ export const useWorkspaceTours = (
     },
   ]
 
-  const when =
-    (condition: (current: AppLayoutData) => boolean) =>
-    (): boolean =>
-      data.value !== undefined && condition(data.value)
-  const stepsOf =
-    (build: (current: AppLayoutData) => TourStep[]) =>
-    (): TourStep[] =>
-      data.value ? build(data.value) : []
+  const when = (condition: (current: AppLayoutData) => boolean) => (): boolean =>
+    data.value !== undefined && condition(data.value)
+  const stepsOf = (build: (current: AppLayoutData) => TourStep[]) => (): TourStep[] =>
+    data.value ? build(data.value) : []
 
   useTour({
     // The sidebar is a drawer on a phone, so the tours are for wider screens.

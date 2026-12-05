@@ -26,9 +26,7 @@ export const createOrganizationPickerPageDeps = (
     // Asked once the session is in the organization: the board belongs to it.
     const current = await request(client.GET('/api/organizations/current'))
     const board = current.onboardingBoard
-    return board
-      ? { onboardingBoard: { boardId: String(board.id), spaceKey: board.spaceKey } }
-      : {}
+    return board ? { onboardingBoard: { boardId: String(board.id), spaceKey: board.spaceKey } } : {}
   },
 
   // The tour is optional: a failure to load or save its state never reaches the page.

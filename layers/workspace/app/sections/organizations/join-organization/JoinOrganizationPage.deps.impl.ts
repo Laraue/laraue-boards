@@ -3,8 +3,8 @@ import { isApiError, request } from '#infrastructure/api/request'
 import type { SignUpSourceUrls } from '#layers/core/app/analytics/signUpSourceUrls/signUpSourceUrls'
 import { createGoogleSignInButtonDeps } from '#layers/workspace/app/sections/auth/shared/components/GoogleSignInButton/GoogleSignInButton.deps.impl'
 import { createTelegramSignInButtonDeps } from '#layers/workspace/app/sections/auth/shared/components/TelegramSignInButton/TelegramSignInButton.deps.impl'
-import { getOrganizationKey } from '#layers/workspace/app/shared/utils/organizationKey'
 import { loadTelegramMiniAppData } from '#layers/workspace/app/shared/utils/loadTelegramMiniAppData'
+import { getOrganizationKey } from '#layers/workspace/app/shared/utils/organizationKey'
 
 import type { JoinOrganizationPageDeps } from './JoinOrganizationPage.deps'
 

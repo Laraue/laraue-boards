@@ -73,17 +73,17 @@ import BaseField from '#layers/core/app/ui/components/BaseField.vue'
 import BaseFieldGroup from '#layers/core/app/ui/components/BaseFieldGroup.vue'
 import BaseInput from '#layers/core/app/ui/components/BaseInput.vue'
 import type { CreateSpacePageDeps } from '#layers/workspace/app/sections/spaces/create-space/CreateSpacePage.deps'
-import {
-  SPACE_KEY_LENGTH,
-  SPACE_KEY_PATTERN,
-  suggestSpaceKey,
-} from '#layers/workspace/app/shared/utils/spaceKey'
 import AppColorPicker from '#layers/workspace/app/shared/components/AppColorPicker.vue'
 import AppPage from '#layers/workspace/app/shared/components/AppPage.vue'
 import PageHeader from '#layers/workspace/app/shared/components/PageHeader/PageHeader.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 import { SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import {
+  SPACE_KEY_LENGTH,
+  SPACE_KEY_PATTERN,
+  suggestSpaceKey,
+} from '#layers/workspace/app/shared/utils/spaceKey'
 
 const props = defineProps<{
   deps: CreateSpacePageDeps

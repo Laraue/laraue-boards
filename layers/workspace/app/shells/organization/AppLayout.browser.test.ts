@@ -35,7 +35,11 @@ const createTourDeps = () => ({
 })
 
 const createTours = (unseen: Array<keyof AppLayoutDeps['tours']> = []) => {
-  const tours = { admin: createTourDeps(), basics: createTourDeps(), createSpaces: createTourDeps() }
+  const tours = {
+    admin: createTourDeps(),
+    basics: createTourDeps(),
+    createSpaces: createTourDeps(),
+  }
   unseen.forEach((name) => tours[name].loadStatus.mockResolvedValue(undefined))
   return tours
 }
@@ -240,7 +244,9 @@ it('describes only the admin sections the user can reach', async () => {
 
   await expect.element(page.getByText('Organization admin')).toBeInTheDocument()
   await expect
-    .element(page.getByText('Invite people and choose which spaces each of them sees', { exact: false }))
+    .element(
+      page.getByText('Invite people and choose which spaces each of them sees', { exact: false }),
+    )
     .toBeInTheDocument()
   await expect
     .element(page.getByText('Rename the organization', { exact: false }))

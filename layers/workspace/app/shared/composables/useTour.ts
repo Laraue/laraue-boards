@@ -127,11 +127,9 @@ export const useTour = ({ ready, tours }: { ready: () => boolean; tours: Tour[] 
 
   // Checked again whenever a tour becomes due: a member given a space, or admin rights, gets its
   // tour without reloading.
-  watch(
-    [ready, mounted, () => tours.map((tour) => tour.due()).join()],
-    startDueTours,
-    { immediate: true },
-  )
+  watch([ready, mounted, () => tours.map((tour) => tour.due()).join()], startDueTours, {
+    immediate: true,
+  })
 
   onScopeDispose(() => {
     disposed = true

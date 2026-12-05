@@ -54,7 +54,11 @@ const checkAgain = async (): Promise<void> => {
 const waitingForAccess = computed(() => {
   const current = layout.value
   return current && current.spaces.length === 0 && !current.organization.canCreateSpaces
-    ? { checking: state.checking, onCheckAgain: checkAgain, organizationName: current.organization.name }
+    ? {
+        checking: state.checking,
+        onCheckAgain: checkAgain,
+        organizationName: current.organization.name,
+      }
     : undefined
 })
 </script>

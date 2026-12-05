@@ -90,6 +90,7 @@ import type { LocationQuery, LocationQueryRaw } from 'vue-router'
 
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseButton from '#layers/core/app/ui/components/BaseButton.vue'
+import WaitingForAccess from '#layers/workspace/app/sections/issues/issues/components/WaitingForAccess.vue'
 import type { IssuesPageDeps } from '#layers/workspace/app/sections/issues/issues/IssuesPage.deps'
 import {
   activeStatusCategories,
@@ -107,7 +108,6 @@ import {
   readIssueSpaceQuery,
   withIssueAttributeFilters,
 } from '#layers/workspace/app/shared/components/IssueFilters/IssueFilters.utils'
-import WaitingForAccess from '#layers/workspace/app/sections/issues/issues/components/WaitingForAccess.vue'
 import IssueFilters from '#layers/workspace/app/shared/components/IssueFilters/IssueFilters.vue'
 import IssueList from '#layers/workspace/app/shared/components/IssueList/IssueList.vue'
 import PageHeader from '#layers/workspace/app/shared/components/PageHeader/PageHeader.vue'
