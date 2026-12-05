@@ -1,4 +1,4 @@
-<!-- How an issue was created (the web app, Telegram, MCP, an agent), as a small icon. A native title, not a tooltip
+<!-- How an issue was created (the web app, Telegram, MCP, an agent, a hint from sign-up), as a small icon. A native title, not a tooltip
      component: board cards and list rows render too many of them. -->
 <template>
   <span
@@ -13,7 +13,13 @@
 </template>
 
 <script setup lang="ts">
-import { IconBrandTelegram, IconBrowser, IconPlugConnected, IconRobot } from '@tabler/icons-vue'
+import {
+  IconBrandTelegram,
+  IconBrowser,
+  IconBulb,
+  IconPlugConnected,
+  IconRobot,
+} from '@tabler/icons-vue'
 import { computed } from 'vue'
 
 import { useI18n } from '#layers/core/app/i18n/useI18n'
@@ -30,6 +36,7 @@ const { t } = useI18n({
     agentWithKey: 'Created by agent · {key}',
     mcp: 'Created via MCP',
     mcpWithKey: 'Created via MCP · {key}',
+    onboarding: 'Hint from Boards',
     telegram: 'Created from Telegram',
     web: 'Created in the web app',
   },
@@ -38,6 +45,7 @@ const { t } = useI18n({
     agentWithKey: 'Создана агентом · {key}',
     mcp: 'Создана через MCP',
     mcpWithKey: 'Создана через MCP · {key}',
+    onboarding: 'Подсказка от Boards',
     telegram: 'Создана из Telegram',
     web: 'Создана в веб-приложении',
   },
@@ -46,13 +54,14 @@ const { t } = useI18n({
 const ICONS = {
   agent: IconRobot,
   mcp: IconPlugConnected,
+  onboarding: IconBulb,
   telegram: IconBrandTelegram,
   web: IconBrowser,
 } as const satisfies Record<IssueSource['kind'], unknown>
 
 const label = computed(() => {
   const { keyName, kind } = props.source
-  if (kind === 'telegram' || kind === 'web') {
+  if (kind === 'onboarding' || kind === 'telegram' || kind === 'web') {
     return t(kind)
   }
 

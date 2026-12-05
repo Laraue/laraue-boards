@@ -3,7 +3,7 @@
     <template #header>
       <PageHeader
         :icon="SpaceIcon"
-        :icon-color="form.color"
+        :icon-color="state.color"
         :title="t('createSpace')" />
     </template>
     <section class="create-space-page">
@@ -16,24 +16,30 @@
             :label="t('name')">
             <BaseInput
               id="create-space-name"
-              v-model="form.name"
+              v-model="state.name"
               :disabled="pending"
               required />
           </BaseField>
           <BaseField
             id="create-space-key"
+            :hint="t('keyHint')"
             :label="t('key')">
             <BaseInput
               id="create-space-key"
-              v-model="form.key"
+              autocapitalize="characters"
               :disabled="pending"
-              required />
+              :maxlength="SPACE_KEY_LENGTH"
+              :model-value="state.key"
+              :pattern="SPACE_KEY_PATTERN"
+              required
+              :title="t('keyHint')"
+              @update:model-value="editKey" />
           </BaseField>
           <BaseField
             v-slot="{ labelId }"
             :label="t('color')">
             <AppColorPicker
-              v-model="form.color"
+              v-model="state.color"
               :aria-labelledby="labelId"
               :disabled="pending" />
           </BaseField>
@@ -59,7 +65,7 @@
 
 <script setup lang="ts">
 import { IconPlus } from '@tabler/icons-vue'
-import { reactive } from 'vue'
+import { reactive, watch } from 'vue'
 
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseButton from '#layers/core/app/ui/components/BaseButton.vue'
@@ -73,6 +79,11 @@ import PageHeader from '#layers/workspace/app/shared/components/PageHeader/PageH
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 import { SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import {
+  SPACE_KEY_LENGTH,
+  SPACE_KEY_PATTERN,
+  suggestSpaceKey,
+} from '#layers/workspace/app/shared/utils/spaceKey'
 
 const props = defineProps<{
   deps: CreateSpacePageDeps
@@ -84,26 +95,45 @@ const { t } = useI18n({
     color: 'Color',
     createSpace: 'Create space',
     key: 'Key',
+    keyHint: 'Three Latin letters that start each issue number, like TSK-12.',
     name: 'Name',
   },
   ru: {
     color: 'Цвет',
     createSpace: 'Создать пространство',
     key: 'Ключ',
+    keyHint: 'Три латинские буквы, с которых начинается номер задачи, например TSK-12.',
     name: 'Название',
   },
 })
 
-const form = reactive({
+const state = reactive({
   color: DEFAULT_COLOR,
   key: '',
+  // The key follows the name until the user types one of their own.
+  keyEdited: false,
   name: '',
 })
+
+watch(
+  () => state.name,
+  (name) => {
+    if (!state.keyEdited) {
+      state.key = suggestSpaceKey(name)
+    }
+  },
+)
+
+const editKey = (key: string): void => {
+  state.key = key.toUpperCase()
+  // Cleared, it follows the name again.
+  state.keyEdited = key !== ''
+}
 
 const { execute: create, message, pending } = useApiAction(props.deps.create)
 
 const submit = async (): Promise<void> => {
-  const created = await create({ color: form.color, key: form.key.trim(), name: form.name })
+  const created = await create({ color: state.color, key: state.key.trim(), name: state.name })
   if (created) {
     await props.onCreated(created.value)
   }

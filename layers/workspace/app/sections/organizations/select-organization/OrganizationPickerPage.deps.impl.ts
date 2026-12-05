@@ -23,6 +23,10 @@ export const createOrganizationPickerPageDeps = (
         parseAs: 'text',
       }),
     )
+    // Asked once the session is in the organization: the board belongs to it.
+    const current = await request(client.GET('/api/organizations/current'))
+    const board = current.onboardingBoard
+    return board ? { onboardingBoard: { boardId: String(board.id), spaceKey: board.spaceKey } } : {}
   },
 
   // The tour is optional: a failure to load or save its state never reaches the page.
@@ -51,7 +55,6 @@ export const createOrganizationPickerPageDeps = (
     return organizations.map((organization) => ({
       canLeave: organization.canLeave,
       color: organization.color ?? DEFAULT_COLOR,
-      description: organization.isPersonal ? 'Personal organization' : 'Team organization',
       id: String(organization.id),
       initial: organization.name[0] ?? '?',
       isPersonal: organization.isPersonal,

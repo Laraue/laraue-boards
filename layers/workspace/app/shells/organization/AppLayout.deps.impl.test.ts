@@ -45,12 +45,9 @@ test('loads the requested organization layout', async () => {
     data: {
       attributes: [],
       organization: {
+        // In the admin page's order, without data movement, which the user has no right to.
+        adminSections: ['general', 'permissions', 'attributes', 'transactions'],
         canCreateSpaces: true,
-        canManage: true,
-        canManageAttributes: true,
-        canMassMove: false,
-        canUpdate: true,
-        canViewBilling: true,
         color: '#123',
         id: '1',
         initial: 'A',
@@ -141,47 +138,19 @@ test('selects the organization from the url when only the organization cookie is
   assert.include(paths(), '/api/organizations/login')
 })
 
-test('passes the setup window to the owner with the color of the space to name', async () => {
-  const { client } = createTestApiClient((_request, path) => {
-    switch (path) {
-      case '/api/organizations/current':
-        return {
-          canCreateSpaces: true,
-          canManage: true,
-          canManageAttributes: true,
-          canMassMove: false,
-          canViewBilling: true,
-          color: '#123',
-          id: 1,
-          memberProfile: { color: '#456', displayName: 'Ada Lovelace', initials: 'AL' },
-          name: 'Acme',
-          setup: { space: { issueCount: 3, key: 'DEF', name: 'Default Space' } },
-        }
-      case '/api/organizations':
-        return [
-          {
-            canUpdate: true,
-            id: 1,
-            isPersonal: false,
-            name: 'Acme',
-            slug: 'acme',
-            slugPostfix: 'AB12',
-          },
-        ]
-      case '/api/spaces':
-        return [{ color: '#789', key: 'DEF', name: 'Default Space' }]
-      case '/api/organizations/attributes':
-        return []
-      case '/api/billing/tariff':
-        return { name: 'Free' }
-      default:
-        return new Response(null, { status: 404 })
-    }
-  })
+test('counts the workspace tour from before the split as seen for each new tour', async () => {
+  const { client } = createTestApiClient((_request, path) =>
+    path === '/api/user/onboarding/AppLayoutV1' ? { status: 'Completed' } : { status: null },
+  )
 
-  const result = await createAppLayoutDeps(client).view({ organizationKey: 'acme-AB12' })
+  const tours = createAppLayoutDeps(client).tours
 
-  assert.deepEqual(result.status === 'success' ? result.data.setup : undefined, {
-    space: { color: '#789', issueCount: 3, key: 'DEF', name: 'Default Space' },
-  })
+  assert.equal(await tours.basics.loadStatus(), 'completed')
+  assert.equal(await tours.admin.loadStatus(), 'completed')
+})
+
+test('shows a new tour to a user who never saw the old one', async () => {
+  const { client } = createTestApiClient(() => ({ status: null }))
+
+  assert.isUndefined(await createAppLayoutDeps(client).tours.createSpaces.loadStatus())
 })

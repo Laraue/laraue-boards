@@ -41,7 +41,6 @@ export const useOrganizationTour = (
 
   useTour({
     ready: () => organizations.value !== undefined,
-    state: deps,
-    steps: () => steps,
+    tours: [{ due: () => true, state: deps, steps: () => steps }],
   })
 }

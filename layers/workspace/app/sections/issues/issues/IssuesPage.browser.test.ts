@@ -67,6 +67,7 @@ const mount = async (
   deps: IssuesPageDeps,
   onUpdateQuery: (query: LocationQueryRaw) => void = vi.fn<(query: LocationQueryRaw) => void>(),
   routeQuery: LocationQuery = {},
+  waitingForAccess?: { checking: boolean; onCheckAgain: () => void; organizationName: string },
 ) => {
   currentWrapper = await mountSuspended(IssuesPage, {
     attachTo: document.body,
@@ -76,6 +77,7 @@ const mount = async (
       organizationKey: 'acme-ab12',
       organizationRoutes: createOrganizationRoutes('acme-ab12'),
       routeQuery,
+      waitingForAccess,
     },
     route: '/organizations/acme-ab12/issues',
   })
@@ -97,6 +99,37 @@ it('loads the issues for the current route query', async () => {
   })
 
   await expect.element(page.getByText('First issue')).toBeInTheDocument()
+})
+
+it('tells a member who joined to wait for access instead of listing nothing', async () => {
+  const onCheckAgain = vi.fn<() => void>()
+
+  await mount(
+    createDeps(),
+    undefined,
+    {},
+    { checking: false, onCheckAgain, organizationName: 'Acme' },
+  )
+
+  await expect
+    .element(page.getByRole('heading', { name: 'You’ve joined Acme' }))
+    .toBeInTheDocument()
+  // Says what's going on and what to do about it.
+  await expect
+    .element(
+      page.getByText('You don’t have access to any of its spaces yet. Ask an admin of Acme', {
+        exact: false,
+      }),
+    )
+    .toBeInTheDocument()
+  await expect
+    .element(page.getByRole('link', { name: 'Go to my personal organization' }))
+    .toHaveAttribute('href', '/organizations')
+  await expect.element(page.getByText('First issue')).not.toBeInTheDocument()
+  await expect.element(page.getByRole('link', { name: 'Create issue' })).not.toBeInTheDocument()
+
+  await page.getByRole('button', { name: 'Check again' }).click()
+  expect(onCheckAgain).toHaveBeenCalledOnce()
 })
 
 it('links to the issue creation page only when a space exists', async () => {

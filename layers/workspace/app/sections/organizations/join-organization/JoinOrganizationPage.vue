@@ -66,7 +66,7 @@ const props = defineProps<{
   code: string
   deps: JoinOrganizationPageDeps
   googleClientId: string
-  onJoined: () => Promise<void> | void
+  onJoined: (organizationKey: string) => Promise<void> | void
   telegramBotId: string
 }>()
 
@@ -140,9 +140,9 @@ const showLogin = async (): Promise<void> => {
 
 const accept = async (): Promise<void> => {
   const outcome = await join({ code: props.code })
-  if (outcome?.value === 'joined') {
-    await props.onJoined()
-  } else if (outcome?.value === 'sign-in-required') {
+  if (outcome?.value.status === 'joined') {
+    await props.onJoined(outcome.value.organizationKey)
+  } else if (outcome?.value.status === 'sign-in-required') {
     await showLogin()
   }
 }

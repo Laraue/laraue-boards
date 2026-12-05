@@ -1,11 +1,12 @@
 <template>
+  <!-- While the only organization opens by itself, the list isn't shown. -->
   <QueryState
-    :data="data"
+    :data="state.opening ? undefined : data"
     :error-title="t('loadError')"
     :loading-text="t('loading')"
     :message="message"
     :on-retry="refresh"
-    :pending="pending">
+    :pending="pending || state.opening">
     <template #default="{ data: organizations }">
       <section class="org-picker">
         <div class="picker-card">
@@ -20,7 +21,7 @@
               :key="organization.id"
               class="org-row"
               :data-tour="organization.isPersonal ? 'personal-organization' : undefined"
-              :description="organization.description">
+              :description="organization.isPersonal ? t('personal') : t('team')">
               <template #leading>
                 <BaseAvatar
                   :color="organization.color"
@@ -72,6 +73,7 @@
 
 <script setup lang="ts">
 import { IconChevronRight, IconLogout, IconPlus } from '@tabler/icons-vue'
+import { computed, reactive, watch } from 'vue'
 
 import { useHead } from '#app'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
@@ -83,7 +85,10 @@ import BaseList from '#layers/core/app/ui/components/BaseList.vue'
 import BaseListRow from '#layers/core/app/ui/components/BaseListRow.vue'
 import BaseSectionHeader from '#layers/core/app/ui/components/BaseSectionHeader.vue'
 import { useConfirm } from '#layers/core/app/ui/composables/useConfirm'
-import type { OrganizationPickerPageDeps } from '#layers/workspace/app/sections/organizations/select-organization/OrganizationPickerPage.deps'
+import type {
+  OrganizationEntry,
+  OrganizationPickerPageDeps,
+} from '#layers/workspace/app/sections/organizations/select-organization/OrganizationPickerPage.deps'
 import { useOrganizationTour } from '#layers/workspace/app/sections/organizations/select-organization/useOrganizationTour'
 import QueryState from '#layers/workspace/app/shared/components/QueryState.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
@@ -91,8 +96,13 @@ import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuer
 
 const props = defineProps<{
   deps: OrganizationPickerPageDeps
-  onSelected: (organizationKey: string) => Promise<void> | void
+  onSelected: (organizationKey: string, entry: OrganizationEntry) => Promise<void> | void
+  // Right after sign-in a user with one organization goes straight into it (BRD-398). Opened
+  // from the switcher, the picker always shows, so the user can create another organization.
+  openSingle?: boolean
 }>()
+
+const state = reactive({ opening: props.openSingle === true })
 
 const confirm = useConfirm()
 const { t } = useI18n({
@@ -107,7 +117,9 @@ const { t } = useI18n({
     loadError: 'Could not load organizations',
     loading: 'Loading organizations…',
     organizations: 'Organizations',
+    personal: 'Personal organization',
     selectWhere: 'Select where you want to work today.',
+    team: 'Team organization',
   },
   ru: {
     chooseOrganization: 'Выберите организацию',
@@ -120,7 +132,9 @@ const { t } = useI18n({
     loadError: 'Не удалось загрузить организации',
     loading: 'Загрузка организаций…',
     organizations: 'Организации',
+    personal: 'Личная организация',
     selectWhere: 'Выберите, где вы хотите работать сегодня.',
+    team: 'Командная организация',
   },
 })
 
@@ -130,7 +144,11 @@ const { data, message, pending, refresh } = await useApiQuery('organization-pick
   props.deps.view({ signal }),
 )
 
-useOrganizationTour(data, props.deps.tour)
+// Not while the only organization is opening by itself: the list isn't shown then.
+useOrganizationTour(
+  computed(() => (state.opening ? undefined : data.value)),
+  props.deps.tour,
+)
 
 const {
   execute: selectOrganization,
@@ -147,9 +165,27 @@ const {
 const select = async (organizationId: string, organizationKey: string): Promise<void> => {
   const selected = await selectOrganization({ organizationId })
   if (selected) {
-    await props.onSelected(organizationKey)
+    await props.onSelected(organizationKey, selected.value)
   }
 }
+
+// The session cookie is set by the browser, so the organization opens on the client.
+watch(
+  data,
+  async (organizations) => {
+    if (!import.meta.client || !state.opening || organizations === undefined) {
+      return
+    }
+
+    const [only, ...others] = organizations
+    if (only && others.length === 0) {
+      await select(only.id, only.key)
+    }
+    // Still here: several organizations, none, or the selection failed and its message shows.
+    state.opening = false
+  },
+  { immediate: true },
+)
 
 const leave = async (id: string, name: string): Promise<void> => {
   if (

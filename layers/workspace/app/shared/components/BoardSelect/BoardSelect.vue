@@ -44,12 +44,16 @@ const props = withDefaults(
     excludedValue?: string
     initialOption?: BoardSelectOption
     placeholder?: string
+    // Loads as soon as there is a space and picks its only board, so a form with one choice needs
+    // no click.
+    selectOnly?: boolean
     spaceKey: string
   }>(),
   {
     disabled: false,
     excludedValue: undefined,
     initialOption: undefined,
+    selectOnly: false,
   },
 )
 
@@ -77,7 +81,7 @@ const isBacklog = defineModel<boolean>('isBacklog', { default: false })
 const { clear, data, execute, message, pending, status } = await useApiQuery(
   `board-select:${useId()}`,
   (signal) => props.deps.loadBoards({ signal, spaceKey: props.spaceKey }),
-  { immediate: false },
+  { immediate: props.selectOnly && Boolean(props.spaceKey) },
 )
 
 const loaded = computed(() => status.value !== 'idle' && !pending.value)
@@ -120,10 +124,24 @@ const load = () => {
 }
 
 watch(
+  [visibleOptions, model],
+  ([options, value]) => {
+    const [only, ...others] = options
+    if (props.selectOnly && !value && only && others.length === 0) {
+      select(only.value)
+    }
+  },
+  { immediate: true },
+)
+
+watch(
   () => props.spaceKey,
   () => {
     clear()
     model.value = ''
+    if (props.selectOnly && props.spaceKey) {
+      void execute()
+    }
   },
 )
 </script>

@@ -12,6 +12,16 @@ export type TourStep = {
 
 export type TourStatus = 'completed' | 'dismissed'
 
+/**
+ * One tour of a user's set (BRD-398): shown the first time it is `due` for them, wherever that is, and
+ * never again once finished or closed.
+ */
+export type Tour = {
+  due: () => boolean
+  state: TourStateDeps
+  steps: () => TourStep[]
+}
+
 export type TourStateDeps = {
   loadStatus: () => Promise<TourStatus | undefined>
   saveStatus: (status: TourStatus) => Promise<void>
@@ -25,15 +35,7 @@ const renderCloseIcon = (popover: { closeButton: HTMLElement }): void => {
     '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2 8 8M8 2 2 8"/></svg>'
 }
 
-export const useTour = ({
-  ready,
-  state,
-  steps,
-}: {
-  ready: () => boolean
-  state: TourStateDeps
-  steps: () => TourStep[]
-}): void => {
+export const useTour = ({ ready, tours }: { ready: () => boolean; tours: Tour[] }): void => {
   const { t } = useI18n({
     en: {
       back: 'Back',
@@ -50,10 +52,12 @@ export const useTour = ({
   })
   let activeTour: ReturnType<typeof driver> | undefined
   let disposed = false
-  let started = false
+  let running = false
+  // Tours already seen, or shown on this page: never asked about again.
+  const settled = new Set<Tour>()
   const mounted = ref(false)
 
-  const startTour = (): Promise<TourStatus | undefined> =>
+  const startTour = (steps: TourStep[]): Promise<TourStatus | undefined> =>
     new Promise((resolve) => {
       activeTour = driver({
         animate: animate(),
@@ -76,7 +80,7 @@ export const useTour = ({
         smoothScroll: animate(),
         stagePadding: 8,
         stageRadius: 12,
-        steps: steps().map(({ description, placement, target, title }) => ({
+        steps: steps.map(({ description, placement, target, title }) => ({
           element: target,
           popover: { description, side: placement, title },
         })),
@@ -84,17 +88,25 @@ export const useTour = ({
       activeTour.drive()
     })
 
-  onMounted(() => (mounted.value = true))
+  // The tours due now and not seen yet run as one sequence; each saves its own state.
+  const startDueTours = async (): Promise<void> => {
+    if (!import.meta.client || !mounted.value || !ready() || running || disposed) {
+      return
+    }
+    const due = tours.filter((tour) => !settled.has(tour) && tour.due())
+    if (due.length === 0) {
+      return
+    }
 
-  watch(
-    [ready, mounted],
-    async ([isReady, isMounted]) => {
-      if (!import.meta.client || !isMounted || !isReady || started) {
+    running = true
+    try {
+      const statuses = await Promise.all(due.map((tour) => tour.state.loadStatus()))
+      if (disposed) {
         return
       }
-
-      started = true
-      if ((await state.loadStatus()) || disposed) {
+      due.forEach((tour) => settled.add(tour))
+      const unseen = due.filter((_, index) => !statuses[index])
+      if (unseen.length === 0) {
         return
       }
 
@@ -102,14 +114,22 @@ export const useTour = ({
       if (disposed) {
         return
       }
-
-      const status = await startTour()
+      const status = await startTour(unseen.flatMap((tour) => tour.steps()))
       if (status) {
-        await state.saveStatus(status)
+        await Promise.all(unseen.map((tour) => tour.state.saveStatus(status)))
       }
-    },
-    { immediate: true },
-  )
+    } finally {
+      running = false
+    }
+  }
+
+  onMounted(() => (mounted.value = true))
+
+  // Checked again whenever a tour becomes due: a member given a space, or admin rights, gets its
+  // tour without reloading.
+  watch([ready, mounted, () => tours.map((tour) => tour.due()).join()], startDueTours, {
+    immediate: true,
+  })
 
   onScopeDispose(() => {
     disposed = true

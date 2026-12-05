@@ -18,6 +18,8 @@ export const mapIssueSource = (
       return { keyName: keyName ?? null, kind: 'mcp' }
     case 'Agent':
       return { keyName: keyName ?? null, kind: 'agent' }
+    case 'Onboarding':
+      return { keyName: null, kind: 'onboarding' }
     default:
       return assertNever(createdVia)
   }

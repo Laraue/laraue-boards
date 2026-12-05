@@ -23,6 +23,10 @@ const deps = createLoginPageDeps(client, readSignUpSourceUrls)
 const onLoggedIn = async (): Promise<void> => {
   const { redirect } = route.query
 
-  await navigateTo(typeof redirect === 'string' ? redirect : '/organizations')
+  await navigateTo(
+    typeof redirect === 'string'
+      ? redirect
+      : { path: '/organizations', query: { 'signed-in': 'true' } },
+  )
 }
 </script>

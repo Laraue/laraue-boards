@@ -3,7 +3,6 @@ import type { TourStateDeps } from '#layers/workspace/app/shared/composables/use
 export type OrganizationPickerItem = {
   canLeave: boolean
   color: string
-  description: string
   id: string
   initial: string
   isPersonal: boolean
@@ -11,9 +10,15 @@ export type OrganizationPickerItem = {
   name: string
 }
 
+/** Where entering an organization lands: its "Getting started" board while the user has one there
+ * (BRD-398), otherwise its issues. */
+export type OrganizationEntry = {
+  onboardingBoard?: { boardId: string; spaceKey: string }
+}
+
 export type OrganizationPickerPageDeps = {
   leave: (input: { id: string }) => Promise<void>
-  select: (input: { organizationId: string }) => Promise<void>
+  select: (input: { organizationId: string }) => Promise<OrganizationEntry>
   tour: TourStateDeps
   view: (input: { signal?: AbortSignal }) => Promise<OrganizationPickerItem[]>
 }

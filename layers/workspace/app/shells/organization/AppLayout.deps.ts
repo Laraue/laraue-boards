@@ -1,25 +1,25 @@
 import type { IssueAttributeField } from '#layers/workspace/app/shared/components/IssueAttributeFields/IssueAttributeFields.types'
 import type { TourStateDeps } from '#layers/workspace/app/shared/composables/useTour'
 import type { FeedbackDialogDeps } from '#layers/workspace/app/shells/organization/components/FeedbackDialog/FeedbackDialog.deps'
-import type { OrganizationSetupDeps } from '#layers/workspace/app/shells/organization/components/OrganizationSetup/OrganizationSetup.deps'
+
+/** A section of the organization's admin page, each behind its own right. */
+export type AdminSection =
+  | 'attributes'
+  | 'dataMovement'
+  | 'general'
+  | 'permissions'
+  | 'transactions'
 
 export type AppLayoutData = {
   organization: {
+    /** The admin sections this user can open, in the admin page's order. The sidebar's Admin link,
+     * its tour and the admin page's tabs all follow it; empty, there is no Admin. */
+    adminSections: AdminSection[]
     canCreateSpaces: boolean
-    canManage: boolean
-    canManageAttributes: boolean
-    canMassMove: boolean
-    canUpdate: boolean
-    canViewBilling: boolean
     color: string
     id: string
     initial: string
     name: string
-  }
-  // The setup window to show the owner until the organization is set up (BRD-293).
-  setup?: {
-    // The space sign-up created, to name; absent when the organization has no space.
-    space?: { color: string; issueCount: number; key: string; name: string }
   }
   // The organization's issue attributes, for the pages that filter or fill them in.
   attributes: IssueAttributeField[]
@@ -59,10 +59,16 @@ export type ViewAppLayout = (input: {
   signal?: AbortSignal
 }) => Promise<AppLayoutResult>
 
+/** The user's workspace tours, each saved on its own (BRD-398, useWorkspaceTours). */
+export type WorkspaceTourStates = {
+  admin: TourStateDeps
+  basics: TourStateDeps
+  createSpaces: TourStateDeps
+}
+
 export type AppLayoutDeps = {
   feedback: FeedbackDialogDeps
   logout: () => Promise<void>
-  setup: OrganizationSetupDeps
-  tour: TourStateDeps
+  tours: WorkspaceTourStates
   view: ViewAppLayout
 }

@@ -47,7 +47,7 @@
         <p
           v-if="viewModel.spaces.length === 0"
           class="nav-hint">
-          {{ t('spaceHint') }}
+          {{ viewModel.organization.canCreateSpaces ? t('spaceHint') : t('spaceHintNoAccess') }}
         </p>
         <div
           v-for="space in viewModel.spaces"
@@ -62,6 +62,7 @@
         </div>
         <NuxtLink
           v-if="viewModel.organization.canCreateSpaces"
+          data-tour="create-space"
           exact-active-class="active"
           :to="organizationRoutes.newSpace()">
           <IconPlus />
@@ -76,13 +77,12 @@
             <IconSettings />
             {{ t('admin') }}
           </NuxtLink>
-          <NuxtLink
-            :class="{ active: within('organizations-organizationKey-retro') }"
-            :to="organizationRoutes.retros()">
-            <RetroIcon />
-            {{ t('retro') }}
-            <BaseBadge variant="outline">{{ t('alpha') }}</BaseBadge>
-          </NuxtLink>
+          <button
+            type="button"
+            @click="openFeedback">
+            <IconMessageReport />
+            {{ t('feedback') }}
+          </button>
           <a
             :aria-label="t('documentationNewTab')"
             class="sidebar-documentation"
@@ -91,13 +91,11 @@
             target="_blank">
             <IconBook />
             {{ t('documentation') }}
+            <!-- Opens the public docs in a new tab, unlike every other item here. -->
+            <IconExternalLink
+              aria-hidden="true"
+              class="external-mark" />
           </a>
-          <button
-            type="button"
-            @click="openFeedback">
-            <IconMessageReport />
-            {{ t('feedback') }}
-          </button>
         </div>
       </nav>
       <div class="sidebar-footer">
@@ -191,6 +189,7 @@
 <script setup lang="ts">
 import {
   IconBook,
+  IconExternalLink,
   IconBuilding,
   IconClipboardList,
   IconHistory,
@@ -205,6 +204,7 @@ import {
   IconUserCircle,
 } from '@tabler/icons-vue'
 import { Transition, computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
+import type { RouteLocationRaw } from 'vue-router'
 
 import { useRoute } from '#app'
 import { NuxtLink } from '#components'
@@ -213,17 +213,19 @@ import BrandLogo from '#layers/core/app/branding/BrandLogo.vue'
 import { useAvailableLocales, useI18n } from '#layers/core/app/i18n/useI18n'
 import { useAppPreferences } from '#layers/core/app/preferences/useAppPreferences'
 import BaseAvatar from '#layers/core/app/ui/components/BaseAvatar.vue'
-import BaseBadge from '#layers/core/app/ui/components/BaseBadge.vue'
 import BaseMenu from '#layers/core/app/ui/components/BaseMenu.vue'
 import BaseMenuItem from '#layers/core/app/ui/components/BaseMenuItem.vue'
 import BaseMenuSeparator from '#layers/core/app/ui/components/BaseMenuSeparator.vue'
 import { useSidebarOpen } from '#layers/workspace/app/shared/composables/useSidebarOpen'
-import { RetroIcon, SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import { SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
 import type {
   OrganizationRouteName,
   OrganizationRoutes,
 } from '#layers/workspace/app/shared/utils/organizationRoutes'
-import type { AppLayoutData } from '#layers/workspace/app/shells/organization/AppLayout.deps'
+import type {
+  AdminSection,
+  AppLayoutData,
+} from '#layers/workspace/app/shells/organization/AppLayout.deps'
 import type { FeedbackDialogDeps } from '#layers/workspace/app/shells/organization/components/FeedbackDialog/FeedbackDialog.deps'
 import FeedbackDialog from '#layers/workspace/app/shells/organization/components/FeedbackDialog/FeedbackDialog.vue'
 
@@ -251,7 +253,6 @@ const { locale, t } = useI18n({
   en: {
     admin: 'Admin',
     allIssues: 'All issues',
-    alpha: 'alpha',
     closeMenu: 'Close menu',
     createSpace: 'Create space',
     currentOrganization: 'Current organization',
@@ -264,8 +265,8 @@ const { locale, t } = useI18n({
     logOut: 'Log out',
     mainNavigation: 'Main navigation',
     organizationProfile: 'Organization profile',
-    retro: 'Retro',
     spaceHint: 'A space groups the boards and issues of one project. Create one to start.',
+    spaceHintNoAccess: 'No spaces you can see yet. The organization’s admins give access.',
     spaces: 'Spaces',
     switchOrganization: 'Switch organization',
     tariffUnavailable: 'Tariff unavailable',
@@ -275,7 +276,6 @@ const { locale, t } = useI18n({
   ru: {
     admin: 'Админка',
     allIssues: 'Все задачи',
-    alpha: 'альфа',
     closeMenu: 'Закрыть меню',
     createSpace: 'Создать пространство',
     currentOrganization: 'Текущая организация',
@@ -288,8 +288,8 @@ const { locale, t } = useI18n({
     logOut: 'Выйти',
     mainNavigation: 'Главная навигация',
     organizationProfile: 'Профиль в организации',
-    retro: 'Ретро',
     spaceHint: 'В пространстве собраны доски и задачи проекта. Создайте его, чтобы начать.',
+    spaceHintNoAccess: 'Видимых вам пространств пока нет. Доступ дают администраторы организации.',
     spaces: 'Пространства',
     switchOrganization: 'Сменить организацию',
     tariffUnavailable: 'Тариф недоступен',
@@ -300,24 +300,17 @@ const { locale, t } = useI18n({
 const active = (name: OrganizationRouteName) => route.name === name
 const within = (name: OrganizationRouteName) =>
   typeof route.name === 'string' && route.name.startsWith(name)
+const adminSectionRoutes: Record<AdminSection, () => RouteLocationRaw> = {
+  attributes: () => props.organizationRoutes.attributes(),
+  dataMovement: () => props.organizationRoutes.dataMovement(),
+  general: () => props.organizationRoutes.admin(),
+  permissions: () => props.organizationRoutes.permissions(),
+  transactions: () => props.organizationRoutes.adminTransactions(),
+}
+// Admin opens the first section this user can open.
 const adminHome = computed(() => {
-  const organization = props.viewModel.organization
-  if (organization.canUpdate) {
-    return props.organizationRoutes.admin()
-  }
-  if (organization.canManage) {
-    return props.organizationRoutes.permissions()
-  }
-  if (organization.canManageAttributes) {
-    return props.organizationRoutes.attributes()
-  }
-  if (organization.canMassMove) {
-    return props.organizationRoutes.dataMovement()
-  }
-  if (organization.canViewBilling) {
-    return props.organizationRoutes.adminTransactions()
-  }
-  return undefined
+  const [first] = props.viewModel.organization.adminSections
+  return first && adminSectionRoutes[first]()
 })
 // On a phone the sidebar fills the screen's side, so the account menu opens above its button.
 const narrow = ref(false)
@@ -402,6 +395,12 @@ aside > nav a.active,
 aside > nav button.active {
   background: var(--color-accent-soft);
   color: var(--color-accent);
+}
+
+.external-mark {
+  height: 14px;
+  margin-left: auto;
+  width: 14px;
 }
 
 .nav-hint {
@@ -490,7 +489,7 @@ main :deep(.page-load-state) {
   background: var(--color-soft);
 }
 
-/* Retro, the docs and feedback live together at the bottom, away from the settings block. */
+/* The docs and feedback live together at the bottom, away from the settings block. */
 .sidebar-bottom {
   display: grid;
   gap: var(--space-1);

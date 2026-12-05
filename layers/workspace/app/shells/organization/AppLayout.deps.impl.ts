@@ -1,14 +1,46 @@
 import type { ApiClient } from '#infrastructure/api/client'
+import type { components } from '#infrastructure/api/generated'
 import { isApiError, request } from '#infrastructure/api/request'
 import { mapIssueAttributes } from '#layers/workspace/app/shared/components/IssueAttributeFields/IssueAttributeFields.deps.impl'
+import type { TourStateDeps, TourStatus } from '#layers/workspace/app/shared/composables/useTour'
 import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 import { getOrganizationKey } from '#layers/workspace/app/shared/utils/organizationKey'
 import { createFeedbackDialogDeps } from '#layers/workspace/app/shells/organization/components/FeedbackDialog/FeedbackDialog.deps.impl'
-import { createOrganizationSetupDeps } from '#layers/workspace/app/shells/organization/components/OrganizationSetup/OrganizationSetup.deps.impl'
 
-import type { AppLayoutDeps, AppLayoutProblem, AppLayoutResult } from './AppLayout.deps'
+import type {
+  AdminSection,
+  AppLayoutDeps,
+  AppLayoutProblem,
+  AppLayoutResult,
+} from './AppLayout.deps'
 
-const ONBOARDING_ID = 'AppLayoutV1'
+type OnboardingId = components['schemas']['OnboardingId']
+
+const loadTourStatus = async (
+  client: ApiClient,
+  onboardingId: OnboardingId,
+): Promise<TourStatus | undefined> => {
+  const onboarding = await request(
+    client.GET('/api/user/onboarding/{onboardingId}', { params: { path: { onboardingId } } }),
+  ).catch(() => undefined)
+  const status = onboarding?.status
+  return status === 'Completed' ? 'completed' : status === 'Dismissed' ? 'dismissed' : undefined
+}
+
+// A tour is optional: a failure to load or save its state never reaches the layout. Whoever saw the
+// single workspace tour from before BRD-398 (AppLayoutV1) has seen what each of these shows.
+const createTourState = (client: ApiClient, onboardingId: OnboardingId): TourStateDeps => ({
+  loadStatus: async () =>
+    (await loadTourStatus(client, onboardingId)) ?? (await loadTourStatus(client, 'AppLayoutV1')),
+  saveStatus: async (status) => {
+    await request(
+      client.PUT('/api/user/onboarding/{onboardingId}', {
+        body: { status: status === 'completed' ? 'Completed' : 'Dismissed' },
+        params: { path: { onboardingId } },
+      }),
+    ).catch(() => undefined)
+  },
+})
 
 const toProblem = (status: number): AppLayoutProblem => {
   if (status === 401) {
@@ -65,36 +97,27 @@ const loadAppLayout = async (
     request(client.GET('/api/billing/tariff', { signal })),
     request(client.GET('/api/organizations/attributes', { signal })),
   ])
-  const setupSpace = organization.setup?.space
-  const setupSpaceColor = spaces.find((space) => space.key === setupSpace?.key)?.color
   return {
     data: {
       attributes: mapIssueAttributes(attributes),
       organization: {
+        adminSections: (
+          [
+            ['general', membership.canUpdate],
+            ['permissions', organization.canManage],
+            ['attributes', organization.canManageAttributes],
+            ['dataMovement', organization.canMassMove],
+            ['transactions', organization.canViewBilling],
+          ] satisfies Array<[AdminSection, boolean]>
+        )
+          .filter(([, allowed]) => allowed)
+          .map(([section]) => section),
         canCreateSpaces: organization.canCreateSpaces,
-        canManage: organization.canManage,
-        canManageAttributes: organization.canManageAttributes,
-        canMassMove: organization.canMassMove,
-        canUpdate: membership.canUpdate,
-        canViewBilling: organization.canViewBilling,
         color: organization.color ?? DEFAULT_COLOR,
         id: String(organization.id),
         initial: organization.name[0] ?? '?',
         name: organization.name,
       },
-      // Only the owner of an organization that isn't set up gets it.
-      ...(organization.setup && {
-        setup: setupSpace
-          ? {
-              space: {
-                color: setupSpaceColor ?? DEFAULT_COLOR,
-                issueCount: Number(setupSpace.issueCount),
-                key: setupSpace.key,
-                name: setupSpace.name,
-              },
-            }
-          : {},
-      }),
       spaces: spaces.map((space) => ({ color: space.color, key: space.key, name: space.name })),
       // How the user is shown in this organization.
       user: {
@@ -113,26 +136,10 @@ export const createAppLayoutDeps = (client: ApiClient): AppLayoutDeps => ({
   logout: async () => {
     await request(client.POST('/api/user/logout')).catch(() => undefined)
   },
-  setup: createOrganizationSetupDeps(client),
-  // The tour is optional: a failure to load or save its state never reaches the layout.
-  tour: {
-    loadStatus: async () => {
-      const onboarding = await request(
-        client.GET('/api/user/onboarding/{onboardingId}', {
-          params: { path: { onboardingId: ONBOARDING_ID } },
-        }),
-      ).catch(() => undefined)
-      const status = onboarding?.status
-      return status === 'Completed' ? 'completed' : status === 'Dismissed' ? 'dismissed' : undefined
-    },
-    saveStatus: async (status) => {
-      await request(
-        client.PUT('/api/user/onboarding/{onboardingId}', {
-          body: { status: status === 'completed' ? 'Completed' : 'Dismissed' },
-          params: { path: { onboardingId: ONBOARDING_ID } },
-        }),
-      ).catch(() => undefined)
-    },
+  tours: {
+    admin: createTourState(client, 'AdminV1'),
+    basics: createTourState(client, 'BasicsV1'),
+    createSpaces: createTourState(client, 'CreateSpacesV1'),
   },
 
   // Every failure is a problem the layout routes to: sign in, no access or a failed load.

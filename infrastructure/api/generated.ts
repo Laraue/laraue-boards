@@ -3012,7 +3012,11 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "text/plain": components["schemas"]["JoinOrganizationResponse"];
+                        "application/json": components["schemas"]["JoinOrganizationResponse"];
+                        "text/json": components["schemas"]["JoinOrganizationResponse"];
+                    };
                 };
             };
         };
@@ -3170,45 +3174,6 @@ export interface paths {
             };
         };
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/current/setup": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["CompleteOrganizationSetupRequest"];
-                    "text/json": components["schemas"]["CompleteOrganizationSetupRequest"];
-                    "application/*+json": components["schemas"]["CompleteOrganizationSetupRequest"];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
         delete?: never;
         options?: never;
         head?: never;
@@ -4633,10 +4598,6 @@ export interface components {
             authorKind: components["schemas"]["AuthorKind"];
             agent: null | components["schemas"]["AgentDetails"];
         };
-        CompleteOrganizationSetupRequest: {
-            authData?: components["schemas"]["OrganizationAuthData"];
-            demoDataAdded?: boolean;
-        };
         ConnectAccountResponse: {
             outcome: components["schemas"]["AccountLinkOutcome"];
         };
@@ -4691,6 +4652,7 @@ export interface components {
             name: string;
             slug: string;
             color: string;
+            spaceKey?: null | string;
         };
         CreateOrganizationResponse: {
             /** Format: int64 */
@@ -5008,7 +4970,7 @@ export interface components {
             name: string;
         };
         /** @enum {unknown} */
-        IssueCreatedVia: "Web" | "Telegram" | "Mcp" | "Agent";
+        IssueCreatedVia: "Web" | "Telegram" | "Mcp" | "Agent" | "Onboarding";
         IssueDetailDto: {
             /** Format: int64 */
             id: number;
@@ -5115,6 +5077,12 @@ export interface components {
             sentAt: null | string;
             messageUrl: null | string;
         };
+        JoinOrganizationResponse: {
+            /** Format: int64 */
+            id?: number;
+            slug: string;
+            slugPostfix: string;
+        };
         LimitUsage: {
             /** Format: int64 */
             limit: number;
@@ -5196,8 +5164,13 @@ export interface components {
             client_id_metadata_document_supported?: boolean;
             authorization_response_iss_parameter_supported?: boolean;
         };
+        OnboardingBoardDto: {
+            /** Format: int64 */
+            id: number;
+            spaceKey: string;
+        };
         /** @enum {unknown} */
-        OnboardingId: "OrganizationsV1" | "AppLayoutV1";
+        OnboardingId: "OrganizationsV1" | "AppLayoutV1" | "BasicsV1" | "CreateSpacesV1" | "AdminV1";
         /** @enum {unknown} */
         OnboardingStatus: "Completed" | "Dismissed" | null;
         /** @enum {unknown} */
@@ -5224,7 +5197,7 @@ export interface components {
             slugPostfix: string;
             preferences?: components["schemas"]["UserOrganizationPreferencesResponse"];
             memberProfile: components["schemas"]["MemberProfileDto"];
-            setup: null | components["schemas"]["OrganizationSetupDto"];
+            onboardingBoard: null | components["schemas"]["OnboardingBoardDto"];
         };
         OrganizationHistoryItem: {
             /** Format: date-time */
@@ -5262,15 +5235,6 @@ export interface components {
             color: string;
             isOwner: boolean;
             adminAccessLevel: components["schemas"]["AdminAccessLevel"];
-        };
-        OrganizationSetupDto: {
-            space: null | components["schemas"]["OrganizationSetupSpaceDto"];
-        };
-        OrganizationSetupSpaceDto: {
-            key: string;
-            name: string;
-            /** Format: int32 */
-            issueCount: number;
         };
         PaginationData: {
             /** Format: int32 */

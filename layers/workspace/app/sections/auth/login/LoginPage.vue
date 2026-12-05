@@ -3,7 +3,7 @@
     <div
       :aria-busy="submitting"
       class="auth-card">
-      <h2>{{ t('welcomeBack') }}</h2>
+      <h2>{{ t('heading') }}</h2>
       <p class="muted">
         {{ googleClientId ? t('continueWithTelegramOrGoogle') : t('continueWithTelegram') }}
       </p>
@@ -76,24 +76,24 @@ const { locale, t } = useI18n({
   en: {
     continueWithTelegram: 'Use your Telegram account to continue.',
     continueWithTelegramOrGoogle: 'Use your Telegram or Google account to continue.',
+    heading: 'Sign in to Laraue Boards',
     invalidEmailOrPassword: 'Invalid email or password.',
     privacyAfter: 'and accept its terms.',
     privacyBefore: 'By logging in, you confirm that you have read the',
     privacyPolicy: 'Privacy policy',
     signIn: 'Sign in',
     signingIn: 'Signing in…',
-    welcomeBack: 'Welcome back',
   },
   ru: {
     continueWithTelegram: 'Используйте аккаунт Telegram, чтобы продолжить.',
     continueWithTelegramOrGoogle: 'Используйте аккаунт Telegram или Google, чтобы продолжить.',
+    heading: 'Вход в Laraue Boards',
     invalidEmailOrPassword: 'Неверный email или пароль.',
     privacyAfter: 'и принимаете её условия.',
     privacyBefore: 'Входя в приложение, вы подтверждаете, что ознакомились с',
     privacyPolicy: 'Политикой конфиденциальности',
     signIn: 'Вход',
     signingIn: 'Выполняется вход…',
-    welcomeBack: 'С возвращением',
   },
 })
 

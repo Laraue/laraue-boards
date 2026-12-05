@@ -35,6 +35,21 @@
               :placeholder="t('slugPlaceholder')"
               required />
           </BaseField>
+          <!-- Only when the name has fewer than three Latin letters to take the key from. -->
+          <BaseField
+            v-if="keyNeeded"
+            id="create-organization-space-key"
+            :hint="t('spaceKeyHint')"
+            :label="t('spaceKey')">
+            <BaseInput
+              id="create-organization-space-key"
+              :maxlength="SPACE_KEY_LENGTH"
+              :model-value="form.spaceKey"
+              :pattern="SPACE_KEY_PATTERN"
+              placeholder="ABC"
+              required
+              @update:model-value="form.spaceKey = $event.toUpperCase()" />
+          </BaseField>
           <BaseField
             v-slot="{ labelId }"
             :label="t('color')">
@@ -64,7 +79,7 @@
 
 <script setup lang="ts">
 import { IconPlus } from '@tabler/icons-vue'
-import { reactive } from 'vue'
+import { computed, reactive } from 'vue'
 
 import { useHead } from '#app'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
@@ -78,10 +93,15 @@ import AppBackLink from '#layers/workspace/app/shared/components/AppBackLink.vue
 import AppColorPicker from '#layers/workspace/app/shared/components/AppColorPicker.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
+import {
+  SPACE_KEY_LENGTH,
+  SPACE_KEY_PATTERN,
+  suggestSpaceKey,
+} from '#layers/workspace/app/shared/utils/spaceKey'
 
 const props = defineProps<{
   deps: CreateOrganizationPageDeps
-  onCreated: () => Promise<void> | void
+  onCreated: (organizationKey: string) => Promise<void> | void
 }>()
 
 const { t } = useI18n({
@@ -94,6 +114,9 @@ const { t } = useI18n({
     slug: 'Slug',
     slugHint: 'Lowercase letters and digits, words joined by single hyphens, 3–64 characters.',
     slugPlaceholder: 'acme-studio',
+    spaceKey: 'Space key',
+    spaceKeyHint:
+      'The name has no three Latin letters to make the key of the first space from. Type three, e.g. ROM: issues will be numbered ROM-1, ROM-2.',
   },
   ru: {
     backToOrganizations: 'Назад к организациям',
@@ -104,6 +127,9 @@ const { t } = useI18n({
     slug: 'Идентификатор',
     slugHint: 'Строчные латинские буквы и цифры, слова через один дефис, от 3 до 64 символов.',
     slugPlaceholder: 'acme-studio',
+    spaceKey: 'Ключ пространства',
+    spaceKeyHint:
+      'В названии нет трёх латинских букв для ключа первого пространства. Введите три, например ROM: задачи будут нумероваться ROM-1, ROM-2.',
   },
 })
 
@@ -116,15 +142,25 @@ const form = reactive({
   color: DEFAULT_COLOR,
   name: '',
   slug: '',
+  spaceKey: '',
 })
+
+// The backend takes the first space's key from the name when it can (SpaceKey.Suggest).
+const keyNeeded = computed(() => form.name.trim() !== '' && suggestSpaceKey(form.name) === '')
 
 useHead({ title: t('createOrganization') })
 
 const { execute: create, message, pending } = useApiAction(props.deps.create)
 
 const submit = async (): Promise<void> => {
-  if (await create({ ...form })) {
-    await props.onCreated()
+  const created = await create({
+    color: form.color,
+    name: form.name,
+    slug: form.slug,
+    ...(keyNeeded.value ? { spaceKey: form.spaceKey } : {}),
+  })
+  if (created) {
+    await props.onCreated(created.value.organizationKey)
   }
 }
 </script>

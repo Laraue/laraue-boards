@@ -54,12 +54,19 @@
                 </BaseField>
                 <BaseField
                   id="space-settings-key"
+                  :hint="t('keyHint')"
                   :label="t('key')">
+                  <!-- Not following the name here: a new key renumbers every issue in the space. -->
                   <BaseInput
                     id="space-settings-key"
-                    v-model="form.key"
+                    autocapitalize="characters"
                     :disabled="!page.canUpdate || submitting"
-                    required />
+                    :maxlength="SPACE_KEY_LENGTH"
+                    :model-value="form.key"
+                    :pattern="SPACE_KEY_PATTERN"
+                    required
+                    :title="t('keyHint')"
+                    @update:model-value="(key: string) => (form.key = key.toUpperCase())" />
                 </BaseField>
                 <BaseField
                   v-slot="{ labelId }"
@@ -140,6 +147,7 @@ import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuer
 import { useUnsavedChangesWarning } from '#layers/workspace/app/shared/composables/useUnsavedChangesWarning'
 import { SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
 import type { OrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'
+import { SPACE_KEY_LENGTH, SPACE_KEY_PATTERN } from '#layers/workspace/app/shared/utils/spaceKey'
 
 const props = defineProps<{
   deps: SpaceSettingsPageDeps
@@ -160,6 +168,8 @@ const { t } = useI18n({
     deleteSpace: 'Delete space',
     general: 'General',
     key: 'Key',
+    keyHint:
+      'Three Latin letters that start each issue number. Changing it changes every issue number in the space.',
     loadError: 'Could not load space',
     loading: 'Loading space…',
     name: 'Name',
@@ -175,6 +185,8 @@ const { t } = useI18n({
     deleteSpace: 'Удалить пространство',
     general: 'Общие',
     key: 'Ключ',
+    keyHint:
+      'Три латинские буквы, с которых начинается номер задачи. Новый ключ меняет номера всех задач пространства.',
     loadError: 'Не удалось загрузить пространство',
     loading: 'Загрузка пространства…',
     name: 'Название',
