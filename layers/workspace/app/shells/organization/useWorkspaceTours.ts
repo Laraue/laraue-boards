@@ -4,15 +4,9 @@ import { useI18n } from '#layers/core/app/i18n/useI18n'
 import type { TourStep } from '#layers/workspace/app/shared/composables/useTour'
 import { useTour } from '#layers/workspace/app/shared/composables/useTour'
 
-import type { AppLayoutData, WorkspaceTourStates } from './AppLayout.deps'
+import type { AdminSection, AppLayoutData, WorkspaceTourStates } from './AppLayout.deps'
 
 /** Any admin right: what puts the Admin link in the sidebar. */
-const hasAdminRights = ({ organization }: AppLayoutData): boolean =>
-  organization.canUpdate ||
-  organization.canManage ||
-  organization.canManageAttributes ||
-  organization.canMassMove ||
-  organization.canViewBilling
 
 /**
  * The user's workspace tours (BRD-398). Each runs the first time the user can do what it shows, in
@@ -92,24 +86,28 @@ export const useWorkspaceTours = (
     },
   ]
 
-  // Only what this user can reach in the admin section.
-  const adminSteps = ({ organization }: AppLayoutData): TourStep[] => [
-    {
-      description: [
-        t('adminDescription', { organization: organization.name }),
-        organization.canManage && t('adminMembers'),
-        organization.canUpdate && t('adminSettings'),
-        organization.canManageAttributes && t('adminAttributes'),
-        organization.canMassMove && t('adminMove'),
-        organization.canViewBilling && t('adminBilling'),
-      ]
-        .filter(Boolean)
-        .join(' '),
-      placement: 'right',
-      target: '[data-tour="organization-settings"]',
-      title: t('adminTitle'),
-    },
-  ]
+  // Only what this user can reach in the admin section: a sentence per section, and a new section
+  // won't compile without one.
+  const adminSteps = ({ organization }: AppLayoutData): TourStep[] => {
+    const sectionTexts: Record<AdminSection, string> = {
+      attributes: t('adminAttributes'),
+      dataMovement: t('adminMove'),
+      general: t('adminSettings'),
+      permissions: t('adminMembers'),
+      transactions: t('adminBilling'),
+    }
+    return [
+      {
+        description: [
+          t('adminDescription', { organization: organization.name }),
+          ...organization.adminSections.map((section) => sectionTexts[section]),
+        ].join(' '),
+        placement: 'right',
+        target: '[data-tour="organization-settings"]',
+        title: t('adminTitle'),
+      },
+    ]
+  }
 
   const when = (condition: (current: AppLayoutData) => boolean) => (): boolean =>
     data.value !== undefined && condition(data.value)
@@ -138,7 +136,7 @@ export const useWorkspaceTours = (
         ],
       },
       {
-        due: when(hasAdminRights),
+        due: when((current) => current.organization.adminSections.length > 0),
         state: states.admin,
         steps: stepsOf(adminSteps),
       },

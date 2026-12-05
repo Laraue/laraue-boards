@@ -7,7 +7,12 @@ import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 import { getOrganizationKey } from '#layers/workspace/app/shared/utils/organizationKey'
 import { createFeedbackDialogDeps } from '#layers/workspace/app/shells/organization/components/FeedbackDialog/FeedbackDialog.deps.impl'
 
-import type { AppLayoutDeps, AppLayoutProblem, AppLayoutResult } from './AppLayout.deps'
+import type {
+  AdminSection,
+  AppLayoutDeps,
+  AppLayoutProblem,
+  AppLayoutResult,
+} from './AppLayout.deps'
 
 type OnboardingId = components['schemas']['OnboardingId']
 
@@ -96,12 +101,18 @@ const loadAppLayout = async (
     data: {
       attributes: mapIssueAttributes(attributes),
       organization: {
+        adminSections: (
+          [
+            ['general', membership.canUpdate],
+            ['permissions', organization.canManage],
+            ['attributes', organization.canManageAttributes],
+            ['dataMovement', organization.canMassMove],
+            ['transactions', organization.canViewBilling],
+          ] satisfies Array<[AdminSection, boolean]>
+        )
+          .filter(([, allowed]) => allowed)
+          .map(([section]) => section),
         canCreateSpaces: organization.canCreateSpaces,
-        canManage: organization.canManage,
-        canManageAttributes: organization.canManageAttributes,
-        canMassMove: organization.canMassMove,
-        canUpdate: membership.canUpdate,
-        canViewBilling: organization.canViewBilling,
         color: organization.color ?? DEFAULT_COLOR,
         id: String(organization.id),
         initial: organization.name[0] ?? '?',

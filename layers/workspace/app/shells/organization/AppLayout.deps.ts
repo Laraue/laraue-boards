@@ -2,14 +2,20 @@ import type { IssueAttributeField } from '#layers/workspace/app/shared/component
 import type { TourStateDeps } from '#layers/workspace/app/shared/composables/useTour'
 import type { FeedbackDialogDeps } from '#layers/workspace/app/shells/organization/components/FeedbackDialog/FeedbackDialog.deps'
 
+/** A section of the organization's admin page, each behind its own right. */
+export type AdminSection =
+  | 'attributes'
+  | 'dataMovement'
+  | 'general'
+  | 'permissions'
+  | 'transactions'
+
 export type AppLayoutData = {
   organization: {
+    /** The admin sections this user can open, in the admin page's order. The sidebar's Admin link,
+     * its tour and the admin page's tabs all follow it; empty, there is no Admin. */
+    adminSections: AdminSection[]
     canCreateSpaces: boolean
-    canManage: boolean
-    canManageAttributes: boolean
-    canMassMove: boolean
-    canUpdate: boolean
-    canViewBilling: boolean
     color: string
     id: string
     initial: string

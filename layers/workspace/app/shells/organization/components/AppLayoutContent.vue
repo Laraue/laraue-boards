@@ -204,6 +204,7 @@ import {
   IconUserCircle,
 } from '@tabler/icons-vue'
 import { Transition, computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
+import type { RouteLocationRaw } from 'vue-router'
 
 import { useRoute } from '#app'
 import { NuxtLink } from '#components'
@@ -221,7 +222,10 @@ import type {
   OrganizationRouteName,
   OrganizationRoutes,
 } from '#layers/workspace/app/shared/utils/organizationRoutes'
-import type { AppLayoutData } from '#layers/workspace/app/shells/organization/AppLayout.deps'
+import type {
+  AdminSection,
+  AppLayoutData,
+} from '#layers/workspace/app/shells/organization/AppLayout.deps'
 import type { FeedbackDialogDeps } from '#layers/workspace/app/shells/organization/components/FeedbackDialog/FeedbackDialog.deps'
 import FeedbackDialog from '#layers/workspace/app/shells/organization/components/FeedbackDialog/FeedbackDialog.vue'
 
@@ -296,24 +300,17 @@ const { locale, t } = useI18n({
 const active = (name: OrganizationRouteName) => route.name === name
 const within = (name: OrganizationRouteName) =>
   typeof route.name === 'string' && route.name.startsWith(name)
+const adminSectionRoutes: Record<AdminSection, () => RouteLocationRaw> = {
+  attributes: () => props.organizationRoutes.attributes(),
+  dataMovement: () => props.organizationRoutes.dataMovement(),
+  general: () => props.organizationRoutes.admin(),
+  permissions: () => props.organizationRoutes.permissions(),
+  transactions: () => props.organizationRoutes.adminTransactions(),
+}
+// Admin opens the first section this user can open.
 const adminHome = computed(() => {
-  const organization = props.viewModel.organization
-  if (organization.canUpdate) {
-    return props.organizationRoutes.admin()
-  }
-  if (organization.canManage) {
-    return props.organizationRoutes.permissions()
-  }
-  if (organization.canManageAttributes) {
-    return props.organizationRoutes.attributes()
-  }
-  if (organization.canMassMove) {
-    return props.organizationRoutes.dataMovement()
-  }
-  if (organization.canViewBilling) {
-    return props.organizationRoutes.adminTransactions()
-  }
-  return undefined
+  const [first] = props.viewModel.organization.adminSections
+  return first && adminSectionRoutes[first]()
 })
 // On a phone the sidebar fills the screen's side, so the account menu opens above its button.
 const narrow = ref(false)

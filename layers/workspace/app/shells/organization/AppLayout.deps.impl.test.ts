@@ -45,12 +45,9 @@ test('loads the requested organization layout', async () => {
     data: {
       attributes: [],
       organization: {
+        // In the admin page's order, without data movement, which the user has no right to.
+        adminSections: ['general', 'permissions', 'attributes', 'transactions'],
         canCreateSpaces: true,
-        canManage: true,
-        canManageAttributes: true,
-        canMassMove: false,
-        canUpdate: true,
-        canViewBilling: true,
         color: '#123',
         id: '1',
         initial: 'A',

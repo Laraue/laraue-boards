@@ -14,12 +14,8 @@ import AppLayout from './AppLayout.vue'
 const data: AppLayoutData = {
   attributes: [],
   organization: {
+    adminSections: ['general', 'permissions', 'transactions'],
     canCreateSpaces: true,
-    canManage: true,
-    canManageAttributes: false,
-    canMassMove: false,
-    canUpdate: true,
-    canViewBilling: true,
     color: '#4774d4',
     id: '1',
     initial: 'A',
@@ -111,11 +107,7 @@ it('hides admin settings without any admin access', async () => {
           ...data,
           organization: {
             ...data.organization,
-            canManage: false,
-            canManageAttributes: false,
-            canMassMove: false,
-            canUpdate: false,
-            canViewBilling: false,
+            adminSections: [],
           },
         },
         status: 'success',
@@ -126,7 +118,7 @@ it('hides admin settings without any admin access', async () => {
   await expect.element(page.getByRole('link', { name: 'Admin' })).not.toBeInTheDocument()
 })
 
-it('routes admin link to the highest-priority accessible admin tab', async () => {
+it('routes the admin link to the first section the user can open', async () => {
   await page.viewport(1280, 800)
   await mount(
     createDeps({
@@ -135,8 +127,7 @@ it('routes admin link to the highest-priority accessible admin tab', async () =>
           ...data,
           organization: {
             ...data.organization,
-            canManage: true,
-            canUpdate: false,
+            adminSections: ['permissions', 'transactions'],
           },
         },
         status: 'success',
@@ -196,10 +187,8 @@ const member = (
       ...data,
       organization: {
         ...data.organization,
+        adminSections: [],
         canCreateSpaces: false,
-        canManage: false,
-        canUpdate: false,
-        canViewBilling: false,
         ...rights,
       },
       spaces,
@@ -240,7 +229,7 @@ it('describes only the admin sections the user can reach', async () => {
   const tours = createTours(['admin'])
   await page.viewport(1280, 800)
 
-  await mount(createDeps({ tours, view: member(data.spaces, { canManage: true }) }))
+  await mount(createDeps({ tours, view: member(data.spaces, { adminSections: ['permissions'] }) }))
 
   await expect.element(page.getByText('Organization admin')).toBeInTheDocument()
   await expect
