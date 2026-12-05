@@ -20,6 +20,7 @@
               v-for="organization in organizations"
               :key="organization.id"
               class="org-row"
+              :data-tour="organization.isPersonal ? 'personal-organization' : undefined"
               :description="organization.isPersonal ? t('personal') : t('team')">
               <template #leading>
                 <BaseAvatar
@@ -53,7 +54,9 @@
             class="org-list"
             :hint="t('emptyHint')"
             :title="t('emptyTitle')" />
-          <BaseButton to="/organizations/new">
+          <BaseButton
+            data-tour="create-organization"
+            to="/organizations/new">
             <IconPlus />
             {{ t('createOrganization') }}
           </BaseButton>
@@ -70,7 +73,7 @@
 
 <script setup lang="ts">
 import { IconChevronRight, IconLogout, IconPlus } from '@tabler/icons-vue'
-import { reactive, watch } from 'vue'
+import { computed, reactive, watch } from 'vue'
 
 import { useHead } from '#app'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
@@ -86,6 +89,7 @@ import type {
   OrganizationEntry,
   OrganizationPickerPageDeps,
 } from '#layers/workspace/app/sections/organizations/select-organization/OrganizationPickerPage.deps'
+import { useOrganizationTour } from '#layers/workspace/app/sections/organizations/select-organization/useOrganizationTour'
 import QueryState from '#layers/workspace/app/shared/components/QueryState.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
@@ -138,6 +142,12 @@ useHead({ title: t('organizations') })
 
 const { data, message, pending, refresh } = await useApiQuery('organization-picker', (signal) =>
   props.deps.view({ signal }),
+)
+
+// Not while the only organization is opening by itself: the list isn't shown then.
+useOrganizationTour(
+  computed(() => (state.opening ? undefined : data.value)),
+  props.deps.tour,
 )
 
 const {

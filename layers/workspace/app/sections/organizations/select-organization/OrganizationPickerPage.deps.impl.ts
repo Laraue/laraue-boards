@@ -5,6 +5,8 @@ import { getOrganizationKey } from '#layers/workspace/app/shared/utils/organizat
 
 import type { OrganizationPickerPageDeps } from './OrganizationPickerPage.deps'
 
+const ONBOARDING_ID = 'OrganizationsV1'
+
 export const createOrganizationPickerPageDeps = (
   client: ApiClient,
 ): OrganizationPickerPageDeps => ({
@@ -27,6 +29,27 @@ export const createOrganizationPickerPageDeps = (
     return board
       ? { onboardingBoard: { boardId: String(board.id), spaceKey: board.spaceKey } }
       : {}
+  },
+
+  // The tour is optional: a failure to load or save its state never reaches the page.
+  tour: {
+    loadStatus: async () => {
+      const onboarding = await request(
+        client.GET('/api/user/onboarding/{onboardingId}', {
+          params: { path: { onboardingId: ONBOARDING_ID } },
+        }),
+      ).catch(() => undefined)
+      const status = onboarding?.status
+      return status === 'Completed' ? 'completed' : status === 'Dismissed' ? 'dismissed' : undefined
+    },
+    saveStatus: async (status) => {
+      await request(
+        client.PUT('/api/user/onboarding/{onboardingId}', {
+          body: { status: status === 'completed' ? 'Completed' : 'Dismissed' },
+          params: { path: { onboardingId: ONBOARDING_ID } },
+        }),
+      ).catch(() => undefined)
+    },
   },
 
   view: async ({ signal }) => {

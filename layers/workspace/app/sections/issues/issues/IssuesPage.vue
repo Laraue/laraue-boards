@@ -5,7 +5,7 @@
         :on-refresh="refreshPage"
         :title="t('allIssues')">
         <template
-          v-if="data"
+          v-if="data && !waitingForAccess"
           #tools>
           <PageHeaderSearch
             :label="t('searchIssues')"
@@ -30,7 +30,7 @@
             " />
         </template>
         <template
-          v-if="data"
+          v-if="data && !waitingForAccess"
           #actions>
           <BaseButton
             v-if="data.spaces.length"
@@ -45,7 +45,11 @@
         </template>
       </PageHeader>
     </template>
+    <WaitingForAccess
+      v-if="waitingForAccess"
+      v-bind="waitingForAccess" />
     <QueryState
+      v-else
       :data="data"
       :error-title="t('loadError')"
       :loading-text="t('loading')"
@@ -103,6 +107,7 @@ import {
   readIssueSpaceQuery,
   withIssueAttributeFilters,
 } from '#layers/workspace/app/shared/components/IssueFilters/IssueFilters.utils'
+import WaitingForAccess from '#layers/workspace/app/sections/issues/issues/components/WaitingForAccess.vue'
 import IssueFilters from '#layers/workspace/app/shared/components/IssueFilters/IssueFilters.vue'
 import IssueList from '#layers/workspace/app/shared/components/IssueList/IssueList.vue'
 import PageHeader from '#layers/workspace/app/shared/components/PageHeader/PageHeader.vue'
@@ -118,6 +123,12 @@ const props = defineProps<{
   organizationKey: string
   organizationRoutes: OrganizationRoutes
   routeQuery: LocationQuery
+  // Set while the member sees no space and can't create one: they joined and wait for access.
+  waitingForAccess?: {
+    checking: boolean
+    onCheckAgain: () => Promise<void> | void
+    organizationName: string
+  }
 }>()
 
 const { t } = useI18n({

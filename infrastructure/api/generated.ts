@@ -3012,7 +3012,11 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "text/plain": components["schemas"]["JoinOrganizationResponse"];
+                        "application/json": components["schemas"]["JoinOrganizationResponse"];
+                        "text/json": components["schemas"]["JoinOrganizationResponse"];
+                    };
                 };
             };
         };
@@ -5072,6 +5076,12 @@ export interface components {
             sentAt: null | string;
             messageUrl: null | string;
         };
+        JoinOrganizationResponse: {
+            /** Format: int64 */
+            id?: number;
+            slug: string;
+            slugPostfix: string;
+        };
         LimitUsage: {
             /** Format: int64 */
             limit: number;
@@ -5159,7 +5169,7 @@ export interface components {
             spaceKey: string;
         };
         /** @enum {unknown} */
-        OnboardingId: "OrganizationsV1" | "AppLayoutV1";
+        OnboardingId: "OrganizationsV1" | "AppLayoutV1" | "BasicsV1" | "CreateSpacesV1" | "AdminV1";
         /** @enum {unknown} */
         OnboardingStatus: "Completed" | "Dismissed" | null;
         /** @enum {unknown} */

@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 
 import { ApiError } from '#infrastructure/api/request'
+import type { TourStateDeps } from '#layers/workspace/app/shared/composables/useTour'
 
 import type {
   OrganizationEntry,
@@ -23,11 +24,16 @@ const organization: Item = {
   name: 'Laraue',
 }
 
+const createTourDeps = () => ({
+  loadStatus: vi.fn<TourStateDeps['loadStatus']>(async () => 'completed'),
+  saveStatus: vi.fn<TourStateDeps['saveStatus']>(async () => undefined),
+})
+
 const createDeps = (
   view: OrganizationPickerPageDeps['view'],
   select: OrganizationPickerPageDeps['select'] = vi.fn<OrganizationPickerPageDeps['select']>(),
   leave: OrganizationPickerPageDeps['leave'] = vi.fn<OrganizationPickerPageDeps['leave']>(),
-): OrganizationPickerPageDeps => ({ leave, select, view })
+): OrganizationPickerPageDeps => ({ leave, select, tour: createTourDeps(), view })
 
 type OnSelected = (organizationKey: string, entry: OrganizationEntry) => void
 
@@ -136,6 +142,30 @@ it('does not offer leaving an owned organization', async () => {
   await mount(createDeps(view), vi.fn<OnSelected>())
 
   await expect.element(page.getByRole('button', { name: 'Leave Laraue' })).not.toBeInTheDocument()
+})
+
+it('introduces the personal organization once', async () => {
+  const tour = createTourDeps()
+  tour.loadStatus.mockResolvedValue(undefined)
+  const view = vi.fn<OrganizationPickerPageDeps['view']>(async () => [
+    { ...organization, isPersonal: true },
+  ])
+
+  await mount({ ...createDeps(view), tour }, vi.fn<OnSelected>())
+
+  await expect.element(page.getByText('Your personal workspace')).toBeInTheDocument()
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect.element(page.getByText('Bring your team together')).toBeInTheDocument()
+  await page.getByRole('button', { name: 'Start working' }).click()
+
+  await vi.waitFor(() => expect(tour.saveStatus).toHaveBeenCalledWith('completed'))
+
+  await currentWrapper?.unmount()
+  currentWrapper = undefined
+  tour.loadStatus.mockResolvedValue('completed')
+  await mount({ ...createDeps(view), tour }, vi.fn<OnSelected>())
+
+  await expect.element(page.getByText('Your personal workspace')).not.toBeInTheDocument()
 })
 
 it('reloads the organizations when the failed request is retried', async () => {

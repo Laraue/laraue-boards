@@ -1,4 +1,5 @@
 import type { IssueAttributeField } from '#layers/workspace/app/shared/components/IssueAttributeFields/IssueAttributeFields.types'
+import type { TourStateDeps } from '#layers/workspace/app/shared/composables/useTour'
 import type { FeedbackDialogDeps } from '#layers/workspace/app/shells/organization/components/FeedbackDialog/FeedbackDialog.deps'
 
 export type AppLayoutData = {
@@ -52,8 +53,16 @@ export type ViewAppLayout = (input: {
   signal?: AbortSignal
 }) => Promise<AppLayoutResult>
 
+/** The user's workspace tours, each saved on its own (BRD-398, useWorkspaceTours). */
+export type WorkspaceTourStates = {
+  admin: TourStateDeps
+  basics: TourStateDeps
+  createSpaces: TourStateDeps
+}
+
 export type AppLayoutDeps = {
   feedback: FeedbackDialogDeps
   logout: () => Promise<void>
+  tours: WorkspaceTourStates
   view: ViewAppLayout
 }

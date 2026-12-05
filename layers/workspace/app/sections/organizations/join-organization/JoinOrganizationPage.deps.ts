@@ -4,7 +4,10 @@ import type { TelegramUser } from '#layers/workspace/app/sections/auth/shared/co
 
 export type JoinOrganizationPageDeps = {
   googleSignInButton: GoogleSignInButtonDeps
-  join: (input: { code: string }) => Promise<'joined' | 'sign-in-required'>
+  // Joined: the organization to open, by its key in the address.
+  join: (
+    input: { code: string },
+  ) => Promise<{ organizationKey: string; status: 'joined' } | { status: 'sign-in-required' }>
   loginViaGoogle: (input: { code: string; languageCode?: string }) => Promise<void>
   // Resolves false outside a Telegram Mini App, where there is nothing to sign in with.
   loginViaTelegramMiniApp: () => Promise<boolean>

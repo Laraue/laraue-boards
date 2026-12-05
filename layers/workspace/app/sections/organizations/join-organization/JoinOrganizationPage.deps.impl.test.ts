@@ -16,9 +16,18 @@ afterEach(() => {
 test('asks a signed-out visitor to sign in instead of failing', async () => {
   const { client } = createTestApiClient(() => new Response(null, { status: 401 }))
 
-  assert.equal(
+  assert.deepEqual(
     await createJoinOrganizationPageDeps(client, () => null).join({ code: 'invite-123' }),
-    'sign-in-required',
+    { status: 'sign-in-required' },
+  )
+})
+
+test('names the joined organization by its key, to open it', async () => {
+  const { client } = createTestApiClient(() => ({ id: 7, slug: 'acme', slugPostfix: 'AB12' }))
+
+  assert.deepEqual(
+    await createJoinOrganizationPageDeps(client, () => null).join({ code: 'invite-123' }),
+    { organizationKey: 'acme-AB12', status: 'joined' },
   )
 })
 

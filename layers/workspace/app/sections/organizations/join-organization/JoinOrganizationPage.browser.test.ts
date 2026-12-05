@@ -16,6 +16,8 @@ afterEach(async () => {
   currentWrapper = undefined
 })
 
+const joined = { organizationKey: 'acme-AB12', status: 'joined' } as const
+
 const googleSignInButtonDeps = (code = 'google-code'): GoogleSignInButtonDeps => ({
   loadGoogleSignIn: async () => ({ open: async () => code }),
 })
@@ -38,7 +40,7 @@ const depsOf = (overrides: Partial<JoinOrganizationPageDeps> = {}): JoinOrganiza
 
 const mount = async (
   deps: JoinOrganizationPageDeps,
-  onJoined = vi.fn<() => void>(),
+  onJoined = vi.fn<(organizationKey: string) => void>(),
   googleClientId = '',
 ) => {
   currentWrapper = await mountSuspended(JoinOrganizationPage, {
@@ -49,8 +51,8 @@ const mount = async (
 }
 
 it('accepts the invitation code and continues to the organization picker', async () => {
-  const join = vi.fn<JoinOrganizationPageDeps['join']>(async () => 'joined')
-  const onJoined = vi.fn<() => void>()
+  const join = vi.fn<JoinOrganizationPageDeps['join']>(async () => joined)
+  const onJoined = vi.fn<(organizationKey: string) => void>()
 
   await mount(depsOf({ join }), onJoined)
 
@@ -58,36 +60,36 @@ it('accepts the invitation code and continues to the organization picker', async
   await page.getByRole('button', { name: 'Accept invitation' }).click()
 
   expect(join).toHaveBeenCalledWith({ code: 'invite-123' })
-  expect(onJoined).toHaveBeenCalledOnce()
+  expect(onJoined).toHaveBeenCalledExactlyOnceWith('acme-AB12')
 })
 
 it('signs in inside a Telegram Mini App and retries the invitation', async () => {
   const join = vi
     .fn<JoinOrganizationPageDeps['join']>()
-    .mockResolvedValueOnce('sign-in-required')
-    .mockResolvedValueOnce('joined')
+    .mockResolvedValueOnce({ status: 'sign-in-required' })
+    .mockResolvedValueOnce(joined)
   const loginViaTelegramMiniApp = vi.fn<JoinOrganizationPageDeps['loginViaTelegramMiniApp']>(
     async () => true,
   )
-  const onJoined = vi.fn<() => void>()
+  const onJoined = vi.fn<(organizationKey: string) => void>()
 
   await mount(depsOf({ join, loginViaTelegramMiniApp }), onJoined)
   await page.getByRole('button', { name: 'Accept invitation' }).click()
 
   await vi.waitFor(() => expect(join).toHaveBeenCalledTimes(2))
   expect(loginViaTelegramMiniApp).toHaveBeenCalledOnce()
-  expect(onJoined).toHaveBeenCalledOnce()
+  expect(onJoined).toHaveBeenCalledExactlyOnceWith('acme-AB12')
 })
 
 it('shows the Telegram widget in a regular browser and retries after login', async () => {
   const join = vi
     .fn<JoinOrganizationPageDeps['join']>()
-    .mockResolvedValueOnce('sign-in-required')
-    .mockResolvedValueOnce('joined')
+    .mockResolvedValueOnce({ status: 'sign-in-required' })
+    .mockResolvedValueOnce(joined)
   const loginViaTelegramWidget = vi.fn<JoinOrganizationPageDeps['loginViaTelegramWidget']>(
     async () => {},
   )
-  const onJoined = vi.fn<() => void>()
+  const onJoined = vi.fn<(organizationKey: string) => void>()
   const user: TelegramUser = { auth_date: 123, first_name: 'Ada', hash: 'signed', id: 42 }
 
   await mount(
@@ -100,16 +102,16 @@ it('shows the Telegram widget in a regular browser and retries after login', asy
 
   await vi.waitFor(() => expect(loginViaTelegramWidget).toHaveBeenCalledWith(user))
   await vi.waitFor(() => expect(join).toHaveBeenCalledTimes(2))
-  expect(onJoined).toHaveBeenCalledOnce()
+  expect(onJoined).toHaveBeenCalledExactlyOnceWith('acme-AB12')
 })
 
 it('signs in with Google in a regular browser and retries the invitation', async () => {
   const join = vi
     .fn<JoinOrganizationPageDeps['join']>()
-    .mockResolvedValueOnce('sign-in-required')
-    .mockResolvedValueOnce('joined')
+    .mockResolvedValueOnce({ status: 'sign-in-required' })
+    .mockResolvedValueOnce(joined)
   const loginViaGoogle = vi.fn<JoinOrganizationPageDeps['loginViaGoogle']>(async () => {})
-  const onJoined = vi.fn<() => void>()
+  const onJoined = vi.fn<(organizationKey: string) => void>()
 
   await mount(
     depsOf({ join, loginViaGoogle }),
@@ -126,5 +128,5 @@ it('signs in with Google in a regular browser and retries the invitation', async
     }),
   )
   await vi.waitFor(() => expect(join).toHaveBeenCalledTimes(2))
-  expect(onJoined).toHaveBeenCalledOnce()
+  expect(onJoined).toHaveBeenCalledExactlyOnceWith('acme-AB12')
 })

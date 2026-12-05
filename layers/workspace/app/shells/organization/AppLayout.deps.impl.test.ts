@@ -140,3 +140,20 @@ test('selects the organization from the url when only the organization cookie is
   assert.equal(result.status, 'success')
   assert.include(paths(), '/api/organizations/login')
 })
+
+test('counts the workspace tour from before the split as seen for each new tour', async () => {
+  const { client } = createTestApiClient((_request, path) =>
+    path === '/api/user/onboarding/AppLayoutV1' ? { status: 'Completed' } : { status: null },
+  )
+
+  const tours = createAppLayoutDeps(client).tours
+
+  assert.equal(await tours.basics.loadStatus(), 'completed')
+  assert.equal(await tours.admin.loadStatus(), 'completed')
+})
+
+test('shows a new tour to a user who never saw the old one', async () => {
+  const { client } = createTestApiClient(() => ({ status: null }))
+
+  assert.isUndefined(await createAppLayoutDeps(client).tours.createSpaces.loadStatus())
+})

@@ -1,11 +1,41 @@
 import type { ApiClient } from '#infrastructure/api/client'
+import type { components } from '#infrastructure/api/generated'
 import { isApiError, request } from '#infrastructure/api/request'
 import { mapIssueAttributes } from '#layers/workspace/app/shared/components/IssueAttributeFields/IssueAttributeFields.deps.impl'
+import type { TourStateDeps, TourStatus } from '#layers/workspace/app/shared/composables/useTour'
 import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 import { getOrganizationKey } from '#layers/workspace/app/shared/utils/organizationKey'
 import { createFeedbackDialogDeps } from '#layers/workspace/app/shells/organization/components/FeedbackDialog/FeedbackDialog.deps.impl'
 
 import type { AppLayoutDeps, AppLayoutProblem, AppLayoutResult } from './AppLayout.deps'
+
+type OnboardingId = components['schemas']['OnboardingId']
+
+const loadTourStatus = async (
+  client: ApiClient,
+  onboardingId: OnboardingId,
+): Promise<TourStatus | undefined> => {
+  const onboarding = await request(
+    client.GET('/api/user/onboarding/{onboardingId}', { params: { path: { onboardingId } } }),
+  ).catch(() => undefined)
+  const status = onboarding?.status
+  return status === 'Completed' ? 'completed' : status === 'Dismissed' ? 'dismissed' : undefined
+}
+
+// A tour is optional: a failure to load or save its state never reaches the layout. Whoever saw the
+// single workspace tour from before BRD-398 (AppLayoutV1) has seen what each of these shows.
+const createTourState = (client: ApiClient, onboardingId: OnboardingId): TourStateDeps => ({
+  loadStatus: async () =>
+    (await loadTourStatus(client, onboardingId)) ?? (await loadTourStatus(client, 'AppLayoutV1')),
+  saveStatus: async (status) => {
+    await request(
+      client.PUT('/api/user/onboarding/{onboardingId}', {
+        body: { status: status === 'completed' ? 'Completed' : 'Dismissed' },
+        params: { path: { onboardingId } },
+      }),
+    ).catch(() => undefined)
+  },
+})
 
 const toProblem = (status: number): AppLayoutProblem => {
   if (status === 401) {
@@ -95,6 +125,12 @@ export const createAppLayoutDeps = (client: ApiClient): AppLayoutDeps => ({
   logout: async () => {
     await request(client.POST('/api/user/logout')).catch(() => undefined)
   },
+  tours: {
+    admin: createTourState(client, 'AdminV1'),
+    basics: createTourState(client, 'BasicsV1'),
+    createSpaces: createTourState(client, 'CreateSpacesV1'),
+  },
+
   // Every failure is a problem the layout routes to: sign in, no access or a failed load.
   view: async ({ organizationKey, signal }) => {
     try {

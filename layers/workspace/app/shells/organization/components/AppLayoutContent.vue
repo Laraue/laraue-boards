@@ -8,6 +8,7 @@
         <NuxtLink
           :aria-label="`${t('switchOrganization')}. ${t('currentOrganization')}: ${viewModel.organization.name}`"
           class="organization-select"
+          data-tour="organization-switcher"
           :title="t('switchOrganization')"
           to="/organizations">
           <BaseAvatar
@@ -27,6 +28,7 @@
           :class="{
             active: active('organizations-organizationKey-issues'),
           }"
+          data-tour="all-issues"
           :to="organizationRoutes.issues()">
           <IconClipboardList />
           {{ t('allIssues') }}
@@ -37,13 +39,15 @@
           <IconHistory />
           {{ t('history') }}
         </NuxtLink>
-        <div class="nav-title">
+        <div
+          class="nav-title"
+          data-tour="spaces">
           {{ t('spaces') }}
         </div>
         <p
           v-if="viewModel.spaces.length === 0"
           class="nav-hint">
-          {{ t('spaceHint') }}
+          {{ viewModel.organization.canCreateSpaces ? t('spaceHint') : t('spaceHintNoAccess') }}
         </p>
         <div
           v-for="space in viewModel.spaces"
@@ -58,6 +62,7 @@
         </div>
         <NuxtLink
           v-if="viewModel.organization.canCreateSpaces"
+          data-tour="create-space"
           exact-active-class="active"
           :to="organizationRoutes.newSpace()">
           <IconPlus />
@@ -67,17 +72,17 @@
           <NuxtLink
             v-if="adminHome"
             :class="{ active: within('organizations-organizationKey-admin') }"
+            data-tour="organization-settings"
             :to="adminHome">
             <IconSettings />
             {{ t('admin') }}
           </NuxtLink>
-          <NuxtLink
-            :class="{ active: within('organizations-organizationKey-retro') }"
-            :to="organizationRoutes.retros()">
-            <RetroIcon />
-            {{ t('retro') }}
-            <BaseBadge variant="outline">{{ t('alpha') }}</BaseBadge>
-          </NuxtLink>
+          <button
+            type="button"
+            @click="openFeedback">
+            <IconMessageReport />
+            {{ t('feedback') }}
+          </button>
           <a
             :aria-label="t('documentationNewTab')"
             class="sidebar-documentation"
@@ -86,13 +91,11 @@
             target="_blank">
             <IconBook />
             {{ t('documentation') }}
+            <!-- Opens the public docs in a new tab, unlike every other item here. -->
+            <IconExternalLink
+              aria-hidden="true"
+              class="external-mark" />
           </a>
-          <button
-            type="button"
-            @click="openFeedback">
-            <IconMessageReport />
-            {{ t('feedback') }}
-          </button>
         </div>
       </nav>
       <div class="sidebar-footer">
@@ -186,6 +189,7 @@
 <script setup lang="ts">
 import {
   IconBook,
+  IconExternalLink,
   IconBuilding,
   IconClipboardList,
   IconHistory,
@@ -208,12 +212,11 @@ import BrandLogo from '#layers/core/app/branding/BrandLogo.vue'
 import { useAvailableLocales, useI18n } from '#layers/core/app/i18n/useI18n'
 import { useAppPreferences } from '#layers/core/app/preferences/useAppPreferences'
 import BaseAvatar from '#layers/core/app/ui/components/BaseAvatar.vue'
-import BaseBadge from '#layers/core/app/ui/components/BaseBadge.vue'
 import BaseMenu from '#layers/core/app/ui/components/BaseMenu.vue'
 import BaseMenuItem from '#layers/core/app/ui/components/BaseMenuItem.vue'
 import BaseMenuSeparator from '#layers/core/app/ui/components/BaseMenuSeparator.vue'
 import { useSidebarOpen } from '#layers/workspace/app/shared/composables/useSidebarOpen'
-import { RetroIcon, SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import { SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
 import type {
   OrganizationRouteName,
   OrganizationRoutes,
@@ -246,7 +249,6 @@ const { locale, t } = useI18n({
   en: {
     admin: 'Admin',
     allIssues: 'All issues',
-    alpha: 'alpha',
     closeMenu: 'Close menu',
     createSpace: 'Create space',
     currentOrganization: 'Current organization',
@@ -259,8 +261,8 @@ const { locale, t } = useI18n({
     logOut: 'Log out',
     mainNavigation: 'Main navigation',
     organizationProfile: 'Organization profile',
-    retro: 'Retro',
     spaceHint: 'A space groups the boards and issues of one project. Create one to start.',
+    spaceHintNoAccess: 'No spaces you can see yet. The organization’s admins give access.',
     spaces: 'Spaces',
     switchOrganization: 'Switch organization',
     tariffUnavailable: 'Tariff unavailable',
@@ -270,7 +272,6 @@ const { locale, t } = useI18n({
   ru: {
     admin: 'Админка',
     allIssues: 'Все задачи',
-    alpha: 'альфа',
     closeMenu: 'Закрыть меню',
     createSpace: 'Создать пространство',
     currentOrganization: 'Текущая организация',
@@ -283,8 +284,8 @@ const { locale, t } = useI18n({
     logOut: 'Выйти',
     mainNavigation: 'Главная навигация',
     organizationProfile: 'Профиль в организации',
-    retro: 'Ретро',
     spaceHint: 'В пространстве собраны доски и задачи проекта. Создайте его, чтобы начать.',
+    spaceHintNoAccess: 'Видимых вам пространств пока нет. Доступ дают администраторы организации.',
     spaces: 'Пространства',
     switchOrganization: 'Сменить организацию',
     tariffUnavailable: 'Тариф недоступен',
@@ -399,6 +400,12 @@ aside > nav button.active {
   color: var(--color-accent);
 }
 
+.external-mark {
+  height: 14px;
+  margin-left: auto;
+  width: 14px;
+}
+
 .nav-hint {
   color: var(--color-muted);
   font-size: var(--font-size-small);
@@ -485,7 +492,7 @@ main :deep(.page-load-state) {
   background: var(--color-soft);
 }
 
-/* Retro, the docs and feedback live together at the bottom, away from the settings block. */
+/* The docs and feedback live together at the bottom, away from the settings block. */
 .sidebar-bottom {
   display: grid;
   gap: var(--space-1);

@@ -1,0 +1,151 @@
+import type { Ref } from 'vue'
+
+import { useI18n } from '#layers/core/app/i18n/useI18n'
+import type { TourStep } from '#layers/workspace/app/shared/composables/useTour'
+import { useTour } from '#layers/workspace/app/shared/composables/useTour'
+
+import type { AppLayoutData, WorkspaceTourStates } from './AppLayout.deps'
+
+/** Any admin right: what puts the Admin link in the sidebar. */
+const hasAdminRights = ({ organization }: AppLayoutData): boolean =>
+  organization.canUpdate ||
+  organization.canManage ||
+  organization.canManageAttributes ||
+  organization.canMassMove ||
+  organization.canViewBilling
+
+/**
+ * The user's workspace tours (BRD-398). Each runs the first time the user can do what it shows, in
+ * whichever organization that is: the basics once they see a space (a member who just joined sees
+ * none until an admin gives access), creating spaces once they may, the admin section once they have
+ * any admin right. Due at once, they run as one sequence in that order.
+ */
+export const useWorkspaceTours = (
+  data: Readonly<Ref<AppLayoutData | undefined>>,
+  states: WorkspaceTourStates,
+): void => {
+  const { t } = useI18n({
+    en: {
+      adminAttributes: 'Set up the fields issues have.',
+      adminBilling: 'See the plan and payments.',
+      adminDescription: 'Here you manage {organization}.',
+      adminMembers:
+        'Invite people and choose which spaces each of them sees: someone who joins sees nothing until you give them access.',
+      adminMove: 'Move issues between spaces in bulk.',
+      adminSettings: 'Rename the organization and change its settings.',
+      adminTitle: 'Organization admin',
+      createSpaceDescription:
+        'Create a space for each project or area of work. It starts with a backlog; add boards when you plan the work.',
+      createSpaceTitle: 'Spaces for your projects',
+      issuesDescription:
+        'An issue is a task or request. All issues shows them across every space you can see, so nothing gets lost between projects.',
+      issuesTitle: 'Issues are your tasks',
+      organizationDescription:
+        'Switch between organizations here. {organization} has its own spaces and issues, and your personal organization is for your own tasks.',
+      organizationTitle: 'Your organizations',
+      spacesDescription:
+        'A space is a project or an area of work. Its backlog keeps issues you haven’t planned yet, and its boards show what stage each issue is at.',
+      spacesTitle: 'Spaces, backlog, and boards',
+    },
+    ru: {
+      adminAttributes: 'Настраивайте поля задач.',
+      adminBilling: 'Смотрите тариф и платежи.',
+      adminDescription: 'Здесь вы управляете организацией {organization}.',
+      adminMembers:
+        'Приглашайте людей и выбирайте, какие пространства видит каждый: присоединившийся не видит ничего, пока вы не дадите доступ.',
+      adminMove: 'Переносите задачи между пространствами пачкой.',
+      adminSettings: 'Меняйте название и настройки организации.',
+      adminTitle: 'Администрирование',
+      createSpaceDescription:
+        'Создавайте пространство для каждого проекта или направления работы. Сначала в нём есть бэклог, а доски добавляйте, когда планируете работу.',
+      createSpaceTitle: 'Пространства для проектов',
+      issuesDescription:
+        'Задача — это поручение или запрос. На странице «Все задачи» они собраны из всех видимых вам пространств, чтобы ничего не потерялось между проектами.',
+      issuesTitle: 'Задачи — это ваша работа',
+      organizationDescription:
+        'Здесь можно переключаться между организациями. У {organization} свои пространства и задачи, а личная организация — для ваших собственных.',
+      organizationTitle: 'Ваши организации',
+      spacesDescription:
+        'Пространство — это проект или направление работы. В его бэклоге лежат задачи, которые ещё не запланированы, а на досках видно, на каком этапе каждая задача.',
+      spacesTitle: 'Пространства, бэклог и доски',
+    },
+  })
+
+  const basicsSteps = (current: AppLayoutData): TourStep[] => [
+    {
+      description: t('organizationDescription', { organization: current.organization.name }),
+      placement: 'right',
+      target: '[data-tour="organization-switcher"]',
+      title: t('organizationTitle'),
+    },
+    {
+      description: t('issuesDescription'),
+      placement: 'right',
+      target: '[data-tour="all-issues"]',
+      title: t('issuesTitle'),
+    },
+    {
+      description: t('spacesDescription'),
+      placement: 'right',
+      target: '[data-tour="spaces"]',
+      title: t('spacesTitle'),
+    },
+  ]
+
+  // Only what this user can reach in the admin section.
+  const adminSteps = ({ organization }: AppLayoutData): TourStep[] => [
+    {
+      description: [
+        t('adminDescription', { organization: organization.name }),
+        organization.canManage && t('adminMembers'),
+        organization.canUpdate && t('adminSettings'),
+        organization.canManageAttributes && t('adminAttributes'),
+        organization.canMassMove && t('adminMove'),
+        organization.canViewBilling && t('adminBilling'),
+      ]
+        .filter(Boolean)
+        .join(' '),
+      placement: 'right',
+      target: '[data-tour="organization-settings"]',
+      title: t('adminTitle'),
+    },
+  ]
+
+  const when =
+    (condition: (current: AppLayoutData) => boolean) =>
+    (): boolean =>
+      data.value !== undefined && condition(data.value)
+  const stepsOf =
+    (build: (current: AppLayoutData) => TourStep[]) =>
+    (): TourStep[] =>
+      data.value ? build(data.value) : []
+
+  useTour({
+    // The sidebar is a drawer on a phone, so the tours are for wider screens.
+    ready: () => import.meta.client && data.value !== undefined && innerWidth > 760,
+    tours: [
+      {
+        due: when((current) => current.spaces.length > 0),
+        state: states.basics,
+        steps: stepsOf(basicsSteps),
+      },
+      {
+        due: when((current) => current.organization.canCreateSpaces),
+        state: states.createSpaces,
+        steps: () => [
+          {
+            description: t('createSpaceDescription'),
+            placement: 'right',
+            target: '[data-tour="create-space"]',
+            title: t('createSpaceTitle'),
+          },
+        ],
+      },
+      {
+        due: when(hasAdminRights),
+        state: states.admin,
+        steps: stepsOf(adminSteps),
+      },
+    ],
+  })
+}

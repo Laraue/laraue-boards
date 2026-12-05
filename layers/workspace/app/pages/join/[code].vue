@@ -25,8 +25,12 @@ const code = computed(() => String(route.params.code))
 const client = useApiClient({})
 const deps = createJoinOrganizationPageDeps(client, readSignUpSourceUrls)
 
-const onJoined = async (): Promise<void> => {
+// Straight into the organization the invite was for (BRD-398), not the picker.
+const onJoined = async (organizationKey: string): Promise<void> => {
   clearNuxtData()
-  await navigateTo('/organizations')
+  await navigateTo({
+    name: 'organizations-organizationKey-issues',
+    params: { organizationKey },
+  })
 }
 </script>

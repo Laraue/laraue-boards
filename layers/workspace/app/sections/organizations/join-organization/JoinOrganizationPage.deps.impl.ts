@@ -3,6 +3,7 @@ import { isApiError, request } from '#infrastructure/api/request'
 import type { SignUpSourceUrls } from '#layers/core/app/analytics/signUpSourceUrls/signUpSourceUrls'
 import { createGoogleSignInButtonDeps } from '#layers/workspace/app/sections/auth/shared/components/GoogleSignInButton/GoogleSignInButton.deps.impl'
 import { createTelegramSignInButtonDeps } from '#layers/workspace/app/sections/auth/shared/components/TelegramSignInButton/TelegramSignInButton.deps.impl'
+import { getOrganizationKey } from '#layers/workspace/app/shared/utils/organizationKey'
 import { loadTelegramMiniAppData } from '#layers/workspace/app/shared/utils/loadTelegramMiniAppData'
 
 import type { JoinOrganizationPageDeps } from './JoinOrganizationPage.deps'
@@ -16,16 +17,15 @@ export const createJoinOrganizationPageDeps = (
   // A visitor who is not signed in yet is told to sign in rather than shown a failure.
   join: async ({ code }) => {
     try {
-      await request(
+      const organization = await request(
         client.POST('/api/organizations/join/{code}', {
           params: { path: { code } },
-          parseAs: 'text',
         }),
       )
-      return 'joined'
+      return { organizationKey: getOrganizationKey(organization), status: 'joined' }
     } catch (error) {
       if (isApiError(error, 401)) {
-        return 'sign-in-required'
+        return { status: 'sign-in-required' }
       }
       throw error
     }

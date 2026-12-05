@@ -121,7 +121,8 @@ const { t } = useI18n({
     createLink: 'Create a new link',
     invitationLink: 'Invitation link',
     invite: 'Invite',
-    inviteDescription: 'Anyone with this link can join the organization.',
+    inviteDescription:
+      'Anyone with this link can join the organization. A new member sees no space until you open them in the members list and give access.',
     invitePeople: 'Invite people',
     loadError: 'Could not load permissions',
     loading: 'Loading permissions…',
@@ -137,7 +138,8 @@ const { t } = useI18n({
     createLink: 'Создать новую ссылку',
     invitationLink: 'Ссылка-приглашение',
     invite: 'Пригласить',
-    inviteDescription: 'Любой пользователь с этой ссылкой сможет присоединиться к организации.',
+    inviteDescription:
+      'Любой пользователь с этой ссылкой сможет присоединиться к организации. Новый участник не видит пространств, пока вы не откроете его в списке участников и не дадите доступ.',
     invitePeople: 'Пригласить участников',
     loadError: 'Не удалось загрузить права доступа',
     loading: 'Загрузка прав доступа…',

@@ -35,6 +35,7 @@ import type {
 import AppLayoutContent from '#layers/workspace/app/shells/organization/components/AppLayoutContent.vue'
 import PageLoadState from '#layers/workspace/app/shells/organization/components/PageLoadState.vue'
 import { appLayoutDataKey } from '#layers/workspace/app/shells/organization/useAppLayoutData'
+import { useWorkspaceTours } from '#layers/workspace/app/shells/organization/useWorkspaceTours'
 
 const props = defineProps<{
   deps: AppLayoutDeps
@@ -78,6 +79,7 @@ const query = await useAsyncData(
 const data = computed(() =>
   query.data.value?.status === 'success' ? query.data.value.data : undefined,
 )
+useWorkspaceTours(data, props.deps.tours)
 const problem = computed(() =>
   query.data.value?.status === 'problem' ? query.data.value.problem : undefined,
 )

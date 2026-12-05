@@ -1,3 +1,5 @@
+import type { TourStateDeps } from '#layers/workspace/app/shared/composables/useTour'
+
 export type OrganizationPickerItem = {
   canLeave: boolean
   color: string
@@ -17,5 +19,6 @@ export type OrganizationEntry = {
 export type OrganizationPickerPageDeps = {
   leave: (input: { id: string }) => Promise<void>
   select: (input: { organizationId: string }) => Promise<OrganizationEntry>
+  tour: TourStateDeps
   view: (input: { signal?: AbortSignal }) => Promise<OrganizationPickerItem[]>
 }
