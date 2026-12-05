@@ -45,7 +45,7 @@ Share the link when you want to take someone straight to the issue, rather than 
 
 ## Creating issues
 
-**From a Telegram message** — forward any message to the Laraue Boards bot, or send it directly in a chat you've linked to Boards. Unless the chat is linked to a specific destination, the issue lands on the default board in your **personal organization**'s Backlog, and the bot reacts with 👍 to confirm. Its title is the first line of the message (just the first sentence, without markdown marks); a photo or video without a caption gets a name like `image-20260930-101500-Chat name`.
+**From a Telegram message** — forward any message to the Laraue Boards bot, or send it directly in a chat you've linked to Boards. Unless the chat is linked to a specific destination, the issue lands on the default board in your **personal organization**'s Backlog, and the bot confirms with a reply linking to the new card, or with 👍 if the chat is [set to reactions](/documentation/integrations/telegram-chat-settings#reply-mode). Its title is the first line of the message (just the first sentence, without markdown marks); a photo or video without a caption gets a name like `image-20260930-101500-Chat name`.
 
 Linking a chat — a group, a supergroup, or even your own private chat with the bot — points it at a specific organization, space, epic, and status instead, with a choice of saving every message automatically or only the ones you save yourself with `/save`. See [Linking a Telegram chat to Boards](/documentation/integrations/telegram-linking).
 
