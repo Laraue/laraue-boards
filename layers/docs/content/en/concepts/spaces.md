@@ -7,12 +7,12 @@ type: documentation
 project: boards
 order: 3
 createdAt: 2026-04-22
-updatedAt: 2026-11-05
+updatedAt: 2026-12-05
 ---
 
 A Space is a label that groups related boards together. If you work on multiple products, clients, or areas, spaces keep your navigation clean by letting you focus on one context at a time.
 
-The first time you log in, you already have a space set up for you, with a default board and a Backlog inside it. Create more spaces whenever you want to separate a new project, client, or area from the rest.
+The first time you log in, you already have a space set up for you — **My tasks**, with its Backlog and a **Getting started** board. Create more spaces whenever you want to separate a new project, client, or area from the rest.
 
 ## The space overview
 
@@ -27,7 +27,7 @@ Each board card in the grid shows a segmented progress bar and a breakdown by st
 In the sidebar, under **Spaces**, tap **+ Create space**. Fill in:
 
 - **Name** — e.g. "Mobile App", "Marketing", "Client: Acme"
-- **Key** — a short identifier used in issue keys, e.g. `MOB`
+- **Key** — three Latin letters used in issue keys, e.g. `MOB`. It's suggested from the first three Latin letters of the name; if the name has fewer, type it yourself
 - **Color** — shown as a colored dot throughout the interface
 
 ## Switching spaces

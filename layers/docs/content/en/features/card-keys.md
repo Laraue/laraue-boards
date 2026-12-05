@@ -7,13 +7,13 @@ type: documentation
 project: boards
 order: 4
 createdAt: 2026-04-22
-updatedAt: 2026-08-07
+updatedAt: 2026-12-05
 ---
 Every issue gets a unique key — a short identifier like `WRK-42` or `MOB-7`. Keys let you reference specific issues in conversation, or link to them directly.
 
 ## How keys are generated
 
-The key has two parts: three letters from the **space** name, and a number that's sequential within that space. `WRK-1`, `WRK-2`, `MOB-14` — the numbering belongs to the space, not to any individual board inside it.
+The key has two parts: the **space** key — three Latin letters, suggested from the space's name when you create it and changeable in the space settings — and a number that's sequential within that space. `WRK-1`, `WRK-2`, `MOB-14` — the numbering belongs to the space, not to any individual board inside it.
 
 An epic (board) has no key of its own — it works with an internal id only.
 

@@ -7,13 +7,13 @@ type: documentation
 project: boards
 order: 2
 createdAt: 2026-10-01
-updatedAt: 2026-11-19
+updatedAt: 2026-12-05
 ---
 Telegram is where you read interesting links, get ideas and receive requests — and Saved Messages is where they disappear: easy to save, hard to find. This guide turns what you forward into a board you can search and sort, so a link saved today is still easy to find in three months.
 
 ## How it works
 
-Forward any message to [@msgboard_bot](https://t.me/msgboard_bot). It becomes an issue in your personal organization, in the Backlog of its first space (the Default Space, unless you renamed it), and the bot replies with a link to the new card (or puts 👍 on the message, if you've switched to reactions). Text, links, photos, videos and albums all work.
+Forward any message to [@msgboard_bot](https://t.me/msgboard_bot). It becomes an issue in your personal organization, in the Backlog of its first space (My tasks, or Default Space in accounts created before December 2026, unless you renamed it), and the bot replies with a link to the new card (or puts 👍 on the message, if you've switched to reactions). Text, links, photos, videos and albums all work.
 
 ![A forwarded message in Telegram with the bot's reaction confirming it was saved](https://laraue.com/static/images/blog/docs/laraue-boards/message-board-bot-processed-message.jpg)
 

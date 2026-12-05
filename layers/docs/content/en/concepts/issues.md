@@ -6,7 +6,7 @@ type: documentation
 project: boards
 order: 1
 createdAt: 2026-04-22
-updatedAt: 2026-11-03
+updatedAt: 2026-12-05
 ---
 An issue is the core unit of work in Laraue Boards. Every task, request, bug report, or action item is an issue. What makes Laraue Boards different is where issues come from: most of them start as Telegram messages.
 
@@ -27,7 +27,7 @@ Every issue has:
 
 ## Issue keys
 
-Every issue receives a key based on its space, not its board: three letters from the space name, followed by a number that is sequential within that space — for example `WRK-1`, `WRK-2`, `MOB-14`. Moving an issue to a different board inside the same space does not change its key. Only moving it to a different space would.
+Every issue receives a key based on its space, not its board: the space's key (three Latin letters), followed by a number that is sequential within that space — for example `WRK-1`, `WRK-2`, `MOB-14`. Moving an issue to a different board inside the same space does not change its key. Only moving it to a different space would.
 
 Issue keys let you reference tasks in conversation. Write "see WRK-42" in a Telegram message and everyone on the team knows exactly which task you mean, without needing to share a link.
 
@@ -45,7 +45,7 @@ Share the link when you want to take someone straight to the issue, rather than 
 
 ## Creating issues
 
-**From a Telegram message** — forward any message to the Laraue Boards bot, or send it directly in a chat you've linked to Boards. Unless the chat is linked to a specific destination, the issue lands on the default board in your **personal organization**'s Backlog, and the bot reacts with 👍 to confirm. Its title is the first line of the message (just the first sentence, without markdown marks); a photo or video without a caption gets a name like `image-20260930-101500-Chat name`.
+**From a Telegram message** — forward any message to the Laraue Boards bot, or send it directly in a chat you've linked to Boards. Unless the chat is linked to a specific destination, the issue lands on the default board in your **personal organization**'s Backlog, and the bot confirms with a reply linking to the new card, or with 👍 if the chat is [set to reactions](/documentation/integrations/telegram-chat-settings#reply-mode). Its title is the first line of the message (just the first sentence, without markdown marks); a photo or video without a caption gets a name like `image-20260930-101500-Chat name`.
 
 Linking a chat — a group, a supergroup, or even your own private chat with the bot — points it at a specific organization, space, epic, and status instead, with a choice of saving every message automatically or only the ones you save yourself with `/save`. See [Linking a Telegram chat to Boards](/documentation/integrations/telegram-linking).
 

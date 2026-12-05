@@ -7,13 +7,13 @@ type: documentation
 project: boards
 order: 1
 createdAt: 2026-04-22
-updatedAt: 2026-10-28
+updatedAt: 2026-12-05
 ---
 An organization lets multiple people share boards and collaborate on the same issues. Setting one up takes under two minutes.
 
 ## Step 1 — Create the organization
 
-From the organization selection screen (shown right after login, or reachable anytime from the dropdown at the top of the sidebar), tap **+ Create organization**.
+Open the organization selection screen with **Switch organization** at the top of the sidebar, and tap **+ Create organization**.
 
 Fill in:
 - **Name** — your company, team, or project name
@@ -26,23 +26,19 @@ Tap **Create organization**. You are immediately set as the Owner.
 
 The slug you enter isn't used as-is: a random postfix is appended to it to form the organization's actual key, so it can't be guessed.
 
-## Step 2 — Enter the organization
+The organization starts with one space named after it. Its key — the prefix of every issue key in it — is the first three Latin letters of the name: **Acme Studio** gives `ACM`, so issues are `ACM-1`, `ACM-2`. If the name has fewer than three Latin letters, the form asks you to type the key. You can rename the space and change its key later in the space settings.
 
-Tap the organization on the selection screen, or pick it from the sidebar dropdown. Any boards or spaces you create here are visible to members you invite, according to the permissions you give them.
+## Step 2 — Share the invite link
 
-![The organization selection screen, listing Personal and a team organization, with a Create organization button](https://laraue.com/static/images/blog/docs/laraue-boards/login-organization.jpg)
-
-## Step 3 — Share the invite link
-
-Open **Admin → Permissions** in the sidebar. The invite link is already there, generated when you created the organization — there's nothing to set up.
+Once the organization is created, Boards opens **Admin → Permissions** with the invite link — it's generated together with the organization, so there's nothing to set up. You can come back to it anytime from **Admin** in the sidebar.
 
 ![The Invite people card with the invite link](https://laraue.com/static/images/blog/docs/laraue-boards/invite-link.jpg)
 
 Copy the link and send it to your teammate in Telegram, or however you prefer. When they open it and accept, they join the organization.
 
-## Step 4 — Configure their access
+## Step 3 — Configure their access
 
-A new member starts with **no permissions at all** — they can't see anything in the organization until you grant access. Open **Admin → Permissions**, find them in the member list, and tap through to their permissions page to set up what they can do. See [Permissions management](/documentation/working-in-a-team/permissions) for the full breakdown.
+A new member starts with **no permissions at all** — they can't see anything in the organization until you grant access. Until then they see a screen saying they've joined and are waiting for an admin to give them access. Open **Admin → Permissions**, find them in the member list, and tap through to their permissions page to set up what they can do. See [Permissions management](/documentation/working-in-a-team/permissions) for the full breakdown.
 
 ## Managing the invite link
 
