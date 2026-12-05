@@ -45,8 +45,12 @@ it('suggests the key from the name until the user types one', async () => {
   await mount(vi.fn<CreateSpacePageDeps['create']>(), vi.fn<(spaceKey: string) => void>())
   const key = page.getByLabelText('Key')
 
+  await page.getByLabelText('Name').fill('Acme')
+  await expect.element(key).toHaveValue('ACM')
+
+  // No three Latin letters to take the key from: it is left to type.
   await page.getByLabelText('Name').fill('Ромашка')
-  await expect.element(key).toHaveValue('ROM')
+  await expect.element(key).toHaveValue('')
 
   await key.fill('flw')
   await page.getByLabelText('Name').fill('Flowers')

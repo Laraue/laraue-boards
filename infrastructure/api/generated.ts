@@ -4652,6 +4652,7 @@ export interface components {
             name: string;
             slug: string;
             color: string;
+            spaceKey?: null | string;
         };
         CreateOrganizationResponse: {
             /** Format: int64 */

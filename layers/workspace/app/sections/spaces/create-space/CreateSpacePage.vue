@@ -77,7 +77,7 @@ import {
   SPACE_KEY_LENGTH,
   SPACE_KEY_PATTERN,
   suggestSpaceKey,
-} from '#layers/workspace/app/sections/spaces/shared/spaceKey'
+} from '#layers/workspace/app/shared/utils/spaceKey'
 import AppColorPicker from '#layers/workspace/app/shared/components/AppColorPicker.vue'
 import AppPage from '#layers/workspace/app/shared/components/AppPage.vue'
 import PageHeader from '#layers/workspace/app/shared/components/PageHeader/PageHeader.vue'

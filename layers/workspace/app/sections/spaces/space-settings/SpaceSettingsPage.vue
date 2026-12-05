@@ -130,7 +130,7 @@ import { useConfirm } from '#layers/core/app/ui/composables/useConfirm'
 import {
   SPACE_KEY_LENGTH,
   SPACE_KEY_PATTERN,
-} from '#layers/workspace/app/sections/spaces/shared/spaceKey'
+} from '#layers/workspace/app/shared/utils/spaceKey'
 import SpaceAboutFields from '#layers/workspace/app/sections/spaces/space-settings/components/SpaceAboutFields/SpaceAboutFields.vue'
 import type {
   SpaceLinkDraft,

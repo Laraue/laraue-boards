@@ -109,3 +109,27 @@ it('blocks the slugs the backend refuses without calling it', async () => {
 
   expect(create).not.toHaveBeenCalled()
 })
+
+it('asks for the space key when the name has no three Latin letters to take it from', async () => {
+  const create = vi.fn<CreateOrganizationPageDeps['create']>(async () => created)
+
+  await mount(create)
+
+  await page.getByLabelText('Name').fill('Acme')
+  await expect.element(page.getByLabelText('Space key')).not.toBeInTheDocument()
+
+  await page.getByLabelText('Name').fill('Ромашка')
+  await page.getByLabelText('Slug').fill('romashka')
+  await page.getByRole('button', { name: 'Create organization' }).click()
+  expect(create).not.toHaveBeenCalled()
+
+  await page.getByLabelText('Space key').fill('rom')
+  await page.getByRole('button', { name: 'Create organization' }).click()
+
+  expect(create).toHaveBeenCalledWith({
+    color: DEFAULT_COLOR,
+    name: 'Ромашка',
+    slug: 'romashka',
+    spaceKey: 'ROM',
+  })
+})
