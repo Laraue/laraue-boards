@@ -42,7 +42,7 @@ import { nextTick, ref } from 'vue'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 
 // The Product Hunt demo on the Laraue YouTube channel, made in laraue-boards-videos.
-const videoId = '2_myvbHysJc'
+const videoId = 'bQ9YKwX6UmM'
 
 const playing = ref(false)
 const player = ref<HTMLIFrameElement>()
