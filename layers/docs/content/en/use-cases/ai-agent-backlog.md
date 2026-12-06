@@ -12,7 +12,7 @@ updatedAt: 2026-12-06
 ---
 An AI coding agent works on your code, but the list of what to build usually lives somewhere else — so you end up copying bug reports into the chat and status updates back out. Laraue Boards removes that step: the agent reads your backlog, creates cards and moves them while it works.
 
-![Video: Claude Code reads the board over MCP, adds a bug and moves an issue to In progress](https://youtu.be/6s0JcGa7ylU)
+![Video: Claude Code reads the board over MCP, adds a bug and moves an issue to In progress](https://youtu.be/s8dNO2nVoFo)
 
 ## What is an MCP server?
 
