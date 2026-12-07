@@ -25,6 +25,10 @@ There are two ways to connect to it:
 - **Sign in (OAuth)** — for Claude, Claude Code and Codex. The client opens Boards in the browser, you choose the organization and click **Allow**. There is nothing to copy: Boards creates a key for that client on its own.
 - **API key** — for Cursor, scripts and any other MCP client, or if you simply prefer it. Create an [API key](/documentation/integrations/api-keys) in **Organization profile → API keys** and send it in the `X-Api-Key` request header.
 
+This is what Boards shows when a client asks you to sign in, here for Claude Code:
+
+![The Boards consent screen for Claude Code: an organization picker with Allow and Deny buttons](https://laraue.com/static/images/blog/docs/laraue-boards/boards-oauth-consent-en.png)
+
 ## Connecting in Claude
 
 Laraue Boards is published in Claude's connector directory, which is the easiest way to connect on the web and on desktop. Open **Settings → Connectors**, browse the directory, find **Laraue Boards** and click **Connect**. Claude opens Boards: sign in if you aren't yet, choose the organization and click **Allow**.
