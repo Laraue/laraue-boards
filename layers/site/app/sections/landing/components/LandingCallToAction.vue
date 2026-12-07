@@ -40,7 +40,7 @@ const { t } = useI18n({
   en: {
     cta2_sub: "It's already in your Telegram. Open the bot and try it — no signup, no setup.",
     cta2_title: 'Send your first message\nright now',
-    cta_sub: 'Free and open source. Works in 30 seconds.',
+    cta_sub: 'Free to start. Works in 30 seconds.',
     cta_title: 'Your work deserves\nbetter than chat history',
     open_app: 'Open App',
     try_bot: 'Try it in Telegram',
@@ -48,7 +48,7 @@ const { t } = useI18n({
   ru: {
     cta2_sub: 'Бот уже в Telegram: откройте его и попробуйте, без регистрации и настройки.',
     cta2_title: 'Отправьте первое сообщение\nпрямо сейчас',
-    cta_sub: 'Бесплатно, код открыт. Начать можно за полминуты.',
+    cta_sub: 'Начать можно бесплатно и за полминуты.',
     cta_title: 'Пусть заметки не теряются\nв переписке',
     open_app: 'Открыть приложение',
     try_bot: 'Попробовать в Telegram',

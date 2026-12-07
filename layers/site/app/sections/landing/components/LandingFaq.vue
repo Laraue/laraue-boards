@@ -69,8 +69,8 @@ const { t } = useI18n({
       'The Free plan is free forever. Paid plans (Plus, Team, Business) have higher limits. See the pricing section for prices and purchase availability. The AI features (/aisave and the AI in the web app) run on tokens: the Free plan includes 25,000 a month, each paid plan includes more, and the documentation explains how they are spent.',
     faq1q: 'Is it free?',
     faq2a:
-      'Yes. Both the backend and the frontend are public on GitHub, so you can read exactly what happens to a message after you send it.',
-    faq2q: 'Is it really open source?',
+      'Yes. Both the backend and the frontend are public on GitHub, so you can read exactly what happens to a message after you send it. The code is source available: free for noncommercial use, while commercial use needs a license.',
+    faq2q: 'Can I read the source code?',
     faq3a:
       'Saved Messages is a great place to save something quickly, but a bad place to find it later. Laraue Boards is the alternative: it keeps the saving just as easy and gives what you saved a board, columns and statuses.',
     faq3q: "What's a good alternative to Telegram Saved Messages?",
@@ -112,8 +112,8 @@ const { t } = useI18n({
       'Да, бесплатный тариф не ограничен по времени. Платные тарифы (Plus, Team, Business) предлагают более высокие лимиты. Цены и доступность оплаты указаны в разделе тарифов. Функции ИИ (/aisave и ИИ в веб-приложении) расходуют токены: на бесплатном тарифе их 25 000 в месяц, на платных — больше. Как они расходуются, написано в документации.',
     faq1q: 'Это бесплатно?',
     faq2a:
-      'Да. Бэкенд и фронтенд лежат на GitHub — можно посмотреть, что происходит с сообщением после отправки.',
-    faq2q: 'У проекта правда открытый код?',
+      'Да. Бэкенд и фронтенд лежат на GitHub — можно посмотреть, что происходит с сообщением после отправки. Для некоммерческого использования код бесплатен, для коммерческого нужна лицензия.',
+    faq2q: 'Можно ли посмотреть исходный код?',
     faq3a:
       'В «Избранное» удобно быстро что-то отправить, но потом это трудно найти. В Laraue Boards сохранять так же просто, только сохранённое попадает на доску с колонками и статусами.',
     faq3q: 'Чем заменить «Избранное» в Telegram?',
