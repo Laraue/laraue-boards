@@ -5,8 +5,8 @@ export const githubRepositoryUrl = 'https://github.com/Laraue/Laraue.Apps.Boards
 
 // The link preview of the public pages (1200×630), with the text in each language.
 export const previewImageUrl: Record<Locale, string> = {
-  en: 'https://boards.laraue.com/preview/boards-preview-en.png',
-  ru: 'https://boards.laraue.com/preview/boards-preview-ru.png',
+  en: 'https://static.laraue.com/images/boards/boards-preview-en.png',
+  ru: 'https://static.laraue.com/images/boards/boards-preview-ru.png',
 }
 
 // What the preview image says, for its alt text: the same image on every public page, so the same alt.
