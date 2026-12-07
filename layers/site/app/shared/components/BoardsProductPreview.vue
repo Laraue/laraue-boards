@@ -16,32 +16,9 @@
       <strong>{{ t('title') }}</strong>
       <template v-if="view === 'issue'">
         <p>{{ t('report') }}</p>
-        <div class="attachment-row">
-          <div class="attachment">
-            <CheckoutPreview thumbnail />
-          </div>
-          <button
-            :aria-label="t('openPhoto')"
-            class="expand-photo"
-            :title="t('openPhoto')"
-            type="button"
-            @click="photoDialog?.showModal()">
-            <IconZoomIn aria-hidden="true" />
-          </button>
+        <div class="attachment">
+          <CheckoutPreview thumbnail />
         </div>
-        <dialog
-          ref="photoDialog"
-          :aria-label="t('openPhoto')"
-          class="photo-dialog"
-          @click.self="photoDialog?.close()">
-          <button
-            :aria-label="t('closePhoto')"
-            type="button"
-            @click="photoDialog?.close()">
-            <IconX aria-hidden="true" />
-          </button>
-          <CheckoutPreview />
-        </dialog>
       </template>
       <template v-else>
         <p>
@@ -93,21 +70,14 @@
 </template>
 
 <script setup lang="ts">
-import {
-  IconBrandTelegram,
-  IconFilter,
-  IconLayoutKanban,
-  IconZoomIn,
-  IconX,
-} from '@tabler/icons-vue'
-import { computed, useTemplateRef } from 'vue'
+import { IconBrandTelegram, IconFilter, IconLayoutKanban } from '@tabler/icons-vue'
+import { computed } from 'vue'
 
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 
 import CheckoutPreview from './CheckoutPreview.vue'
 
 const props = defineProps<{ view: 'board' | 'discussion' | 'filter' | 'issue' }>()
-const photoDialog = useTemplateRef<HTMLDialogElement>('photoDialog')
 const isIssue = computed(() => props.view === 'issue' || props.view === 'discussion')
 const { t } = useI18n({
   en: {
@@ -116,13 +86,11 @@ const { t } = useI18n({
     bug: 'Bug',
     bugs: 'Type · Bug',
     chat: 'Web Shop team',
-    closePhoto: 'Close attachment preview',
     comment: 'Confirmed on checkout. Ready for review.',
     delivery: 'Show delivery estimates',
     feature: 'Feature',
     filters: 'Filters',
     maya: 'Maya',
-    openPhoto: 'View attachment full screen',
     progress: 'In progress',
     report: 'This expired coupon still works.',
     source: 'Created via',
@@ -138,13 +106,11 @@ const { t } = useI18n({
     bug: 'Ошибка',
     bugs: 'Тип · Ошибка',
     chat: 'Команда магазина',
-    closePhoto: 'Закрыть предпросмотр вложения',
     comment: 'Проверил при оформлении заказа. Можно отдавать на ревью.',
     delivery: 'Показать сроки доставки',
     feature: 'Улучшение',
     filters: 'Фильтры',
     maya: 'Майя',
-    openPhoto: 'Открыть вложение на весь экран',
     progress: 'В работе',
     report: 'Просроченный промокод всё ещё работает.',
     source: 'Создано через',
@@ -207,72 +173,12 @@ small {
   gap: 10px;
 }
 
-.attachment-row {
-  position: relative;
-  width: fit-content;
-}
-
 .attachment {
   border: 1px solid var(--color-divider);
   border-radius: var(--radius-control);
   height: 64px;
   overflow: hidden;
   width: 160px;
-}
-
-.expand-photo {
-  align-items: center;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  cursor: pointer;
-  display: inline-flex;
-  height: 24px;
-  justify-content: center;
-  padding: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 24px;
-}
-
-.photo-dialog {
-  background: #182332;
-  border: 0;
-  height: 100dvh;
-  inset: 0;
-  margin: 0;
-  max-height: none;
-  max-width: none;
-  padding: 24px;
-  width: 100vw;
-}
-
-.photo-dialog[open] {
-  display: grid;
-  place-items: center;
-}
-
-.photo-dialog > .checkout {
-  width: min(100%, 580px);
-}
-
-.photo-dialog::backdrop {
-  background: rgb(18 28 44 / 76%);
-}
-
-.photo-dialog button {
-  background: white;
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-  display: grid;
-  height: 32px;
-  place-content: center;
-  position: absolute;
-  right: 16px;
-  top: 16px;
-  width: 32px;
 }
 
 .person,
