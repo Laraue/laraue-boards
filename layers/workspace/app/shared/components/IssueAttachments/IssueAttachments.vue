@@ -404,10 +404,10 @@ defineExpose({ pick: () => inputEl.value?.click() })
 
 .issue-attachment-gallery {
   --attachment-size: 64px;
-  display: grid;
+  --attachment-max-width: 160px;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
-  grid-auto-rows: var(--attachment-size);
-  grid-template-columns: repeat(auto-fill, var(--attachment-size));
 }
 
 .issue-attachment-preview {
@@ -423,20 +423,22 @@ defineExpose({ pick: () => inputEl.value?.click() })
   border: 0;
   color: inherit;
   cursor: zoom-in;
-  height: 100%;
+  display: block;
   padding: 0;
-  width: 100%;
 }
 
 .issue-attachment-open:disabled {
   cursor: wait;
 }
 
+/* The width follows the image; only a very tall or very wide one is cropped. */
 .issue-attachment-gallery img {
   display: block;
-  height: 100%;
+  height: var(--attachment-size);
+  max-width: var(--attachment-max-width);
+  min-width: var(--attachment-size);
   object-fit: cover;
-  width: 100%;
+  width: auto;
 }
 
 .issue-attachment-preview .issue-attachment-open > span {
