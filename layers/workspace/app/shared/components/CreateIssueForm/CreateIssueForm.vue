@@ -314,7 +314,7 @@ defineExpose({ canSubmit, pending })
   display: grid;
   gap: var(--space-1) var(--space-3);
   grid-auto-rows: var(--control-height);
-  grid-template-columns: 88px minmax(0, 1fr);
+  grid-template-columns: fit-content(128px) minmax(0, 1fr);
 }
 
 .issue-properties :deep(label),
@@ -322,7 +322,10 @@ defineExpose({ canSubmit, pending })
   color: var(--color-muted);
   font-weight: normal;
   margin: 0;
-  overflow-wrap: anywhere;
+  min-width: 88px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .selected-entity {

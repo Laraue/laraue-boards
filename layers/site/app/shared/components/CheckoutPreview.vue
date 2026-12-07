@@ -63,14 +63,23 @@ span {
   border-radius: 0;
   height: 100%;
   overflow: hidden;
-  padding: 5px 0 5px 6px;
+  padding: 5px;
 }
 
 .thumbnail .coupon {
   align-content: center;
+  column-gap: 6px;
+  font-size: 0.75rem;
   height: 100%;
-  padding: 4px 12px;
+  padding: 4px 8px;
   white-space: nowrap;
-  width: max-content;
+}
+
+.thumbnail small {
+  font-size: 0.65rem;
+}
+
+.thumbnail span {
+  padding-left: 6px;
 }
 </style>

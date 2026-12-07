@@ -217,7 +217,7 @@ small {
   border-radius: var(--radius-control);
   height: 64px;
   overflow: hidden;
-  width: 64px;
+  width: 160px;
 }
 
 .expand-photo {
