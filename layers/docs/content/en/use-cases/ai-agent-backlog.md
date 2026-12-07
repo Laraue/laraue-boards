@@ -8,7 +8,7 @@ type: documentation
 project: boards
 order: 3
 createdAt: 2026-10-01
-updatedAt: 2026-12-06
+updatedAt: 2026-12-07
 ---
 An AI coding agent works on your code, but the list of what to build usually lives somewhere else — so you end up copying bug reports into the chat and status updates back out. Laraue Boards removes that step: the agent reads your backlog, creates cards and moves them while it works.
 
@@ -18,11 +18,11 @@ An AI coding agent works on your code, but the list of what to build usually liv
 
 **MCP** (Model Context Protocol) is an open standard that lets an AI app use outside tools — look something up, create a record, change a status. An **MCP server** is the tool side of that: a service the agent connects to and calls.
 
-Laraue Boards runs a **remote** MCP server, so there is nothing to install or run on your machine. You give your client its address and an API key, and the agent can list issues, open one, create and edit issues, move them between statuses and comment — always with your own permissions.
+Laraue Boards runs a **remote** MCP server, so there is nothing to install or run on your machine. You give your client its address and sign in (or add an API key), and the agent can list issues, open one, create and edit issues, move them between statuses and comment — always with your own permissions.
 
 ## Connect the agent first
 
-You need an [API key](/documentation/integrations/api-keys) and one setup step in your client. [Connecting Claude and other AI agents via MCP](/documentation/integrations/mcp) has the steps for Claude Code, Cursor, and Claude on desktop or the web. Consider a separate key for the agent, so you can revoke it on its own.
+Add the server to your client once. Claude, Claude Code and Codex then sign in to Boards in the browser, where you choose the organization; other clients, like Cursor, use an [API key](/documentation/integrations/api-keys). [Connecting Claude and other AI agents via MCP](/documentation/integrations/mcp) has the steps for Claude, Claude Code, Codex and Cursor. Signing in creates a separate key for that client, so you can revoke it on its own; if you create the key yourself, give the agent its own.
 
 To check the connection, ask: *"List the spaces in my Boards organization."* If the agent answers with your spaces, you are connected.
 
@@ -57,7 +57,7 @@ Adjust the space key and the statuses to your own board.
 
 ## If something does not work
 
-- **It cannot connect.** Check the setup steps in [Connecting Claude and other AI agents via MCP](/documentation/integrations/mcp): the header must be named exactly `X-Api-Key`, and the key must not be revoked.
+- **It cannot connect.** Check the setup steps in [Connecting Claude and other AI agents via MCP](/documentation/integrations/mcp). If you sign in, make sure you finished signing in: adding the server alone isn't enough. If you use an API key, the header must be named exactly `X-Api-Key`. In both cases the key must not be revoked.
 - **It sees too little.** The agent only sees what your account can see. Check your permissions in that organization.
 - **It cannot find a status or a space.** Ask it to list them first; it can look up spaces, statuses and members by itself.
 
