@@ -8,7 +8,7 @@ type: documentation
 project: boards
 order: 8
 createdAt: 2026-09-23
-updatedAt: 2026-12-06
+updatedAt: 2026-12-07
 ---
 Laraue Boards runs a remote **MCP** (Model Context Protocol) server, so an AI agent like Claude can work with your issues directly — listing them, opening one, moving it between statuses, or leaving a comment — without you copying anything back and forth by hand.
 
@@ -40,7 +40,13 @@ Run this once in a terminal:
 claude mcp add --transport http boards https://boards.laraue.com/boards-mcp/mcp
 ```
 
-Then type `/mcp` inside Claude Code, select `boards` and authenticate: the browser opens Boards, where you choose the organization and click **Allow**.
+This only saves the server: it doesn't open the browser or ask you to sign in yet. To sign in, run:
+
+```bash
+claude mcp login boards
+```
+
+Or type `/mcp` inside Claude Code, select `boards` and authenticate. Either way the browser opens Boards, where you choose the organization and click **Allow**.
 
 By default the server is added for the current project only. Add `--scope user` to make it available in every project.
 
@@ -81,7 +87,7 @@ claude mcp add --transport http boards-personal https://boards.laraue.com/boards
 claude mcp add --transport http boards-work https://boards.laraue.com/boards-mcp/mcp
 ```
 
-Authenticate each of them from `/mcp`. The agent sees both servers and their tools side by side, and you can tell it which one to use ("in boards-work, create an issue…"). In Claude, add a second custom connector with another name in the same way. With API keys, give each connection the key of its own organization.
+Sign in to each of them with `claude mcp login` and its name, or from `/mcp`. The agent sees both servers and their tools side by side, and you can tell it which one to use ("in boards-work, create an issue…"). In Claude, add a second custom connector with another name in the same way. With API keys, give each connection the key of its own organization.
 
 Once connected, see [A backlog for AI-assisted development](/documentation/use-cases/ai-agent-backlog) for what to ask the agent.
 
