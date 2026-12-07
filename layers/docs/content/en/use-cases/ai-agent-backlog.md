@@ -22,7 +22,7 @@ Laraue Boards runs a **remote** MCP server, so there is nothing to install or ru
 
 ## Connect the agent first
 
-Add the server to your client once. Claude and Claude Code then sign in to Boards in the browser, where you choose the organization; other clients, like Cursor, use an [API key](/documentation/integrations/api-keys). [Connecting Claude and other AI agents via MCP](/documentation/integrations/mcp) has the steps for Claude Code, Cursor, and Claude on desktop or the web. Signing in creates a separate key for that client, so you can revoke it on its own; if you create the key yourself, give the agent its own.
+Add the server to your client once. Claude, Claude Code and Codex then sign in to Boards in the browser, where you choose the organization; other clients, like Cursor, use an [API key](/documentation/integrations/api-keys). [Connecting Claude and other AI agents via MCP](/documentation/integrations/mcp) has the steps for Claude, Claude Code, Codex and Cursor. Signing in creates a separate key for that client, so you can revoke it on its own; if you create the key yourself, give the agent its own.
 
 To check the connection, ask: *"List the spaces in my Boards organization."* If the agent answers with your spaces, you are connected.
 
