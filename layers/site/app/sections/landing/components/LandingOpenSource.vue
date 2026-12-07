@@ -39,24 +39,24 @@ const { locale, t } = useI18n({
     backend_repo: 'Backend repository',
     frontend_repo: 'Frontend repository',
     os_code_desc:
-      'Backend and frontend are both on GitHub. People told us they were not ready to trust private notes to a product they did not know — open code is the honest answer to that.',
+      'Backend and frontend are both on GitHub. People told us they were not ready to trust private notes to a product they did not know — code you can read is the honest answer to that.',
     os_devlog_cta: 'Read the full story',
     os_devlog_desc:
       'We write down how the product is being built, including what went wrong — the bot that asked too many questions and had to be rolled back, the database decision we got wrong.',
     os_devlog_title: 'Development journal',
-    os_title: 'Open source, mistakes included',
+    os_title: 'Public code, mistakes included',
     story: 'When the bot asked too many questions',
   },
   ru: {
     backend_repo: 'Репозиторий бэкенда',
     frontend_repo: 'Репозиторий фронтенда',
     os_code_desc:
-      'Бэкенд и фронтенд лежат на GitHub. Пользователи говорили, что не готовы доверять личные заметки незнакомому сервису, и открытый код — честный ответ на это.',
+      'Бэкенд и фронтенд лежат на GitHub. Пользователи говорили, что не готовы доверять личные заметки незнакомому сервису, поэтому мы показываем код: читайте и проверяйте.',
     os_devlog_cta: 'Читать полную историю',
     os_devlog_desc:
       'Мы пишем о том, как разрабатывается продукт, в том числе о том, что пошло не так: о боте, который задавал слишком много вопросов и который пришлось откатить, и о решении в базе данных, которое оказалось ошибкой.',
     os_devlog_title: 'Дневник разработки',
-    os_title: 'Открытый код — и ошибки тоже',
+    os_title: 'Код на виду, ошибки тоже',
     story: 'Когда бот задавал слишком много вопросов',
   },
 })

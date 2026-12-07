@@ -4,7 +4,8 @@
     "infrastructure/api/generated.ts",
     "infrastructure/api/retro.generated.ts",
     "infrastructure/api/billing.generated.ts",
-    "layers/docs/content"
+    "layers/docs/content",
+    "LICENSE.md"
   ],
   "arrowParens": "always",
   "bracketSameLine": true,
