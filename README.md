@@ -149,7 +149,9 @@ Remove them after debugging.
 
 ## License
 
-The code is source available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): you can read,
-run and change it for noncommercial purposes. Commercial use needs a separate license, write to info@laraue.com.
+The code is source available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): you can
+read, run and change it for noncommercial purposes. Commercial use needs a separate license, write
+to info@laraue.com.
 
-This covers the code. Using the hosted service at https://boards.laraue.com follows its own plans and terms.
+This covers the code. Using the hosted service at https://boards.laraue.com follows its own plans
+and terms.
