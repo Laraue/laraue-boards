@@ -43,10 +43,10 @@ const { locale, t } = useI18n({
   },
   ru: {
     description:
-      'Ответьте командой /save на запрос клиента в привязанном чате Telegram. На доске команды появится задача с текстом сообщения, фотографиями и именем автора.',
+      'Ответьте /save на запрос клиента в привязанном чате\u00A0— на доске появится задача с\u00A0текстом, фото и\u00A0автором.',
     eyebrow: 'Laraue Boards для Telegram',
     guide: 'Как это работает',
-    title: 'Из сообщения в Telegram — в задачу.',
+    title: 'Из чата\u00A0— в\u00A0задачи.',
     try_bot: 'Попробовать в Telegram',
   },
 })
@@ -75,5 +75,18 @@ const guideUrl = computed(() =>
   font-weight: var(--font-weight-medium);
   padding: 12px;
   text-underline-offset: 4px;
+}
+
+/* On phones the button fills the column, with the link centered under it. */
+@media (width <= 480px) {
+  .telegram-action {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .guide {
+    margin: 0 auto;
+    padding: 8px 12px;
+  }
 }
 </style>

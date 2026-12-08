@@ -78,7 +78,7 @@ const { locale, t } = useI18n({
     nav_features: 'Возможности',
     nav_label: 'Основное меню',
     nav_pricing: 'Тарифы',
-    open_app: 'Открыть приложение',
+    open_app: 'Открыть',
     product: 'Продукт',
     theme_toggle: 'Сменить тему',
   },
@@ -176,6 +176,13 @@ const homePath = computed(() => localePath('index', locale.value))
 
   .actions {
     margin-left: auto;
+  }
+}
+/* Leaves the logo room to stay on one line on phones. */
+@media (width <= 480px) {
+  .header-inner {
+    gap: var(--space-3);
+    padding: 0 var(--space-4);
   }
 }
 .landing .open-app {
