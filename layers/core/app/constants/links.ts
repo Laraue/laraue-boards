@@ -2,6 +2,10 @@ import type { Locale } from '../i18n/translator'
 
 export const telegramBotUrl = 'https://t.me/msgboard_bot'
 export const githubRepositoryUrl = 'https://github.com/Laraue/Laraue.Apps.Boards'
+export const productHuntUrl =
+  'https://www.producthunt.com/products/laraue-boards?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-laraue-boards'
+export const productHuntBadgeUrl =
+  'https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1347350&theme=neutral'
 
 // The link preview of the public pages (1200×630), with the text in each language.
 export const previewImageUrl: Record<Locale, string> = {
