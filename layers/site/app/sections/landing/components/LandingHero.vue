@@ -25,12 +25,14 @@
 import { computed } from 'vue'
 
 import { useLocalePath } from '#imports'
-import { telegramBotUrl } from '#layers/core/app/constants/links'
+import { useTelegramSignUpUrl } from '#layers/core/app/analytics/signUpSourceUrls/useTelegramSignUpUrl'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 
 import LandingActionButton from './LandingActionButton.vue'
 import LandingCaptureExample from './LandingHero/components/LandingCaptureExample.vue'
 import LandingIntro from './LandingIntro.vue'
+
+const telegramBotUrl = useTelegramSignUpUrl()
 
 const { locale, t } = useI18n({
   en: {

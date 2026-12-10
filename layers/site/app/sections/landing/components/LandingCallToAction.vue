@@ -26,8 +26,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
+import { useTelegramSignUpUrl } from '#layers/core/app/analytics/signUpSourceUrls/useTelegramSignUpUrl'
 import BrandLogo from '#layers/core/app/branding/BrandLogo.vue'
-import { telegramBotUrl } from '#layers/core/app/constants/links'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 
 import LandingActionButton from './LandingActionButton.vue'
@@ -35,6 +35,8 @@ import LandingActionButton from './LandingActionButton.vue'
 const props = defineProps<{
   variant: 'final' | 'start'
 }>()
+
+const telegramBotUrl = useTelegramSignUpUrl()
 
 const { t } = useI18n({
   en: {

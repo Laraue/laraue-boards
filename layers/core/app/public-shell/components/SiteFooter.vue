@@ -77,9 +77,9 @@ import { computed } from 'vue'
 
 import { NuxtLink } from '#components'
 import { useLocalePath } from '#imports'
+import { useTelegramSignUpUrl } from '#layers/core/app/analytics/signUpSourceUrls/useTelegramSignUpUrl'
 import { boardsLogoUrl } from '#layers/core/app/branding/brandIcons'
 import {
-  telegramBotUrl,
   githubRepositoryUrl,
   laraueWebsiteUrl,
   productHuntBadgeUrl,
@@ -87,6 +87,8 @@ import {
 } from '#layers/core/app/constants/links'
 import { sellerDetails } from '#layers/core/app/constants/sellerDetails'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
+
+const telegramBotUrl = useTelegramSignUpUrl()
 
 const { locale, t } = useI18n({
   en: {
