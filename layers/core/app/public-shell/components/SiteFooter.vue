@@ -9,18 +9,6 @@
           width="28" />
         Laraue Boards
       </div>
-      <a
-        class="footer-badge"
-        :href="productHuntUrl"
-        rel="noopener"
-        target="_blank">
-        <img
-          alt="Laraue Boards on Product Hunt"
-          height="54"
-          loading="lazy"
-          :src="productHuntBadgeUrl"
-          width="250" />
-      </a>
       <ul class="footer-links">
         <li>
           <NuxtLink :to="docsHref">{{ t('documentation') }}</NuxtLink>
@@ -82,8 +70,6 @@ import { boardsLogoUrl } from '#layers/core/app/branding/brandIcons'
 import {
   githubRepositoryUrl,
   laraueWebsiteUrl,
-  productHuntBadgeUrl,
-  productHuntUrl,
 } from '#layers/core/app/constants/links'
 import { sellerDetails } from '#layers/core/app/constants/sellerDetails'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
@@ -151,10 +137,6 @@ const refundHref = computed(() => localePath('refund-policy', locale.value))
 
 .footer-logo img {
   border-radius: var(--radius-control);
-}
-
-.footer-badge {
-  display: flex;
 }
 
 .footer-links {
