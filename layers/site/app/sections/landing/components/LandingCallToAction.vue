@@ -26,8 +26,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import BrandLogo from '#layers/core/app/branding/BrandLogo.vue'
 import { useTelegramBotUrl } from '#layers/core/app/analytics/telegramBotLink/useTelegramBotUrl'
+import BrandLogo from '#layers/core/app/branding/BrandLogo.vue'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 
 import LandingActionButton from './LandingActionButton.vue'
