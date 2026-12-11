@@ -58,10 +58,10 @@ const mapChange = (
         kind: 'property',
         label: change.propertyName,
         newColor: change.newValueColor,
-        newIcon: change.newValueIcon ?? null,
+        newIcon: change.newValueIcon,
         newValue: change.newValueName,
         oldColor: change.oldValueColor,
-        oldIcon: change.oldValueIcon ?? null,
+        oldIcon: change.oldValueIcon,
         oldValue: change.oldValueName,
       }
     case 'attachment':
