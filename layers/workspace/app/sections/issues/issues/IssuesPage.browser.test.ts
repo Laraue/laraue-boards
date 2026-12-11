@@ -32,7 +32,7 @@ const issueOf = (issueKey: string, title: string): IssueListItem => ({
 })
 
 const pageData: IssuesPageData = {
-  attributes: [{ color: '#fff', id: '3', name: 'Note', type: 'text' }],
+  attributes: [{ color: '#fff', icon: 'Tag', id: '3', name: 'Note', type: 'text' }],
   hasNextPage: false,
   issues: [issueOf('ISS-1', 'First issue')],
   spaces: [{ label: 'Product', value: '7' }],

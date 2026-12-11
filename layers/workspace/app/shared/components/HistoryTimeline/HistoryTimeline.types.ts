@@ -2,6 +2,7 @@ import type { RouteLocationRaw } from 'vue-router'
 
 import type { components } from '#infrastructure/api/generated'
 import type { IssueLinkRelation } from '#layers/workspace/app/shared/components/IssueDetails/components/IssueLinks/IssueLinks.types'
+import type { AttributeIconName } from '#layers/workspace/app/shared/constants/attributeIcons'
 
 import type { IssueDescriptionDiffLine } from './components/IssueDescriptionDiff/IssueDescriptionDiff.types'
 
@@ -51,6 +52,9 @@ export type HistoryBoardChangeViewModel = HistoryValueChange<'board'>
 export type HistoryPropertyChangeViewModel = HistoryValueChange<'property'> & {
   format: 'date' | 'dateTime' | null
   label: string
+  // The attribute's icon; null when the change has no attribute to take it from.
+  newIcon: AttributeIconName | null
+  oldIcon: AttributeIconName | null
 }
 
 export type HistorySpaceChangeViewModel = HistoryValueChange<'space'>

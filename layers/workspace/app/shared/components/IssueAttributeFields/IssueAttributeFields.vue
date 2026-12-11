@@ -10,8 +10,9 @@
     <div
       class="attribute-field"
       :class="{ 'attribute-field-inline': selectVariant === 'inline' }">
-      <AttributeIcon
+      <AppAttributeIcon
         class="attribute-icon"
+        :icon="attribute.icon"
         :style="{ color: attribute.color }" />
       <IssueAttributeTextField
         v-if="attribute.type === 'text'"
@@ -64,7 +65,7 @@ import { computed, useId } from 'vue'
 
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import type { BaseSelectVariant } from '#layers/core/app/ui/components/BaseSelect.vue'
-import { AttributeIcon } from '#layers/workspace/app/shared/constants/icons'
+import AppAttributeIcon from '#layers/workspace/app/shared/components/AppAttributeIcon.vue'
 import { assertNever } from '#layers/workspace/app/shared/utils/assertNever'
 
 import IssueAttributeDateField from './components/IssueAttributeDateField.vue'

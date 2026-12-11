@@ -37,6 +37,7 @@ export const createAttributesPageDeps = (client: ApiClient): AttributesPageDeps 
     const attributes = await request(client.GET('/api/organizations/attributes', { signal }))
     return attributes.map((attribute) => ({
       color: attribute.color,
+      icon: attribute.icon,
       id: String(attribute.id),
       isEnabled: attribute.isEnabled,
       name: attribute.name,

@@ -16,7 +16,9 @@
         :key="attribute.id">
         <span class="unused-attribute-name">{{ attribute.name }}</span>
         <span class="unused-attribute-value">
-          <AttributeIcon :style="{ color: attribute.color }" />
+          <AppAttributeIcon
+            :icon="attribute.icon"
+            :style="{ color: attribute.color }" />
           <span class="unused-attribute-text">{{ display(attribute) }}</span>
           <BaseIconButton
             v-if="!disabled"
@@ -36,9 +38,9 @@ import { computed, ref } from 'vue'
 
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseIconButton from '#layers/core/app/ui/components/BaseIconButton.vue'
+import AppAttributeIcon from '#layers/workspace/app/shared/components/AppAttributeIcon.vue'
 import type { IssueAttributeField } from '#layers/workspace/app/shared/components/IssueAttributeFields/IssueAttributeFields.types'
 import { useFormatters } from '#layers/workspace/app/shared/composables/useFormatters'
-import { AttributeIcon } from '#layers/workspace/app/shared/constants/icons'
 
 const props = withDefaults(
   defineProps<{

@@ -51,7 +51,9 @@
             :key="attribute.id"
             class="attribute-grid attribute-row">
             <span class="attribute-name">
-              <AttributeIcon :style="{ color: attribute.color }" />
+              <AppAttributeIcon
+                :icon="attribute.icon"
+                :style="{ color: attribute.color }" />
               {{ attribute.name }}
             </span>
             <BaseCheckbox
@@ -84,12 +86,12 @@ import BaseButton from '#layers/core/app/ui/components/BaseButton.vue'
 import BaseCheckbox from '#layers/core/app/ui/components/BaseCheckbox.vue'
 import BaseList from '#layers/core/app/ui/components/BaseList.vue'
 import BaseSectionHeader from '#layers/core/app/ui/components/BaseSectionHeader.vue'
+import AppAttributeIcon from '#layers/workspace/app/shared/components/AppAttributeIcon.vue'
 import type {
   AttributeSettingItem,
   AttributeSettingsDraft,
   AttributeSettingsView,
 } from '#layers/workspace/app/shared/components/AttributeSettings/AttributeSettings.types'
-import { AttributeIcon } from '#layers/workspace/app/shared/constants/icons'
 
 const props = defineProps<{
   canEdit: boolean

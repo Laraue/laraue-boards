@@ -196,7 +196,7 @@ test('searches the board with the filters read from the query', async () => {
   })
 
   await createBoardPageDeps(client, () => ({
-    attributes: [{ color: '#111', id: '3', name: 'Priority', type: 'text' }],
+    attributes: [{ color: '#111', icon: 'Tag', id: '3', name: 'Priority', type: 'text' }],
     spaces: [],
   })).view({
     attributeQuery: { 3: ['urgent'] },

@@ -1,0 +1,157 @@
+<template>
+  <BasePopover class="icon-picker">
+    <template #trigger="{ open, toggle }">
+      <BaseButton
+        v-bind="$attrs"
+        :aria-expanded="open"
+        aria-haspopup="listbox"
+        class="icon-trigger"
+        :disabled="disabled"
+        @click="toggle">
+        <AppAttributeIcon
+          :icon="model"
+          :style="{ color }" />
+        {{ t(model) }}
+      </BaseButton>
+    </template>
+    <template #default="{ close }">
+      <div
+        class="icon-grid"
+        role="listbox">
+        <button
+          v-for="icon in ATTRIBUTE_ICON_NAMES"
+          :key="icon"
+          :aria-label="t(icon)"
+          :aria-selected="icon === model"
+          class="icon-option"
+          :class="{ selected: icon === model }"
+          role="option"
+          type="button"
+          @click="select(icon, close)">
+          <AppAttributeIcon
+            :icon="icon"
+            :style="{ color }" />
+        </button>
+      </div>
+    </template>
+  </BasePopover>
+</template>
+
+<script setup lang="ts">
+import { useI18n } from '#layers/core/app/i18n/useI18n'
+import BaseButton from '#layers/core/app/ui/components/BaseButton.vue'
+import BasePopover from '#layers/core/app/ui/components/BasePopover.vue'
+import AppAttributeIcon from '#layers/workspace/app/shared/components/AppAttributeIcon.vue'
+import {
+  ATTRIBUTE_ICON_NAMES,
+  type AttributeIconName,
+} from '#layers/workspace/app/shared/constants/attributeIcons'
+
+defineProps<{
+  // Tints the icons, so the pick is seen as it will look on a card.
+  color?: string
+  disabled?: boolean
+}>()
+defineOptions({ inheritAttrs: false })
+const model = defineModel<AttributeIconName>({ required: true })
+
+const { t } = useI18n({
+  en: {
+    Bolt: 'Bolt',
+    Bookmark: 'Bookmark',
+    Briefcase: 'Briefcase',
+    Bug: 'Bug',
+    Bulb: 'Light bulb',
+    Calendar: 'Calendar',
+    ChartBar: 'Chart',
+    Clock: 'Clock',
+    Coin: 'Coin',
+    Flag: 'Flag',
+    Flame: 'Flame',
+    Folder: 'Folder',
+    Globe: 'Globe',
+    Hash: 'Hash',
+    Heart: 'Heart',
+    Link: 'Link',
+    Mail: 'Mail',
+    Message: 'Message',
+    Rocket: 'Rocket',
+    Star: 'Star',
+    Tag: 'Tag',
+    Target: 'Target',
+    Tool: 'Wrench',
+    User: 'Person',
+    Users: 'People',
+  },
+  ru: {
+    Bolt: 'Молния',
+    Bookmark: 'Закладка',
+    Briefcase: 'Портфель',
+    Bug: 'Баг',
+    Bulb: 'Лампочка',
+    Calendar: 'Календарь',
+    ChartBar: 'График',
+    Clock: 'Часы',
+    Coin: 'Монета',
+    Flag: 'Флажок',
+    Flame: 'Огонь',
+    Folder: 'Папка',
+    Globe: 'Глобус',
+    Hash: 'Решётка',
+    Heart: 'Сердце',
+    Link: 'Ссылка',
+    Mail: 'Почта',
+    Message: 'Сообщение',
+    Rocket: 'Ракета',
+    Star: 'Звезда',
+    Tag: 'Тег',
+    Target: 'Цель',
+    Tool: 'Гаечный ключ',
+    User: 'Человек',
+    Users: 'Люди',
+  },
+})
+const select = (value: AttributeIconName, close: () => void) => {
+  model.value = value
+  close()
+}
+</script>
+
+<style scoped>
+/* As wide as the icon name; a parent may stretch it, and the trigger follows. */
+.icon-picker {
+  width: fit-content;
+}
+
+.icon-trigger {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.icon-grid {
+  display: grid;
+  gap: var(--space-1);
+  grid-template-columns: repeat(5, 1fr);
+  padding: var(--space-3);
+}
+
+.icon-option {
+  align-items: center;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: var(--radius-small);
+  display: flex;
+  height: 2rem;
+  justify-content: center;
+  padding: 0;
+  width: 2rem;
+}
+
+.icon-option:hover {
+  border-color: var(--color-muted);
+}
+
+.icon-option.selected {
+  border-color: var(--color-text);
+}
+</style>

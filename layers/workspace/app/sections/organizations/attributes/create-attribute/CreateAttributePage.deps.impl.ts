@@ -24,10 +24,10 @@ const toRequestData = (data: CreateAttributeInput['data']) => {
 }
 
 export const createCreateAttributePageDeps = (client: ApiClient): CreateAttributePageDeps => ({
-  create: async ({ color, data, name }) => {
+  create: async ({ color, data, icon, name }) => {
     await request(
       client.POST('/api/admin/organizations/attributes', {
-        body: { color, name, ...toRequestData(data) },
+        body: { color, icon, name, ...toRequestData(data) },
       }),
     )
   },

@@ -18,6 +18,7 @@ import { COLORS } from '#layers/workspace/app/shared/constants/colors'
 const attributeDtos: IssueAttributeDto[] = [
   {
     color: COLORS.gray,
+    icon: 'Tag',
     id: 1,
     isEnabled: true,
     listValues: [],
@@ -27,6 +28,7 @@ const attributeDtos: IssueAttributeDto[] = [
   },
   {
     color: COLORS.amber,
+    icon: 'Tag',
     id: 2,
     isEnabled: true,
     listValues: [
@@ -39,6 +41,7 @@ const attributeDtos: IssueAttributeDto[] = [
   },
   {
     color: COLORS.blue,
+    icon: 'Tag',
     id: 5,
     isEnabled: true,
     listValues: [],
@@ -48,6 +51,7 @@ const attributeDtos: IssueAttributeDto[] = [
   },
   {
     color: COLORS.green,
+    icon: 'Tag',
     id: 6,
     isEnabled: true,
     listValues: [],
@@ -57,6 +61,7 @@ const attributeDtos: IssueAttributeDto[] = [
   },
   {
     color: COLORS.red,
+    icon: 'Tag',
     id: 7,
     isEnabled: true,
     listValues: [],
@@ -66,6 +71,7 @@ const attributeDtos: IssueAttributeDto[] = [
   },
   {
     color: COLORS.purple,
+    icon: 'Tag',
     id: 8,
     isEnabled: true,
     listValues: [],
@@ -79,9 +85,10 @@ test('maps issue attributes, filters, and values to API models', () => {
   const utcDateTime = new Date('2026-08-22T12:30').toISOString()
 
   assert.deepEqual(mapIssueAttributes(attributeDtos), [
-    { color: COLORS.gray, id: '1', name: 'Reference', type: 'text' },
+    { color: COLORS.gray, icon: 'Tag', id: '1', name: 'Reference', type: 'text' },
     {
       color: COLORS.amber,
+      icon: 'Tag',
       id: '2',
       name: 'Priority',
       options: [
@@ -90,10 +97,10 @@ test('maps issue attributes, filters, and values to API models', () => {
       ],
       type: 'list',
     },
-    { color: COLORS.blue, id: '5', name: 'Estimate', type: 'integer' },
-    { color: COLORS.green, id: '6', name: 'Cost', type: 'decimal' },
-    { color: COLORS.red, id: '7', name: 'Due', type: 'date' },
-    { color: COLORS.purple, id: '8', name: 'Starts', type: 'dateTime' },
+    { color: COLORS.blue, icon: 'Tag', id: '5', name: 'Estimate', type: 'integer' },
+    { color: COLORS.green, icon: 'Tag', id: '6', name: 'Cost', type: 'decimal' },
+    { color: COLORS.red, icon: 'Tag', id: '7', name: 'Due', type: 'date' },
+    { color: COLORS.purple, icon: 'Tag', id: '8', name: 'Starts', type: 'dateTime' },
   ])
   assert.deepEqual(
     mapIssueFilters([

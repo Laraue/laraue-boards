@@ -13,9 +13,13 @@ import SpaceSettingsPage from './SpaceSettingsPage.vue'
 
 const pageData: SpaceSettingsPageData = {
   attributeSettings: {
-    attributes: [{ color: '#555', id: '5', isEnabled: true, name: 'Type', showOnCard: true }],
+    attributes: [
+      { color: '#555', icon: 'Tag', id: '5', isEnabled: true, name: 'Type', showOnCard: true },
+    ],
     inherited: {
-      attributes: [{ color: '#555', id: '5', isEnabled: true, name: 'Type', showOnCard: true }],
+      attributes: [
+        { color: '#555', icon: 'Tag', id: '5', isEnabled: true, name: 'Type', showOnCard: true },
+      ],
       source: 'organization',
     },
     source: 'organization',

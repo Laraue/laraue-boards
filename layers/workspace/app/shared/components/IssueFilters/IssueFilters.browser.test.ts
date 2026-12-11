@@ -13,12 +13,13 @@ const mount = async () => {
       attributes: [
         {
           color: '#4774d4',
+          icon: 'Tag',
           id: 'priority',
           name: 'Priority',
           options: [{ label: 'High', value: 'high' }],
           type: 'list',
         },
-        { color: '#489c61', id: 'estimate', name: 'Estimate', type: 'integer' },
+        { color: '#489c61', icon: 'Tag', id: 'estimate', name: 'Estimate', type: 'integer' },
       ],
       loading: false,
       modelValue: { attributes: {}, spaceIds: [] },

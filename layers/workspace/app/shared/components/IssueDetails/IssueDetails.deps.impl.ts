@@ -25,6 +25,7 @@ const mapAttribute = (
 ): IssueDetailsViewModel['attributes'][number] => {
   const base = {
     color: attribute.color,
+    icon: attribute.icon,
     id: String(attribute.id),
     inactive: attribute.isInactive,
     name: attribute.name,

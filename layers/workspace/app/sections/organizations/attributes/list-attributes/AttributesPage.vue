@@ -53,6 +53,7 @@
                 :key="attribute.id"
                 :color="attribute.color"
                 :disabled="reordering"
+                :icon="attribute.icon"
                 :index="index"
                 :name="attribute.name" />
             </BaseList>
@@ -64,7 +65,9 @@
             :key="attribute.id"
             :to="organizationRoutes.attribute(attribute.id)">
             <template #leading>
-              <AttributeIcon :style="{ color: attribute.color }" />
+              <AppAttributeIcon
+                :icon="attribute.icon"
+                :style="{ color: attribute.color }" />
             </template>
             {{ attribute.name }}
             <template #trailing>
@@ -108,10 +111,10 @@ import type {
   AttributesPageDeps,
 } from '#layers/workspace/app/sections/organizations/attributes/list-attributes/AttributesPage.deps'
 import AttributeOrderRow from '#layers/workspace/app/sections/organizations/attributes/list-attributes/components/AttributeOrderRow/AttributeOrderRow.vue'
+import AppAttributeIcon from '#layers/workspace/app/shared/components/AppAttributeIcon.vue'
 import QueryState from '#layers/workspace/app/shared/components/QueryState.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
-import { AttributeIcon } from '#layers/workspace/app/shared/constants/icons'
 import type { OrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'
 
 const props = defineProps<{

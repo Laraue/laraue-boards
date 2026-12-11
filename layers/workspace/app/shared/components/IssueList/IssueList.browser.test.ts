@@ -37,9 +37,15 @@ const responsiveIssues: IssueListItem[] = [
   {
     ...issues[0]!,
     attributes: [
-      { color: '#123456', kind: 'text', name: 'Project', value: 'Long attribute '.repeat(12) },
-      { color: '#123456', kind: 'text', name: 'Team', value: 'Product development' },
-      { color: '#123456', kind: 'text', name: 'Priority', value: 'High' },
+      {
+        color: '#123456',
+        icon: 'Tag',
+        kind: 'text',
+        name: 'Project',
+        value: 'Long attribute '.repeat(12),
+      },
+      { color: '#123456', icon: 'Tag', kind: 'text', name: 'Team', value: 'Product development' },
+      { color: '#123456', icon: 'Tag', kind: 'text', name: 'Priority', value: 'High' },
     ],
     boardName: 'Long board name '.repeat(8),
     source: { keyName: null, kind: 'web' },
@@ -315,7 +321,9 @@ it.each([767, 768])(
     const wrapper = await mount(createDeps(), vi.fn<() => void>(), [
       {
         ...issues[0]!,
-        attributes: [{ color: '#123456', kind: 'text', name: 'Priority', value: 'High' }],
+        attributes: [
+          { color: '#123456', icon: 'Tag', kind: 'text', name: 'Priority', value: 'High' },
+        ],
         title: 'Long issue title '.repeat(10),
       },
     ])

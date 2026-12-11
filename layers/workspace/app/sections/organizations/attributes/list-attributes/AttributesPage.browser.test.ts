@@ -10,8 +10,8 @@ import type { AttributeListItem, AttributesPageDeps } from './AttributesPage.dep
 import AttributesPage from './AttributesPage.vue'
 
 const attributes: AttributeListItem[] = [
-  { color: COLORS.blue, id: '7', isEnabled: true, name: 'Priority', type: 'text' },
-  { color: COLORS.amber, id: '8', isEnabled: false, name: 'Severity', type: 'list' },
+  { color: COLORS.blue, icon: 'Tag', id: '7', isEnabled: true, name: 'Priority', type: 'text' },
+  { color: COLORS.amber, icon: 'Tag', id: '8', isEnabled: false, name: 'Severity', type: 'list' },
 ]
 
 let currentWrapper: Awaited<ReturnType<typeof mountSuspended>> | undefined

@@ -25,6 +25,7 @@ const mapSource = (source: Schemas['AttributeSettingsSource']): AttributeSetting
 const mapAttributes = (attributes: Schemas['AttributeSettingDto'][]): AttributeSettingItem[] =>
   attributes.map((attribute) => ({
     color: attribute.color,
+    icon: attribute.icon,
     id: String(attribute.attributeId),
     isEnabled: attribute.isEnabled,
     name: attribute.name,
