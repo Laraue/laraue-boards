@@ -4001,7 +4001,7 @@ export interface components {
             searchString: string;
         };
         /** @enum {unknown} */
-        AttributeIcon: "Tag" | "Flag" | "Star" | "Bookmark" | "Heart" | "Flame" | "Bolt" | "Bulb" | "Rocket" | "Target" | "Bug" | "Tool" | "Calendar" | "Clock" | "Hash" | "Coin" | "ChartBar" | "Briefcase" | "Folder" | "Link" | "Mail" | "Message" | "User" | "Users" | "Globe";
+        AttributeIcon: "Tag" | "Flag" | "PriorityUp" | "Warning" | "Bug" | "Checklist" | "Category" | "Stack" | "Puzzle" | "Box" | "Folder" | "Compass" | "MapPin" | "Cloud" | "Devices" | "Code" | "Branch" | "Versions" | "Calendar" | "Clock" | "Hourglass" | "Ruler" | "Gauge" | "Target" | "Rocket" | "Bulb" | "Star" | "Shield" | "Users" | "User" | "Message" | "Link" | "Language" | "Coin" | "ChartBar" | "Briefcase" | "Palette" | "Flask" | "Tool" | "Bolt" | "Progress" | "Heart";
         AttributeListValueDto: {
             /** Format: int64 */
             id: number;
