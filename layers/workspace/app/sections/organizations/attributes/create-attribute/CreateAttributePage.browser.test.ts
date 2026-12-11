@@ -54,9 +54,28 @@ it('submits a text attribute with the default color', async () => {
   expect(create).toHaveBeenCalledWith({
     color: DEFAULT_COLOR,
     data: { type: 'text' },
+    icon: 'Tag',
     name: 'Priority',
   })
   expect(onCreated).toHaveBeenCalledTimes(1)
+})
+
+it('submits the icon picked from the list', async () => {
+  const create = succeeds()
+
+  await mount(create)
+
+  await page.getByLabelText('Name').fill('Deadline')
+  await page.getByRole('button', { name: 'Icon' }).click()
+  await page.getByRole('option', { name: 'Calendar' }).click()
+  await page.getByRole('button', { name: 'Create attribute' }).click()
+
+  expect(create).toHaveBeenCalledWith({
+    color: DEFAULT_COLOR,
+    data: { type: 'text' },
+    icon: 'Calendar',
+    name: 'Deadline',
+  })
 })
 
 it('submits the color picked from the palette', async () => {
@@ -72,6 +91,7 @@ it('submits the color picked from the palette', async () => {
   expect(create).toHaveBeenCalledWith({
     color: COLORS.teal,
     data: { type: 'text' },
+    icon: 'Tag',
     name: 'Priority',
   })
 })
@@ -92,6 +112,7 @@ it('submits a list attribute with its options', async () => {
   expect(create).toHaveBeenCalledWith({
     color: DEFAULT_COLOR,
     data: { listValues: ['Low', 'High'], type: 'list' },
+    icon: 'Tag',
     name: 'Severity',
   })
 })
@@ -118,6 +139,7 @@ it('removes an option and keeps the last one undeletable', async () => {
   expect(create).toHaveBeenCalledWith({
     color: DEFAULT_COLOR,
     data: { listValues: ['High'], type: 'list' },
+    icon: 'Tag',
     name: 'Severity',
   })
 })
@@ -141,6 +163,7 @@ it('drops the options when switching back to a text attribute', async () => {
   expect(create).toHaveBeenCalledWith({
     color: DEFAULT_COLOR,
     data: { type: 'text' },
+    icon: 'Tag',
     name: 'Severity',
   })
 })

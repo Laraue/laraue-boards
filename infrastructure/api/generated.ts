@@ -3951,6 +3951,7 @@ export interface components {
             id: number;
             name: string;
             color: string;
+            icon: components["schemas"]["AttributeIcon"];
             type: components["schemas"]["AttributeType"];
             isEnabled: boolean;
             showOnCard: boolean;
@@ -3999,6 +4000,8 @@ export interface components {
             $type?: "string";
             searchString: string;
         };
+        /** @enum {unknown} */
+        AttributeIcon: "Tag" | "Flag" | "Star" | "Bookmark" | "Heart" | "Flame" | "Bolt" | "Bulb" | "Rocket" | "Target" | "Bug" | "Tool" | "Calendar" | "Clock" | "Hash" | "Coin" | "ChartBar" | "Briefcase" | "Folder" | "Link" | "Mail" | "Message" | "User" | "Users" | "Globe";
         AttributeListValueDto: {
             /** Format: int64 */
             id: number;
@@ -4009,6 +4012,7 @@ export interface components {
             attributeId: number;
             name: string;
             color: string;
+            icon: components["schemas"]["AttributeIcon"];
             type: components["schemas"]["AttributeType"];
             isEnabled: boolean;
             showOnCard: boolean;
@@ -4245,6 +4249,7 @@ export interface components {
             authData?: components["schemas"]["OrganizationAuthData"];
             name: string;
             color: string;
+            icon?: components["schemas"]["AttributeIcon"];
             type: components["schemas"]["AttributeType"];
             listValues?: null | components["schemas"]["NewAttributeListValueDto"][];
             isEnabled?: boolean;
@@ -4310,6 +4315,7 @@ export interface components {
             name: string;
             value: string;
             color: string;
+            icon: components["schemas"]["AttributeIcon"];
             listValues: components["schemas"]["IssueAttributeListValueDto"][];
             isInactive: boolean;
         };
@@ -4530,8 +4536,10 @@ export interface components {
             attributeType: components["schemas"]["AttributeType"];
             oldValueName: null | string;
             oldValueColor: null | string;
+            oldValueIcon: null | components["schemas"]["AttributeIcon"];
             newValueName: null | string;
             newValueColor: null | string;
+            newValueIcon: null | components["schemas"]["AttributeIcon"];
         };
         HistoryItemChangeIssueHistorySpaceChange: {
             /** @enum {string} */
@@ -4637,6 +4645,7 @@ export interface components {
             type: components["schemas"]["AttributeType"];
             value: string;
             color: string;
+            icon: components["schemas"]["AttributeIcon"];
         };
         IssueListDto: {
             /** Format: int64 */
@@ -5109,6 +5118,7 @@ export interface components {
             id?: number;
             name: string;
             color: string;
+            icon?: null | components["schemas"]["AttributeIcon"];
             listValues: null | components["schemas"]["UpdateAttributeListValueDto"][];
             isEnabled?: null | boolean;
             showOnCard?: null | boolean;

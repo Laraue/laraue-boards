@@ -14,6 +14,7 @@ export const mapIssueAttributes = (attributes: IssueAttributeDto[]): IssueAttrib
     }
     const base = {
       color: attribute.color,
+      icon: attribute.icon,
       id: String(attribute.id),
       name: attribute.name,
     }

@@ -6,10 +6,10 @@ import type { IssueAttributeLabel } from './IssueAttributeLabels.types'
 import IssueAttributeLabels from './IssueAttributeLabels.vue'
 
 const attributes: IssueAttributeLabel[] = [
-  { color: '#111', kind: 'text', name: 'Type', value: 'Bug' },
-  { color: '#222', kind: 'text', name: 'Priority', value: 'High' },
-  { color: '#333', kind: 'text', name: 'Client', value: 'Acme' },
-  { color: '#444', kind: 'text', name: 'Context', value: 'Web' },
+  { color: '#111', icon: 'Tag', kind: 'text', name: 'Type', value: 'Bug' },
+  { color: '#222', icon: 'Tag', kind: 'text', name: 'Priority', value: 'High' },
+  { color: '#333', icon: 'Tag', kind: 'text', name: 'Client', value: 'Acme' },
+  { color: '#444', icon: 'Tag', kind: 'text', name: 'Context', value: 'Web' },
 ]
 
 let currentWrapper: Awaited<ReturnType<typeof mountSuspended>> | undefined

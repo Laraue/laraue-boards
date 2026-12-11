@@ -36,6 +36,14 @@
                 v-model="draft.color"
                 :aria-labelledby="labelId" />
             </BaseField>
+            <BaseField
+              v-slot="{ labelId }"
+              :label="t('icon')">
+              <AppIconPicker
+                v-model="draft.icon"
+                :aria-labelledby="labelId"
+                :color="draft.color" />
+            </BaseField>
           </BaseFieldGroup>
           <fieldset>
             <legend>{{ t('usage') }}</legend>
@@ -129,6 +137,7 @@ import type {
 } from '#layers/workspace/app/sections/organizations/attributes/attribute/AttributePage.deps'
 import AppBackLink from '#layers/workspace/app/shared/components/AppBackLink.vue'
 import AppColorPicker from '#layers/workspace/app/shared/components/AppColorPicker.vue'
+import AppIconPicker from '#layers/workspace/app/shared/components/AppIconPicker.vue'
 import QueryState from '#layers/workspace/app/shared/components/QueryState.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
@@ -155,6 +164,7 @@ const { t } = useI18n({
     enabled: 'Available',
     enabledHint:
       'Available in spaces and epics that follow the organization’s settings. When off, the attribute stays in the organization and keeps its values; a space or epic can still turn it on in its own settings.',
+    icon: 'Icon',
     loadError: 'Could not load attribute',
     loading: 'Loading attribute…',
     name: 'Name',
@@ -178,6 +188,7 @@ const { t } = useI18n({
     enabled: 'Доступен',
     enabledHint:
       'Доступен в пространствах и эпиках, которые следуют настройкам организации. Если выключить, атрибут остаётся в организации и сохраняет значения; пространство или эпик может включить его в своих настройках.',
+    icon: 'Иконка',
     loadError: 'Не удалось загрузить атрибут',
     loading: 'Загрузка атрибута…',
     name: 'Название',
@@ -220,6 +231,7 @@ let nextOptionKey = 0
 const toDraft = (attribute: Attribute): AttributeDraft => {
   const base = {
     color: attribute.color,
+    icon: attribute.icon,
     id: attribute.id,
     isEnabled: attribute.isEnabled,
     name: attribute.name,
@@ -271,6 +283,7 @@ const addOption = () => {
 const toInput = ({
   color,
   data: attributeData,
+  icon,
   id,
   isEnabled,
   name,
@@ -287,6 +300,7 @@ const toInput = ({
           })),
           type: 'list',
         },
+        icon,
         id,
         isEnabled,
         name,
@@ -297,7 +311,7 @@ const toInput = ({
     case 'decimal':
     case 'date':
     case 'dateTime':
-      return { color, data: { type: attributeData.type }, id, isEnabled, name, showOnCard }
+      return { color, data: { type: attributeData.type }, icon, id, isEnabled, name, showOnCard }
     default:
       return assertNever(attributeData)
   }

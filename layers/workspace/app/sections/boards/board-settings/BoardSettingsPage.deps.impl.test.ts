@@ -67,6 +67,7 @@ test('maps board settings and sorts columns', async () => {
             {
               attributeId: 5,
               color: '#555',
+              icon: 'Tag',
               isEnabled: true,
               name: 'Type',
               showOnCard: true,
@@ -110,7 +111,9 @@ test('maps board settings and sorts columns', async () => {
   })
   assert.deepEqual(view, {
     attributeSettings: {
-      attributes: [{ color: '#555', id: '5', isEnabled: true, name: 'Type', showOnCard: true }],
+      attributes: [
+        { color: '#555', icon: 'Tag', id: '5', isEnabled: true, name: 'Type', showOnCard: true },
+      ],
       inherited: { attributes: [], source: 'space' },
       source: 'epic',
     },

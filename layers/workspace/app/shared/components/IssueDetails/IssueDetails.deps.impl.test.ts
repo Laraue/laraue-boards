@@ -47,6 +47,7 @@ test('maps issue detail', async () => {
     attributeValues: [
       {
         color: '#222',
+        icon: 'Tag',
         id: 3,
         isInactive: false,
         listValues: [{ id: 4, name: 'High' }],
@@ -56,6 +57,7 @@ test('maps issue detail', async () => {
       },
       {
         color: '#555',
+        icon: 'Tag',
         id: 6,
         isInactive: false,
         listValues: [],
@@ -65,6 +67,7 @@ test('maps issue detail', async () => {
       },
       {
         color: '#666',
+        icon: 'Tag',
         id: 7,
         isInactive: false,
         listValues: [],
@@ -74,6 +77,7 @@ test('maps issue detail', async () => {
       },
       {
         color: '#777',
+        icon: 'Tag',
         id: 8,
         isInactive: true,
         listValues: [],
@@ -142,6 +146,7 @@ test('maps issue detail', async () => {
   assert.deepEqual(result.attributes, [
     {
       color: '#222',
+      icon: 'Tag',
       id: '3',
       inactive: false,
       name: 'Priority',
@@ -151,6 +156,7 @@ test('maps issue detail', async () => {
     },
     {
       color: '#555',
+      icon: 'Tag',
       id: '6',
       inactive: false,
       name: 'Starts',
@@ -159,6 +165,7 @@ test('maps issue detail', async () => {
     },
     {
       color: '#666',
+      icon: 'Tag',
       id: '7',
       inactive: false,
       name: 'Estimate',
@@ -167,6 +174,7 @@ test('maps issue detail', async () => {
     },
     {
       color: '#777',
+      icon: 'Tag',
       id: '8',
       inactive: true,
       name: 'Points',

@@ -12,6 +12,7 @@ import AttributePage from './AttributePage.vue'
 const textAttribute: Attribute = {
   color: COLORS.blue,
   data: { type: 'text' },
+  icon: 'Tag',
   id: '7',
   isEnabled: true,
   name: 'Priority',
@@ -27,6 +28,7 @@ const listAttribute: Attribute = {
     ],
     type: 'list',
   },
+  icon: 'Tag',
   id: '7',
   isEnabled: true,
   name: 'Severity',
@@ -95,12 +97,25 @@ it('submits the edited name and color', async () => {
   expect(update).toHaveBeenCalledWith({
     color: COLORS.teal,
     data: { type: 'text' },
+    icon: 'Tag',
     id: '7',
     isEnabled: true,
     name: 'Severity',
     showOnCard: true,
   })
   expect(onFinished).toHaveBeenCalledTimes(1)
+})
+
+it('submits the icon picked from the list', async () => {
+  const update = vi.fn<AttributePageDeps['update']>(async () => {})
+
+  await mount(createDeps({ update }), vi.fn<() => void>())
+
+  await page.getByRole('button', { name: 'Icon' }).click()
+  await page.getByRole('option', { name: 'Flag' }).click()
+  await page.getByRole('button', { name: 'Save attribute' }).click()
+
+  expect(update).toHaveBeenCalledWith(expect.objectContaining({ icon: 'Flag', id: '7' }))
 })
 
 it('submits the organization defaults when they are switched off', async () => {
@@ -115,6 +130,7 @@ it('submits the organization defaults when they are switched off', async () => {
   expect(update).toHaveBeenCalledWith({
     color: COLORS.blue,
     data: { type: 'text' },
+    icon: 'Tag',
     id: '7',
     isEnabled: false,
     name: 'Priority',
@@ -142,6 +158,7 @@ it('submits edited options keeping the id of the existing ones', async () => {
       ],
       type: 'list',
     },
+    icon: 'Tag',
     id: '7',
     isEnabled: true,
     name: 'Severity',
@@ -164,6 +181,7 @@ it('removes an option and keeps the last one undeletable', async () => {
   expect(update).toHaveBeenCalledWith({
     color: COLORS.amber,
     data: { listValues: [{ id: '1', name: 'Low' }], type: 'list' },
+    icon: 'Tag',
     id: '7',
     isEnabled: true,
     name: 'Severity',

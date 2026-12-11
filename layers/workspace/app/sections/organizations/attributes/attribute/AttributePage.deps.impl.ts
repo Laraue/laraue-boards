@@ -8,6 +8,7 @@ import type { Attribute, AttributePageDeps } from './AttributePage.deps'
 const mapAttribute = (value: components['schemas']['AttributeDto']): Attribute => {
   const base = {
     color: value.color,
+    icon: value.icon,
     id: String(value.id),
     isEnabled: value.isEnabled,
     name: value.name,
@@ -49,11 +50,12 @@ export const createAttributePageDeps = (client: ApiClient): AttributePageDeps =>
     )
   },
 
-  update: async ({ color, data, id, isEnabled, name, showOnCard }) => {
+  update: async ({ color, data, icon, id, isEnabled, name, showOnCard }) => {
     await request(
       client.PUT('/api/admin/organizations/attributes/{id}', {
         body: {
           color,
+          icon,
           id: Number(id),
           isEnabled,
           listValues:

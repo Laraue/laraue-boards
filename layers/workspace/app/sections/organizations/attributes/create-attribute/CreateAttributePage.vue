@@ -28,6 +28,14 @@
             :aria-labelledby="labelId" />
         </BaseField>
         <BaseField
+          v-slot="{ labelId }"
+          :label="t('icon')">
+          <AppIconPicker
+            v-model="draft.icon"
+            :aria-labelledby="labelId"
+            :color="draft.color" />
+        </BaseField>
+        <BaseField
           id="create-attribute-type"
           :label="t('type')">
           <BaseSelect
@@ -115,7 +123,9 @@ import type {
 } from '#layers/workspace/app/sections/organizations/attributes/create-attribute/CreateAttributePage.deps'
 import AppBackLink from '#layers/workspace/app/shared/components/AppBackLink.vue'
 import AppColorPicker from '#layers/workspace/app/shared/components/AppColorPicker.vue'
+import AppIconPicker from '#layers/workspace/app/shared/components/AppIconPicker.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
+import { DEFAULT_ATTRIBUTE_ICON } from '#layers/workspace/app/shared/constants/attributeIcons'
 import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 import { assertNever } from '#layers/workspace/app/shared/utils/assertNever'
 import type { OrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'
@@ -136,6 +146,7 @@ const { t } = useI18n({
     date: 'Date',
     dateTime: 'Date and time',
     decimal: 'Decimal',
+    icon: 'Icon',
     integer: 'Integer',
     list: 'List',
     name: 'Name',
@@ -154,6 +165,7 @@ const { t } = useI18n({
     date: 'Дата',
     dateTime: 'Дата и время',
     decimal: 'Десятичное число',
+    icon: 'Иконка',
     integer: 'Целое число',
     list: 'Список',
     name: 'Название',
@@ -174,6 +186,7 @@ let nextOptionKey = 0
 const draft = reactive<AttributeDraft>({
   color: DEFAULT_COLOR,
   data: { type: 'text' },
+  icon: DEFAULT_ATTRIBUTE_ICON,
   name: '',
 })
 
@@ -209,12 +222,13 @@ const changeType = (value: string) => {
   }
 }
 
-const toInput = ({ color, data, name }: AttributeDraft): CreateAttributeInput => {
+const toInput = ({ color, data, icon, name }: AttributeDraft): CreateAttributeInput => {
   switch (data.type) {
     case 'list':
       return {
         color,
         data: { listValues: data.listValues.map((option) => option.name), type: 'list' },
+        icon,
         name,
       }
     case 'text':
@@ -222,7 +236,7 @@ const toInput = ({ color, data, name }: AttributeDraft): CreateAttributeInput =>
     case 'decimal':
     case 'date':
     case 'dateTime':
-      return { color, data: { type: data.type }, name }
+      return { color, data: { type: data.type }, icon, name }
     default:
       return assertNever(data)
   }

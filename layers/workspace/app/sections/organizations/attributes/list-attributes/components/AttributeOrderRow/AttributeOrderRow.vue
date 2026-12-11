@@ -11,7 +11,9 @@
         <IconGripVertical />
       </BaseIconButton>
     </div>
-    <AttributeIcon :style="{ color }" />
+    <AppAttributeIcon
+      :icon="icon"
+      :style="{ color }" />
     <span class="order-row-name">{{ name }}</span>
   </div>
 </template>
@@ -23,11 +25,13 @@ import { computed, useTemplateRef } from 'vue'
 
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseIconButton from '#layers/core/app/ui/components/BaseIconButton.vue'
-import { AttributeIcon } from '#layers/workspace/app/shared/constants/icons'
+import AppAttributeIcon from '#layers/workspace/app/shared/components/AppAttributeIcon.vue'
+import type { AttributeIconName } from '#layers/workspace/app/shared/constants/attributeIcons'
 
 const props = defineProps<{
   color: string
   disabled: boolean
+  icon: AttributeIconName
   id: string
   index: number
   name: string

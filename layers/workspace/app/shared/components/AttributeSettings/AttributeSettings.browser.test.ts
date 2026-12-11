@@ -5,8 +5,22 @@ import { page } from 'vitest/browser'
 import type { AttributeSettingsDraft, AttributeSettingsView } from './AttributeSettings.types'
 import AttributeSettings from './AttributeSettings.vue'
 
-const type = { color: '#111', id: '3', isEnabled: true, name: 'Type', showOnCard: true }
-const estimate = { color: '#222', id: '4', isEnabled: false, name: 'Estimate', showOnCard: false }
+const type = {
+  color: '#111',
+  icon: 'Tag' as const,
+  id: '3',
+  isEnabled: true,
+  name: 'Type',
+  showOnCard: true,
+}
+const estimate = {
+  color: '#222',
+  icon: 'Tag' as const,
+  id: '4',
+  isEnabled: false,
+  name: 'Estimate',
+  showOnCard: false,
+}
 
 const inherited: AttributeSettingsView = {
   attributes: [type, estimate],

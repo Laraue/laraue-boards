@@ -20,6 +20,7 @@ export const mapAttributeLabels = (
 ): IssueAttributeLabel[] =>
   attributes.map((attribute) => ({
     color: attribute.color,
+    icon: attribute.icon,
     kind: attributeLabelKind(attribute.type),
     name: attribute.name,
     value: attribute.value,

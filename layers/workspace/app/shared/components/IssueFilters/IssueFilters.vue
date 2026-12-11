@@ -118,8 +118,9 @@ import type { IssueAttributeField } from '#layers/workspace/app/shared/component
 import IssueDateFilter from '#layers/workspace/app/shared/components/IssueDateFilter.vue'
 import type { StatusCategory } from '#layers/workspace/app/shared/components/StatusCategorySelect/StatusCategorySelect.types'
 import StatusIndicator from '#layers/workspace/app/shared/components/StatusIndicator.vue'
+import { ATTRIBUTE_ICONS } from '#layers/workspace/app/shared/constants/attributeIcons'
 import { boardStatusAppearance } from '#layers/workspace/app/shared/constants/boardStatus'
-import { AttributeIcon, BoardIcon, SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import { BoardIcon, SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
 import { assertNever } from '#layers/workspace/app/shared/utils/assertNever'
 
 import IssueAssigneeFilter from './components/IssueAssigneeFilter.vue'
@@ -293,7 +294,7 @@ const filterItems = computed<FilterItem[]>(() => [
     attribute,
     color: attribute.color,
     count: valueCount(attribute.id),
-    icon: AttributeIcon,
+    icon: ATTRIBUTE_ICONS[attribute.icon],
     id: attribute.id,
     label: attribute.name,
   })),

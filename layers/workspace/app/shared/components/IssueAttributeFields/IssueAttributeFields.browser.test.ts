@@ -11,17 +11,18 @@ const mount = async (modelValue: Record<string, string> = {}) => {
     attachTo: document.body,
     props: {
       attributes: [
-        { color: '#4774d4', id: 'summary', name: 'Summary', type: 'text' },
+        { color: '#4774d4', icon: 'Tag', id: 'summary', name: 'Summary', type: 'text' },
         {
           color: '#d65f63',
+          icon: 'Tag',
           id: 'priority',
           name: 'Priority',
           options: [{ label: 'High', value: 'high' }],
           type: 'list',
         },
-        { color: '#489c61', id: 'estimate', name: 'Estimate', type: 'integer' },
-        { color: '#d58b32', id: 'cost', name: 'Cost', type: 'decimal' },
-        { color: '#8a5fc1', id: 'starts', name: 'Starts', type: 'dateTime' },
+        { color: '#489c61', icon: 'Tag', id: 'estimate', name: 'Estimate', type: 'integer' },
+        { color: '#d58b32', icon: 'Tag', id: 'cost', name: 'Cost', type: 'decimal' },
+        { color: '#8a5fc1', icon: 'Tag', id: 'starts', name: 'Starts', type: 'dateTime' },
       ],
       modelValue,
     },

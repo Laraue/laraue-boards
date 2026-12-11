@@ -216,13 +216,22 @@ it('folds kept values of attributes the board does not use, to read or clear', a
         attributes: [
           {
             color: '#222',
+            icon: 'Tag',
             id: '3',
             inactive: false,
             name: 'Priority',
             type: 'text',
             value: 'High',
           },
-          { color: '#333', id: '4', inactive: true, name: 'Client', type: 'text', value: 'Acme' },
+          {
+            color: '#333',
+            icon: 'Tag',
+            id: '4',
+            inactive: true,
+            name: 'Client',
+            type: 'text',
+            value: 'Acme',
+          },
         ],
       })),
     }),

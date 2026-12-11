@@ -8,6 +8,7 @@ test('maps a text attribute', async () => {
   const { client } = createTestApiClient(() => [
     {
       color: '#fff',
+      icon: 'Tag',
       id: 7,
       isEnabled: true,
       listValues: [],
@@ -20,6 +21,7 @@ test('maps a text attribute', async () => {
   assert.deepEqual(await createAttributePageDeps(client).view({ attributeId: '7' }), {
     color: '#fff',
     data: { type: 'text' },
+    icon: 'Tag',
     id: '7',
     isEnabled: true,
     name: 'Priority',
@@ -31,6 +33,7 @@ test('maps a date-time attribute', async () => {
   const { client } = createTestApiClient(() => [
     {
       color: '#fff',
+      icon: 'Tag',
       id: 7,
       isEnabled: false,
       listValues: [],
@@ -43,6 +46,7 @@ test('maps a date-time attribute', async () => {
   assert.deepEqual(await createAttributePageDeps(client).view({ attributeId: '7' }), {
     color: '#fff',
     data: { type: 'dateTime' },
+    icon: 'Tag',
     id: '7',
     isEnabled: false,
     name: 'Starts',
@@ -54,6 +58,7 @@ test('maps a list attribute', async () => {
   const { client } = createTestApiClient(() => [
     {
       color: '#fff',
+      icon: 'Tag',
       id: 7,
       isEnabled: true,
       listValues: [
@@ -75,6 +80,7 @@ test('maps a list attribute', async () => {
       ],
       type: 'list',
     },
+    icon: 'Tag',
     id: '7',
     isEnabled: true,
     name: 'Severity',
@@ -96,6 +102,7 @@ test('sends list values for a list attribute', async () => {
   await createAttributePageDeps(client).update({
     color: '#fff',
     data: { listValues: [{ id: '1', name: 'Low' }], type: 'list' },
+    icon: 'Tag',
     id: '7',
     isEnabled: false,
     name: 'Severity',
@@ -103,6 +110,7 @@ test('sends list values for a list attribute', async () => {
   })
   assert.deepEqual(await requests[0]!.json(), {
     color: '#fff',
+    icon: 'Tag',
     id: 7,
     isEnabled: false,
     listValues: [{ id: 1, name: 'Low' }],
@@ -125,6 +133,7 @@ test('sends null listValues for scalar attributes', async () => {
     await createAttributePageDeps(client).update({
       color: '#fff',
       data: { type: value.type },
+      icon: 'Tag',
       id: '7',
       isEnabled: true,
       name: value.name,
@@ -136,6 +145,7 @@ test('sends null listValues for scalar attributes', async () => {
     await Promise.all(requests.map((request) => request.json())),
     values.map((value) => ({
       color: '#fff',
+      icon: 'Tag',
       id: 7,
       isEnabled: true,
       listValues: null,

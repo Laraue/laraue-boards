@@ -21,6 +21,7 @@
         <dd>
           <IssueAttributeLabelValue
             :color="attribute.color"
+            :icon="attribute.icon"
             :title="describe(attribute)"
             :value="display(attribute)" />
         </dd>
@@ -35,6 +36,7 @@
       :key="attribute.name">
       <IssueAttributeLabelValue
         :color="attribute.color"
+        :icon="attribute.icon"
         :title="describe(attribute)"
         :value="display(attribute)" />
     </li>
