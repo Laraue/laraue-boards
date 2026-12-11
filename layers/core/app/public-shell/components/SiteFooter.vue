@@ -67,10 +67,7 @@ import { NuxtLink } from '#components'
 import { useLocalePath } from '#imports'
 import { useTelegramBotUrl } from '#layers/core/app/analytics/telegramBotLink/useTelegramBotUrl'
 import { boardsLogoUrl } from '#layers/core/app/branding/brandIcons'
-import {
-  githubRepositoryUrl,
-  laraueWebsiteUrl,
-} from '#layers/core/app/constants/links'
+import { githubRepositoryUrl, laraueWebsiteUrl } from '#layers/core/app/constants/links'
 import { sellerDetails } from '#layers/core/app/constants/sellerDetails'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 
