@@ -27,7 +27,7 @@
 import { computed } from 'vue'
 
 import BrandLogo from '#layers/core/app/branding/BrandLogo.vue'
-import { telegramBotUrl } from '#layers/core/app/constants/links'
+import { useTelegramBotUrl } from '#layers/core/app/analytics/telegramBotLink/useTelegramBotUrl'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 
 import LandingActionButton from './LandingActionButton.vue'
@@ -54,6 +54,8 @@ const { t } = useI18n({
     try_bot: 'Попробовать в Telegram',
   },
 })
+
+const telegramBotUrl = useTelegramBotUrl()
 
 const texts = computed(() =>
   props.variant === 'start'

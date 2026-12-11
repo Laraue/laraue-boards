@@ -77,9 +77,9 @@ import { computed } from 'vue'
 
 import { NuxtLink } from '#components'
 import { useLocalePath } from '#imports'
+import { useTelegramBotUrl } from '#layers/core/app/analytics/telegramBotLink/useTelegramBotUrl'
 import { boardsLogoUrl } from '#layers/core/app/branding/brandIcons'
 import {
-  telegramBotUrl,
   githubRepositoryUrl,
   laraueWebsiteUrl,
   productHuntBadgeUrl,
@@ -111,6 +111,7 @@ const { locale, t } = useI18n({
   },
 })
 
+const telegramBotUrl = useTelegramBotUrl()
 const localePath = useLocalePath()
 const docsHref = computed(() =>
   localePath({ name: 'documentation-path', params: { path: [] } }, locale.value),

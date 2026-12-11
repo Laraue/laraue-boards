@@ -22,7 +22,7 @@
         </ul>
         <a
           class="platform-card-link tg"
-          href="https://t.me/msgboard_bot"
+          :href="telegramBotUrl"
           rel="noopener"
           target="_blank">
           @msgboard_bot
@@ -86,11 +86,14 @@
 </template>
 
 <script setup lang="ts">
+import { useTelegramBotUrl } from '#layers/core/app/analytics/telegramBotLink/useTelegramBotUrl'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 
 import LandingIcon from './LandingIcon.vue'
 import LandingSection from './LandingSection.vue'
 import LandingVideo from './LandingVideo.vue'
+
+const telegramBotUrl = useTelegramBotUrl()
 
 const { t } = useI18n({
   en: {

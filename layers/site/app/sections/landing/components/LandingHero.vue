@@ -25,7 +25,7 @@
 import { computed } from 'vue'
 
 import { useLocalePath } from '#imports'
-import { telegramBotUrl } from '#layers/core/app/constants/links'
+import { useTelegramBotUrl } from '#layers/core/app/analytics/telegramBotLink/useTelegramBotUrl'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 
 import LandingActionButton from './LandingActionButton.vue'
@@ -51,6 +51,7 @@ const { locale, t } = useI18n({
   },
 })
 
+const telegramBotUrl = useTelegramBotUrl()
 const localePath = useLocalePath()
 const guideUrl = computed(() =>
   localePath(
