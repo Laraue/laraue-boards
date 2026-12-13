@@ -18,7 +18,6 @@ test('saves the board, its columns and attribute settings in one request', async
       settings: [{ id: '5', isEnabled: true, showOnCard: false }],
     },
     boardId: '7',
-    color: '#111',
     columns: [
       { category: 'InProgress', color: '#222', id: '2', name: 'Doing' },
       { category: 'Completed', color: '#444', id: null, name: 'Done' },
@@ -35,7 +34,6 @@ test('saves the board, its columns and attribute settings in one request', async
       overridden: true,
       settings: [{ attributeId: 5, isEnabled: true, showOnCard: false }],
     },
-    color: '#111',
     columns: [
       { category: 'InProgress', color: '#222', id: 2, name: 'Doing' },
       { category: 'Completed', color: '#444', id: null, name: 'Done' },
@@ -51,7 +49,6 @@ test('leaves attribute settings alone when they did not change', async () => {
   await createBoardSettingsPageDeps(client, catalog).save({
     attributeSettings: null,
     boardId: '7',
-    color: '#111',
     columns: [],
     name: 'Roadmap',
   })
@@ -80,7 +77,6 @@ test('maps board settings and sorts columns', async () => {
       : {
           canDelete: true,
           canUpdate: true,
-          color: '#111',
           isDefault: false,
           name: 'Roadmap',
           status: 'Active',
@@ -119,7 +115,6 @@ test('maps board settings and sorts columns', async () => {
     },
     canDelete: true,
     canUpdate: true,
-    color: '#111',
     columns: [
       { category: 'Created', color: '#333', id: '1', issueCount: 4, name: 'To do' },
       { category: 'Completed', color: '#222', id: '2', issueCount: 0, name: 'Done' },

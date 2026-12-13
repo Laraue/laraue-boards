@@ -18,7 +18,6 @@ export type BoardSettingsPageData = {
   attributeSettings: AttributeSettingsView
   canDelete: boolean
   canUpdate: boolean
-  color: string
   columns: BoardSettingsColumn[]
   isDefault: boolean
   name: string
@@ -39,7 +38,6 @@ export type SaveBoardSettingsInput = {
   // Null leaves the board's attribute settings as they are.
   attributeSettings: AttributeSettingsSave | null
   boardId: string
-  color: string
   // Every column in order: one without an id is added, a saved one left out is deleted with its issues.
   columns: BoardSettingsColumnDraft[]
   name: string

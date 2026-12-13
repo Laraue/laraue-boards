@@ -75,7 +75,6 @@ it('copies statuses into the editor before creating', async () => {
   await page.getByRole('button', { name: 'Create board' }).click()
 
   expect(create).toHaveBeenCalledWith({
-    color: '#4774d4',
     name: 'Roadmap',
     spaceKey: 'product-AB12',
     statuses: [{ category: 'InProgress', color: '#111111', name: 'Ready' }],
@@ -127,7 +126,6 @@ it('creates a board from the entered name', async () => {
   await page.getByRole('button', { name: 'Create board' }).click()
 
   expect(create).toHaveBeenCalledWith({
-    color: '#4774d4',
     name: 'Roadmap',
     spaceKey: 'product-AB12',
     statuses: [

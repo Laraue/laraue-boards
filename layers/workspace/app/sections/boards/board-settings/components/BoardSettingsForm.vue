@@ -18,14 +18,6 @@
             :disabled="!viewModel.canUpdate || submitting"
             required />
         </BaseField>
-        <BaseField
-          v-slot="{ labelId }"
-          :label="t('color')">
-          <AppColorPicker
-            v-model="state.color"
-            :aria-labelledby="labelId"
-            :disabled="!viewModel.canUpdate || submitting" />
-        </BaseField>
       </BaseFieldGroup>
     </section>
     <section
@@ -97,7 +89,6 @@ import BaseInput from '#layers/core/app/ui/components/BaseInput.vue'
 import BaseSectionHeader from '#layers/core/app/ui/components/BaseSectionHeader.vue'
 import type { BoardSettingsPageData } from '#layers/workspace/app/sections/boards/board-settings/BoardSettingsPage.deps'
 import BoardColumnSetting from '#layers/workspace/app/sections/boards/board-settings/components/BoardColumnSetting/BoardColumnSetting.vue'
-import AppColorPicker from '#layers/workspace/app/shared/components/AppColorPicker.vue'
 import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 
 import type {
@@ -110,7 +101,6 @@ const props = defineProps<BoardSettingsFormProps>()
 const { t } = useI18n({
   en: {
     addColumn: 'Add column',
-    color: 'Color',
     columns: 'Columns',
     columnsHint: 'Column order and logical statuses.',
     general: 'General',
@@ -120,7 +110,6 @@ const { t } = useI18n({
   },
   ru: {
     addColumn: 'Добавить колонку',
-    color: 'Цвет',
     columns: 'Колонки',
     columnsHint: 'Порядок и логические статусы колонок.',
     general: 'Основные настройки',
@@ -138,12 +127,10 @@ const toDraftColumns = (columns: BoardSettingsPageData['columns']) =>
   }))
 
 const state = reactive<{
-  color: string
   columns: BoardSettingsFormColumnDraft[]
   name: string
   newColumnId: number
 }>({
-  color: props.viewModel.color,
   columns: toDraftColumns(props.viewModel.columns),
   name: props.viewModel.name,
   newColumnId: 0,
@@ -186,7 +173,6 @@ const submit = () => {
     return
   }
   props.onUpdate({
-    color: state.color,
     columns: state.columns.map(({ category, color, id, name }) => ({ category, color, id, name })),
     name: state.name,
   })
@@ -196,7 +182,6 @@ watch(
   () => props.viewModel,
   (value) => {
     state.name = value.name
-    state.color = value.color
     state.columns = toDraftColumns(value.columns)
   },
 )

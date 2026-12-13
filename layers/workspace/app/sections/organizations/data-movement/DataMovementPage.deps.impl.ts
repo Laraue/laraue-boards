@@ -1,6 +1,5 @@
 import type { ApiClient } from '#infrastructure/api/client'
 import { ApiError, isApiError, request } from '#infrastructure/api/request'
-import { COLORS } from '#layers/workspace/app/shared/constants/colors'
 import type { ReadOrganizationCatalog } from '#layers/workspace/app/shells/organization/AppLayout.deps'
 
 import { createMoveBoardsDialogDeps } from './components/BoardsMovementSection/components/MoveBoardsDialog/MoveBoardsDialog.deps.impl'
@@ -38,7 +37,7 @@ export const createDataMovementPageDeps = (
       currentOrganizationName: current.name,
       spaces: spaces.map((space, index) => ({
         boards: boardsBySpace[index]!.filter((board) => !board.isDefault).map((board) => ({
-          color: board.color ?? COLORS.gray,
+          color: space.color,
           id: String(board.id),
           name: board.name,
         })),

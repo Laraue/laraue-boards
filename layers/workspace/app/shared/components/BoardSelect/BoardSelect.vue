@@ -20,8 +20,7 @@
     <template #icon="{ option }">
       <component
         :is="option?.isBacklog ? IconListDetails : BoardIcon"
-        class="select-icon"
-        :style="{ color: option?.isBacklog ? undefined : option?.color }" />
+        class="select-icon" />
     </template>
   </BaseSelect>
 </template>

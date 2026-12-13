@@ -4,7 +4,6 @@ import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcon
 export type BoardStatus = { category: StatusCategory; color: string; name: string }
 
 export type CreateBoardInput = {
-  color: string
   name: string
   spaceKey: string
   statuses?: BoardStatus[]

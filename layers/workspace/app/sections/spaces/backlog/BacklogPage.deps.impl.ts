@@ -23,7 +23,7 @@ const mapIssue = (issue: components['schemas']['SearchIssueDto']): IssueListItem
   assigneeInitial: issue.assigneeInitial ?? '?',
   attributes: mapAttributeLabels(issue.attributes),
   blocked: issue.isBlocked,
-  boardColor: issue.epic.color,
+  boardColor: issue.space.color,
   boardId: String(issue.epicId),
   boardName: issue.epic.name,
   canMove: issue.canEdit,

@@ -16,8 +16,8 @@ test('maps movable spaces and boards', async () => {
       return { canMassMove: true, id: 1, name: 'Current' }
     }
     return [
-      { color: COLORS.amber, id: 20, isDefault: true, name: 'Backlog' },
-      { color: COLORS.coral, id: 21, isDefault: false, name: 'Board' },
+      { id: 20, isDefault: true, name: 'Backlog' },
+      { id: 21, isDefault: false, name: 'Board' },
     ]
   })
 
@@ -26,7 +26,7 @@ test('maps movable spaces and boards', async () => {
     currentOrganizationName: 'Current',
     spaces: [
       {
-        boards: [{ color: COLORS.coral, id: '21', name: 'Board' }],
+        boards: [{ color: COLORS.gray, id: '21', name: 'Board' }],
         color: COLORS.gray,
         icon: 'Stack',
         key: 'development',

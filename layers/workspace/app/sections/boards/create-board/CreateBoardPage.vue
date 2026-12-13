@@ -26,13 +26,6 @@
               v-model="form.name"
               required />
           </BaseField>
-          <BaseField
-            v-slot="{ labelId }"
-            :label="t('color')">
-            <AppColorPicker
-              v-model="form.color"
-              :aria-labelledby="labelId" />
-          </BaseField>
         </BaseFieldGroup>
         <section
           aria-labelledby="statuses-title"
@@ -159,7 +152,6 @@ import type { StatusCategory } from '#layers/workspace/app/shared/components/Sta
 import StatusCategorySelect from '#layers/workspace/app/shared/components/StatusCategorySelect/StatusCategorySelect.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { APP_ICONS, DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
-import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 import { STATUS_COLORS } from '#layers/workspace/app/shared/constants/statusColors'
 import type { OrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'
 
@@ -177,7 +169,6 @@ const { t } = useI18n({
     addStatus: 'Add status',
     clearStatuses: 'Clear all statuses',
     close: 'Close',
-    color: 'Color',
     copyStatusesFrom: 'Copy from another board',
     createBoard: 'Create board',
     deleteStatus: 'Delete status',
@@ -198,7 +189,6 @@ const { t } = useI18n({
     addStatus: 'Добавить статус',
     clearStatuses: 'Очистить статусы',
     close: 'Закрыть',
-    color: 'Цвет',
     copyStatusesFrom: 'Скопировать из другой доски',
     createBoard: 'Создать доску',
     deleteStatus: 'Удалить статус',
@@ -260,7 +250,6 @@ const draftStatuses = (statuses: BoardStatus[]) =>
   statuses.map((status) => ({ ...status, id: ++nextStatusId }))
 
 const form = reactive({
-  color: DEFAULT_COLOR,
   // Set once the board exists, until the page leaves for it.
   created: false,
   name: '',
@@ -301,7 +290,6 @@ const create = async () => {
   }
 
   const created = await submit({
-    color: form.color,
     name: form.name,
     spaceKey: props.spaceKey,
     statuses: form.statuses.map(({ category, color, name }) => ({ category, color, name })),

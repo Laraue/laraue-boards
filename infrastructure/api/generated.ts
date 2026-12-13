@@ -4267,7 +4267,6 @@ export interface components {
             authData?: components["schemas"]["OrganizationAuthData"];
             spaceKey: string;
             name: string;
-            color: string;
             statuses?: null | components["schemas"]["CreateEpicStatusDto"][];
         };
         CreateEpicStatusDto: {
@@ -4363,7 +4362,6 @@ export interface components {
         };
         EpicDto: {
             name: string;
-            color: null | string;
             statuses: components["schemas"]["EpicColumnDto"][];
             canCreateIssues: boolean;
             canDeleteIssues: boolean;
@@ -4377,11 +4375,13 @@ export interface components {
             /** Format: int64 */
             id: number;
             name: string;
-            color: null | string;
             /** Format: date-time */
             touchedAt: string;
             isDefault: boolean;
             status: components["schemas"]["EpicStatus"];
+        };
+        EpicNameDto: {
+            name: string;
         };
         /** @enum {unknown} */
         EpicStatus: "New" | "Active" | "Done";
@@ -4390,14 +4390,12 @@ export interface components {
             epicId: number;
             epicName: string;
             spaceName: string;
-            epicColor: null | string;
             statuses: components["schemas"]["StatusDto"][];
         };
         EpicSummary: {
             /** Format: int64 */
             id: number;
             name: string;
-            color: null | string;
             columns: components["schemas"]["ColumnSummary"][];
             /** Format: date-time */
             touchedAt: string;
@@ -4520,9 +4518,7 @@ export interface components {
             /** @enum {string} */
             $type?: "epic";
             oldEpicName: null | string;
-            oldEpicColor: null | string;
             newEpicName: null | string;
-            newEpicColor: null | string;
         };
         HistoryItemChangeIssueHistoryLinkChange: {
             /** @enum {string} */
@@ -4611,7 +4607,6 @@ export interface components {
             /** Format: int64 */
             epicId: number;
             epicName: null | string;
-            epicColor: null | string;
             epicIsDefault: boolean;
             /** Format: int64 */
             statusId: number;
@@ -4758,10 +4753,6 @@ export interface components {
             /** Format: int64 */
             newOrganizationId: number;
         };
-        NameAndColor: {
-            name: string;
-            color: string;
-        };
         NewAttributeListValueDto: {
             name: string;
         };
@@ -4883,7 +4874,7 @@ export interface components {
             pagination: components["schemas"]["PaginationData"];
         };
         SearchIssueDto: {
-            epic: components["schemas"]["NameAndColor"];
+            epic: components["schemas"]["EpicNameDto"];
             status: null | components["schemas"]["SearchIssueStatusDto"];
             space: components["schemas"]["SpaceNameAndColor"];
             canEdit: boolean;
@@ -5147,7 +5138,6 @@ export interface components {
             /** Format: int64 */
             id?: number;
             name: string;
-            color: string;
             columns?: null | components["schemas"]["UpdateEpicColumn"][];
             attributeSettings?: null | components["schemas"]["AttributeSettingsUpdate"];
         };

@@ -32,9 +32,9 @@ export const createSpacePageDeps = (
           url: link.url,
         })),
       },
-      // The backlog is the default board and keeps the space's own color. The page sorts them.
+      // Boards have no color of their own: they take the space's. The page sorts them.
       boards: boards.map((board) => ({
-        color: board.color ?? (board.isDefault ? space.color : COLORS.gray),
+        color: space.color,
         createdAt: board.createdAt,
         id: String(board.id),
         issueCount: board.columns.reduce((sum, column) => sum + column.count, 0),
