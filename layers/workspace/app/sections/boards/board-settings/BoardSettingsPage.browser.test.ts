@@ -30,6 +30,7 @@ const board: BoardSettingsPageData = {
   isDefault: false,
   name: 'Roadmap',
   spaceColor: '#4774d4',
+  spaceIcon: 'Stack',
   spaceName: 'Product',
 }
 

@@ -7,7 +7,7 @@
         :parents="[
           {
             color: data?.color,
-            icon: SpaceIcon,
+            icon: APP_ICONS[data?.icon ?? DEFAULT_SPACE_ICON],
             label: data?.name ?? spaceKey,
             to: organizationRoutes.space(spaceKey),
           },
@@ -76,6 +76,15 @@
                     :aria-labelledby="labelId"
                     :disabled="!page.canUpdate || submitting" />
                 </BaseField>
+                <BaseField
+                  v-slot="{ labelId }"
+                  :label="t('icon')">
+                  <AppIconPicker
+                    v-model="form.icon"
+                    :aria-labelledby="labelId"
+                    :color="form.color"
+                    :disabled="!page.canUpdate || submitting" />
+                </BaseField>
               </BaseFieldGroup>
             </section>
             <SpaceAboutFields
@@ -133,6 +142,7 @@ import type {
   SpaceSettingsPageDeps,
 } from '#layers/workspace/app/sections/spaces/space-settings/SpaceSettingsPage.deps'
 import AppColorPicker from '#layers/workspace/app/shared/components/AppColorPicker.vue'
+import AppIconPicker from '#layers/workspace/app/shared/components/AppIconPicker.vue'
 import AppPage from '#layers/workspace/app/shared/components/AppPage.vue'
 import type { AttributeSettingsDraft } from '#layers/workspace/app/shared/components/AttributeSettings/AttributeSettings.types'
 import AttributeSettings from '#layers/workspace/app/shared/components/AttributeSettings/AttributeSettings.vue'
@@ -145,7 +155,11 @@ import QueryState from '#layers/workspace/app/shared/components/QueryState.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
 import { useUnsavedChangesWarning } from '#layers/workspace/app/shared/composables/useUnsavedChangesWarning'
-import { SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import {
+  APP_ICONS,
+  type AppIconName,
+  DEFAULT_SPACE_ICON,
+} from '#layers/workspace/app/shared/constants/appIcons'
 import type { OrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'
 import { SPACE_KEY_LENGTH, SPACE_KEY_PATTERN } from '#layers/workspace/app/shared/utils/spaceKey'
 
@@ -167,6 +181,7 @@ const { t } = useI18n({
     deleteDescription: 'Deletes the space for every member. This cannot be undone.',
     deleteSpace: 'Delete space',
     general: 'General',
+    icon: 'Icon',
     key: 'Key',
     keyHint:
       'Three Latin letters that start each issue number. Changing it changes every issue number in the space.',
@@ -184,6 +199,7 @@ const { t } = useI18n({
     deleteDescription: 'Удаляет пространство для всех участников. Отменить нельзя.',
     deleteSpace: 'Удалить пространство',
     general: 'Общие',
+    icon: 'Значок',
     key: 'Ключ',
     keyHint:
       'Три латинские буквы, с которых начинается номер задачи. Новый ключ меняет номера всех задач пространства.',
@@ -199,6 +215,7 @@ const form = reactive<{
   attributeSettings: AttributeSettingsDraft
   color: string
   description: string
+  icon: AppIconName
   key: string
   links: SpaceLinkDraft[]
   name: string
@@ -206,6 +223,7 @@ const form = reactive<{
   attributeSettings: { attributes: [], overridden: false },
   color: '',
   description: '',
+  icon: DEFAULT_SPACE_ICON,
   key: '',
   links: [],
   name: '',
@@ -228,6 +246,7 @@ watch(
     form.attributeSettings = toAttributeSettingsDraft(value.attributeSettings, 'space')
     form.color = value.color
     form.description = value.description
+    form.icon = value.icon
     form.key = props.spaceKey
     form.links = value.links.map((link) => ({ ...link }))
     form.name = value.name
@@ -258,6 +277,7 @@ const dirty = computed(() => {
   return (
     form.name !== loaded.name ||
     form.color !== loaded.color ||
+    form.icon !== loaded.icon ||
     form.key.trim() !== props.spaceKey ||
     form.description.trim() !== loaded.description.trim() ||
     JSON.stringify(filledLinks()) !==
@@ -282,6 +302,7 @@ const save = async (): Promise<void> => {
     ),
     color: form.color,
     description: form.description,
+    icon: form.icon,
     links: filledLinks(),
     name: form.name,
     newKey: key,

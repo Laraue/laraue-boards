@@ -51,6 +51,7 @@ export const createSpacePageDeps = (
       canCreateBoards: details.canCreateEpics,
       canManage: details.canUpdate || details.canDelete,
       color: space.color,
+      icon: space.icon,
       name: space.name,
     }
   },

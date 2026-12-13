@@ -1,4 +1,5 @@
 import type { components } from '#infrastructure/api/generated'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 import type { SpaceAboutViewModel } from './components/SpaceAbout/SpaceAbout.types'
 
@@ -27,6 +28,7 @@ export type SpacePageData = {
   canCreateBoards: boolean
   canManage: boolean
   color: string
+  icon: AppIconName
   name: string
 }
 

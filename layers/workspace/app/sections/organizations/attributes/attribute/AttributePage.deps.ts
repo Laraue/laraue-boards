@@ -1,4 +1,4 @@
-import type { AttributeIconName } from '#layers/workspace/app/shared/constants/attributeIcons'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 export type Attribute = {
   color: string
@@ -9,7 +9,7 @@ export type Attribute = {
     | { type: 'decimal' }
     | { type: 'integer' }
     | { type: 'text' }
-  icon: AttributeIconName
+  icon: AppIconName
   id: string
   isEnabled: boolean
   name: string
@@ -27,7 +27,7 @@ export type AttributeDraft = {
     | { type: 'decimal' }
     | { type: 'integer' }
     | { type: 'text' }
-  icon: AttributeIconName
+  icon: AppIconName
   id: string
   isEnabled: boolean
   name: string
@@ -43,7 +43,7 @@ export type UpdateAttributeInput = {
     | { type: 'decimal' }
     | { type: 'integer' }
     | { type: 'text' }
-  icon: AttributeIconName
+  icon: AppIconName
   id: string
   isEnabled: boolean
   name: string

@@ -65,7 +65,7 @@
             :key="attribute.id"
             :to="organizationRoutes.attribute(attribute.id)">
             <template #leading>
-              <AppAttributeIcon
+              <AppIcon
                 :icon="attribute.icon"
                 :style="{ color: attribute.color }" />
             </template>
@@ -111,7 +111,7 @@ import type {
   AttributesPageDeps,
 } from '#layers/workspace/app/sections/organizations/attributes/list-attributes/AttributesPage.deps'
 import AttributeOrderRow from '#layers/workspace/app/sections/organizations/attributes/list-attributes/components/AttributeOrderRow/AttributeOrderRow.vue'
-import AppAttributeIcon from '#layers/workspace/app/shared/components/AppAttributeIcon.vue'
+import AppIcon from '#layers/workspace/app/shared/components/AppIcon.vue'
 import QueryState from '#layers/workspace/app/shared/components/QueryState.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'

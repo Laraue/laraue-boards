@@ -2,7 +2,7 @@
   <span>{{ change.label }}:</span>
   <div class="history-value-change">
     <span :title="display(change.oldValue)">
-      <AppAttributeIcon
+      <AppIcon
         v-if="change.oldColor && change.oldIcon"
         :icon="change.oldIcon"
         :style="{ color: change.oldColor }" />
@@ -12,7 +12,7 @@
     <span
       class="history-new-value"
       :title="display(change.newValue)">
-      <AppAttributeIcon
+      <AppIcon
         v-if="change.newColor && change.newIcon"
         :icon="change.newIcon"
         :style="{ color: change.newColor }" />
@@ -25,7 +25,7 @@
 import { IconArrowRight } from '@tabler/icons-vue'
 
 import { useI18n } from '#layers/core/app/i18n/useI18n'
-import AppAttributeIcon from '#layers/workspace/app/shared/components/AppAttributeIcon.vue'
+import AppIcon from '#layers/workspace/app/shared/components/AppIcon.vue'
 import { useFormatters } from '#layers/workspace/app/shared/composables/useFormatters'
 
 import type { HistoryPropertyChangeViewModel } from '../HistoryTimeline.types'

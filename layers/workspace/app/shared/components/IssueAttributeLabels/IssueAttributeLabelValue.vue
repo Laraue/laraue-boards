@@ -3,22 +3,21 @@
     class="attribute-label"
     :style="{ '--attribute-color': color }"
     :title="title">
-    <AppAttributeIcon :icon="icon" />
+    <AppIcon :icon="icon" />
     <span class="attribute-label-text">{{ value }}</span>
   </span>
 </template>
 
 <script setup lang="ts">
-import AppAttributeIcon from '#layers/workspace/app/shared/components/AppAttributeIcon.vue'
+import AppIcon from '#layers/workspace/app/shared/components/AppIcon.vue'
 import {
-  type AttributeIconName,
+  type AppIconName,
   DEFAULT_ATTRIBUTE_ICON,
-} from '#layers/workspace/app/shared/constants/attributeIcons'
+} from '#layers/workspace/app/shared/constants/appIcons'
 
-withDefaults(
-  defineProps<{ color: string; icon?: AttributeIconName; title?: string; value: string }>(),
-  { icon: DEFAULT_ATTRIBUTE_ICON },
-)
+withDefaults(defineProps<{ color: string; icon?: AppIconName; title?: string; value: string }>(), {
+  icon: DEFAULT_ATTRIBUTE_ICON,
+})
 </script>
 
 <style scoped>

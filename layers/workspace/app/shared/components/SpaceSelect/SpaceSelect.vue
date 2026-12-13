@@ -17,8 +17,9 @@
     :options="visibleOptions"
     :placeholder="placeholder ?? t('select')">
     <template #icon="{ option }">
-      <SpaceIcon
+      <AppIcon
         class="select-icon"
+        :icon="option?.icon ?? DEFAULT_SPACE_ICON"
         :style="{ color: option?.color }" />
     </template>
   </BaseSelect>
@@ -29,8 +30,9 @@ import { computed, useId, watch } from 'vue'
 
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseSelect from '#layers/core/app/ui/components/BaseSelect.vue'
+import AppIcon from '#layers/workspace/app/shared/components/AppIcon.vue'
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
-import { SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import { DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
 
 import type { SpaceSelectDeps, SpaceSelectOption } from './SpaceSelect.deps'
 

@@ -2,6 +2,7 @@ import type {
   AttributeSettingsSave,
   AttributeSettingsView,
 } from '#layers/workspace/app/shared/components/AttributeSettings/AttributeSettings.types'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 export type SpaceLinkItem = {
   description: string
@@ -23,6 +24,7 @@ export type SpaceSettingsPageData = {
   canUpdate: boolean
   color: string
   description: string
+  icon: AppIconName
   links: SpaceLinkItem[]
   name: string
 }
@@ -32,6 +34,7 @@ export type SaveSpaceSettingsInput = {
   attributeSettings: AttributeSettingsSave | null
   color: string
   description: string
+  icon: AppIconName
   links: SpaceLinkDraft[]
   name: string
   newKey: string

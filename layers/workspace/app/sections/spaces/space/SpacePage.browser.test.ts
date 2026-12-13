@@ -35,6 +35,7 @@ const pageData: SpacePageData = {
   canCreateBoards: true,
   canManage: true,
   color: '#4774d4',
+  icon: 'Stack',
   name: 'Product',
 }
 

@@ -38,6 +38,7 @@ export const createCreateBacklogIssuePageDeps = (
       boardId: String(backlog.id),
       boardName: backlog.name,
       spaceColor: space.color,
+      spaceIcon: space.icon,
       spaceName: space.name,
     }
   },

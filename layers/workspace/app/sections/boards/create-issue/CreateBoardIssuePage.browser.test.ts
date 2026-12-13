@@ -15,6 +15,7 @@ const pageData: CreateBoardIssuePageData = {
   boardColor: '#4774d4',
   boardName: 'Roadmap',
   spaceColor: '#4774d4',
+  spaceIcon: 'Stack',
   spaceName: 'Product',
 }
 

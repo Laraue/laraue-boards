@@ -8,7 +8,7 @@ const catalog =
   (spaceKey = 'product') =>
   () => ({
     attributes: [],
-    spaces: [{ color: '#fff', key: spaceKey, name: 'Product' }],
+    spaces: [{ color: '#fff', icon: 'Stack' as const, key: spaceKey, name: 'Product' }],
   })
 
 const respond = (_request: Request, path: string) => {
@@ -44,6 +44,7 @@ test('maps space settings data', async () => {
       canUpdate: false,
       color: '#fff',
       description: '',
+      icon: 'Stack',
       links: [{ description: 'Docs', id: '3', url: 'https://example.com/docs' }],
       name: 'Product',
     },
@@ -65,6 +66,7 @@ test('saves the settings, description, links and attribute settings in one reque
     attributeSettings: { overridden: false, settings: [] },
     color: '#000',
     description: 'About',
+    icon: 'Bug',
     links: [
       { description: 'Docs', id: '1', url: 'https://example.com/docs' },
       { description: 'New', url: 'https://example.com/new' },
@@ -83,6 +85,7 @@ test('saves the settings, description, links and attribute settings in one reque
     attributeSettings: { overridden: false, settings: [] },
     color: '#000',
     description: 'About',
+    icon: 'Bug',
     links: [
       { description: 'Docs', url: 'https://example.com/docs' },
       { description: 'New', url: 'https://example.com/new' },

@@ -16,13 +16,14 @@ export const createSpaceSettingsPageDeps = (
     await request(client.DELETE('/api/spaces/{key}', { params: { path: { key: spaceKey } } }))
   },
 
-  save: async ({ attributeSettings, color, description, links, name, newKey, oldKey }) => {
+  save: async ({ attributeSettings, color, description, icon, links, name, newKey, oldKey }) => {
     await request(
       client.PUT('/api/spaces/{key}', {
         body: {
           attributeSettings: toAttributeSettingsUpdate(attributeSettings),
           color,
           description,
+          icon,
           links: links.map((link) => ({
             description: link.description,
             url: link.url,
@@ -55,6 +56,7 @@ export const createSpaceSettingsPageDeps = (
       canUpdate: details.canUpdate,
       color: space.color,
       description: about.description ?? '',
+      icon: space.icon,
       links: about.links.map((link) => ({
         description: link.description,
         id: String(link.id),

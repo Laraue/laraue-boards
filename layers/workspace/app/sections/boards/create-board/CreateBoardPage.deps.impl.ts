@@ -1,5 +1,6 @@
 import type { ApiClient } from '#infrastructure/api/client'
 import { request } from '#infrastructure/api/request'
+import { DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
 import { COLORS, DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 import type { ReadOrganizationCatalog } from '#layers/workspace/app/shells/organization/AppLayout.deps'
 
@@ -21,7 +22,11 @@ export const createCreateBoardPageDeps = (
 
   getSpace: (spaceKey) => {
     const space = readCatalog().spaces.find((item) => item.key === spaceKey)
-    return { color: space?.color ?? DEFAULT_COLOR, name: space?.name ?? spaceKey }
+    return {
+      color: space?.color ?? DEFAULT_COLOR,
+      icon: space?.icon ?? DEFAULT_SPACE_ICON,
+      name: space?.name ?? spaceKey,
+    }
   },
 
   searchBoards: async ({ page, search, signal }) => {

@@ -23,7 +23,7 @@ const data: AppLayoutData = {
     isPersonal: false,
     name: 'Acme',
   },
-  spaces: [{ color: '#4774d4', key: 'product', name: 'Product' }],
+  spaces: [{ color: '#4774d4', icon: 'Stack' as const, key: 'product', name: 'Product' }],
   user: { color: '#4774d4', initials: 'AL', name: 'Ada Lovelace', tariffName: 'Free' },
 }
 

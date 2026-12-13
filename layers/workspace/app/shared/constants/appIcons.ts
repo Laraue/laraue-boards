@@ -44,9 +44,9 @@ import {
 } from '@tabler/icons-vue'
 import type { Component } from 'vue'
 
-// The names are the API's `AttributeIcon` values, so mapping a response is a plain assignment and
+// The names are the API's `AppIcon` values (shared by attributes and spaces), so mapping a response is a plain assignment and
 // a value the API adds fails type-checking here until it gets an icon. The order is the picker's.
-export const ATTRIBUTE_ICONS = {
+export const APP_ICONS = {
   Bolt: IconBolt,
   Box: IconBox,
   Branch: IconGitBranch,
@@ -91,9 +91,12 @@ export const ATTRIBUTE_ICONS = {
   Warning: IconAlertTriangle,
 } as const satisfies Record<string, Component>
 
-export type AttributeIconName = keyof typeof ATTRIBUTE_ICONS
+export type AppIconName = keyof typeof APP_ICONS
 
-export const ATTRIBUTE_ICON_NAMES = Object.keys(ATTRIBUTE_ICONS) as AttributeIconName[]
+export const APP_ICON_NAMES = Object.keys(APP_ICONS) as AppIconName[]
 
 // What every attribute had before the icon could be chosen, and what a new one starts with.
-export const DEFAULT_ATTRIBUTE_ICON: AttributeIconName = 'Tag'
+export const DEFAULT_ATTRIBUTE_ICON: AppIconName = 'Tag'
+
+// What every space was shown with before the icon could be chosen, and what a new one starts with.
+export const DEFAULT_SPACE_ICON: AppIconName = 'Stack'

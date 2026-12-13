@@ -3,6 +3,7 @@ import type {
   AttributeSettingsView,
 } from '#layers/workspace/app/shared/components/AttributeSettings/AttributeSettings.types'
 import type { StatusCategory } from '#layers/workspace/app/shared/components/StatusCategorySelect/StatusCategorySelect.types'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 export type BoardSettingsColumn = {
   category: StatusCategory
@@ -23,6 +24,7 @@ export type BoardSettingsPageData = {
   name: string
   // The key when the space isn't among the user's spaces.
   spaceColor: string
+  spaceIcon: AppIconName
   spaceName: string
 }
 

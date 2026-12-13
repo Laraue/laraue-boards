@@ -2,6 +2,7 @@ import type { ApiClient } from '#infrastructure/api/client'
 import { ApiError, request } from '#infrastructure/api/request'
 import { createCreateIssueFormDeps } from '#layers/workspace/app/shared/components/CreateIssueForm/CreateIssueForm.deps.impl'
 import { mapIssueAttributes } from '#layers/workspace/app/shared/components/IssueAttributeFields/IssueAttributeFields.deps.impl'
+import { DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
 import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 import type { ReadOrganizationCatalog } from '#layers/workspace/app/shells/organization/AppLayout.deps'
 
@@ -32,6 +33,7 @@ export const createCreateBoardIssuePageDeps = (
       boardColor: board.color ?? DEFAULT_COLOR,
       boardName: board.name,
       spaceColor: space?.color ?? DEFAULT_COLOR,
+      spaceIcon: space?.icon ?? DEFAULT_SPACE_ICON,
       spaceName: space?.name ?? spaceKey,
     }
   },

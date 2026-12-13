@@ -15,6 +15,7 @@ const pageData: CreateBacklogIssuePageData = {
   boardId: '8',
   boardName: 'Backlog',
   spaceColor: '#4774d4',
+  spaceIcon: 'Stack',
   spaceName: 'Product',
 }
 

@@ -7,7 +7,7 @@ import { createIssuesPageDeps } from './IssuesPage.deps.impl'
 
 const catalog = () => ({
   attributes: [],
-  spaces: [{ color: '#333', key: 'product', name: 'Product' }],
+  spaces: [{ color: '#333', icon: 'Stack' as const, key: 'product', name: 'Product' }],
 })
 
 test('keeps assignees on initial load and paginated search', async () => {

@@ -6,7 +6,7 @@ import { createBoardSettingsPageDeps } from './BoardSettingsPage.deps.impl'
 
 const catalog = () => ({
   attributes: [],
-  spaces: [{ color: '#4774d4', key: 'product', name: 'Product' }],
+  spaces: [{ color: '#4774d4', icon: 'Stack' as const, key: 'product', name: 'Product' }],
 })
 
 test('saves the board, its columns and attribute settings in one request', async () => {
@@ -127,6 +127,7 @@ test('maps board settings and sorts columns', async () => {
     isDefault: false,
     name: 'Roadmap',
     spaceColor: '#4774d4',
+    spaceIcon: 'Stack',
     spaceName: 'Product',
   })
 })

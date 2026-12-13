@@ -35,6 +35,7 @@ const pageData: BacklogPageData = {
   hasNextPage: false,
   issues: [issueOf('ISS-1', 'First issue')],
   spaceColor: '#4774d4',
+  spaceIcon: 'Stack',
   spaceName: 'Product',
   title: 'Backlog',
 }

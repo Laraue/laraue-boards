@@ -28,6 +28,7 @@ const pageData: SpaceSettingsPageData = {
   canUpdate: true,
   color: '#4774d4',
   description: '',
+  icon: 'Stack',
   links: [{ description: 'Product docs', id: '1', url: 'https://example.com/docs' }],
   name: 'Product',
 }
@@ -104,6 +105,7 @@ it('saves the settings, description and links with one button and reports the up
     attributeSettings: null,
     color: '#4774d4',
     description: '',
+    icon: 'Stack',
     links: [
       { description: 'Product docs', id: '1', url: 'https://example.com/docs' },
       { description: 'Web app', url: 'https://github.com/acme/web' },

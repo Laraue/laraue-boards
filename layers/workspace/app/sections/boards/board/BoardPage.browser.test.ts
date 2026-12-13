@@ -20,6 +20,7 @@ const board: BoardPageViewModel = {
   id: '12',
   issueCount: 0,
   spaceColor: '#4774d4',
+  spaceIcon: 'Stack',
   spaceName: 'Product',
   status: 'New',
   title: 'Roadmap',

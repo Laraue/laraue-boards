@@ -1,5 +1,6 @@
 import type { CreateIssueFormDeps } from '#layers/workspace/app/shared/components/CreateIssueForm/CreateIssueForm.deps'
 import type { IssueAttributeField } from '#layers/workspace/app/shared/components/IssueAttributeFields/IssueAttributeFields.types'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 export type CreateBoardIssuePageData = {
   attributes: IssueAttributeField[]
@@ -7,6 +8,7 @@ export type CreateBoardIssuePageData = {
   boardName: string
   // The key when the space isn't among the user's spaces.
   spaceColor: string
+  spaceIcon: AppIconName
   spaceName: string
 }
 
