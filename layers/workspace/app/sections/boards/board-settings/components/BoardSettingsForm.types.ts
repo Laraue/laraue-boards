@@ -1,7 +1,6 @@
 import type { BoardSettingsColumnDraft, BoardSettingsPageData } from '../BoardSettingsPage.deps'
 
 export type BoardSettingsFormInput = {
-  color: string
   columns: BoardSettingsColumnDraft[]
   name: string
 }

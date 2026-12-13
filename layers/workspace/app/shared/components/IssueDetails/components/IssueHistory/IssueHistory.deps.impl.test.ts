@@ -65,9 +65,7 @@ test('maps issue history and sends pagination', async () => {
           },
           {
             $type: 'epic',
-            newEpicColor: '#555',
             newEpicName: 'Roadmap',
-            oldEpicColor: null,
             oldEpicName: null,
           },
           {
@@ -181,9 +179,7 @@ test('maps issue history and sends pagination', async () => {
           },
           {
             kind: 'board',
-            newColor: '#555',
             newValue: 'Roadmap',
-            oldColor: null,
             oldValue: null,
           },
           {

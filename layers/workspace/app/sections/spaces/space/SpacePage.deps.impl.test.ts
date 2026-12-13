@@ -20,7 +20,6 @@ test('maps the space and its board summaries', async () => {
     if (path === '/api/spaces/WEB/epics') {
       return [
         {
-          color: null,
           id: 10,
           isDefault: true,
           name: 'Default',
@@ -30,7 +29,6 @@ test('maps the space and its board summaries', async () => {
       ]
     }
     const backlog = {
-      color: null,
       columns: [{ category: 'Created', color: COLORS.gray, count: 2, id: 1, name: 'Inbox' }],
       createdAt: '2026-04-01T00:00:00Z',
       id: 10,

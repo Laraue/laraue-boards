@@ -47,7 +47,7 @@ test('maps backlog search request and response', async () => {
         attributes: [],
         canEdit: true,
         content: 'Fix the bug',
-        epic: { color: '#222', name: 'Backlog' },
+        epic: { name: 'Backlog' },
         key: 'ISS-1',
         space: { color: '#333', name: 'Product' },
         status: null,

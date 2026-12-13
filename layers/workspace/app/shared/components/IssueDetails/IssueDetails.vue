@@ -195,7 +195,6 @@
                     :deps="deps.boardSelect"
                     :disabled="!issue.canEdit"
                     :initial-option="{
-                      color: issue.boardColor,
                       isBacklog: issue.boardIsBacklog,
                       label: issue.boardLabel || t('currentBoard'),
                       value: issue.boardId,

@@ -38,7 +38,6 @@ test('maps board columns in status order with their issues', async () => {
         canDeleteIssues: true,
         canUpdate: true,
         canUpdateIssues: true,
-        color: '#111',
         name: 'Roadmap',
         status: 'Active',
         statuses: [
@@ -91,7 +90,7 @@ test('maps board columns in status order with their issues', async () => {
       canDelete: true,
       canMoveIssues: true,
       canUpdate: true,
-      color: '#111',
+      color: '#555',
       columns: [
         {
           category: 'Created',
@@ -288,7 +287,6 @@ test('finds the first backlog status and moves the issue there', async () => {
         canCreateIssues: false,
         canDeleteIssues: false,
         canUpdateIssues: false,
-        color: null,
         name: 'Backlog',
         statuses: [
           { color: null, id: 5, name: 'Later', sortOrder: 2 },

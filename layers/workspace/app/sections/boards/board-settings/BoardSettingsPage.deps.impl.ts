@@ -18,12 +18,11 @@ export const createBoardSettingsPageDeps = (
     await request(client.DELETE('/api/epics/{id}', { params: { path: { id: Number(boardId) } } }))
   },
 
-  save: async ({ attributeSettings, boardId, color, columns, name }) => {
+  save: async ({ attributeSettings, boardId, columns, name }) => {
     await request(
       client.PUT('/api/epics/{id}', {
         body: {
           attributeSettings: toAttributeSettingsUpdate(attributeSettings),
-          color,
           columns: columns.map((column) => ({
             category: column.category,
             color: column.color,
@@ -50,7 +49,6 @@ export const createBoardSettingsPageDeps = (
       attributeSettings: mapAttributeSettingsView(attributeSettings),
       canDelete: board.canDelete,
       canUpdate: board.canUpdate,
-      color: board.color ?? DEFAULT_COLOR,
       columns: board.statuses
         .toSorted((left, right) => left.sortOrder - right.sortOrder)
         .map((status) => ({

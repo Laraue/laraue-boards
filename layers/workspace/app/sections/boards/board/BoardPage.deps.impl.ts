@@ -160,7 +160,7 @@ export const createBoardPageDeps = (
       canDelete: board.canDelete,
       canMoveIssues: board.canUpdateIssues,
       canUpdate: board.canUpdate,
-      color: board.color,
+      color: space?.color ?? DEFAULT_COLOR,
       columns: sortByOrder(board.statuses).map((status) => {
         const column = issuesByStatus.get(String(status.id))
         return {

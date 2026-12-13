@@ -12,7 +12,7 @@
             to: organizationRoutes.space(spaceKey),
           },
           {
-            color: data?.color,
+            color: data?.spaceColor,
             icon: BoardIcon,
             label: data?.name ?? t('board'),
             to: organizationRoutes.board(spaceKey, boardId),

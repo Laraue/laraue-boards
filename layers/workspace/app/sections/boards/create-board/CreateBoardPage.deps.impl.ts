@@ -10,11 +10,11 @@ export const createCreateBoardPageDeps = (
   client: ApiClient,
   readCatalog: ReadOrganizationCatalog,
 ): CreateBoardPageDeps => ({
-  create: async ({ color, name, spaceKey, statuses }) =>
+  create: async ({ name, spaceKey, statuses }) =>
     String(
       await request(
         client.POST('/api/epics', {
-          body: { color, name, spaceKey, statuses },
+          body: { name, spaceKey, statuses },
           parseAs: 'text',
         }),
       ),

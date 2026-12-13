@@ -22,7 +22,6 @@ const board: BoardSettingsPageData = {
   },
   canDelete: true,
   canUpdate: true,
-  color: '#4774d4',
   columns: [
     { category: 'Created', color: '#4774d4', id: '1', issueCount: 3, name: 'To do' },
     { category: 'Completed', color: '#d65f63', id: '2', issueCount: 0, name: 'Done' },
@@ -74,7 +73,6 @@ it('saves the board name edited by the user', async () => {
   expect(save).toHaveBeenCalledWith({
     attributeSettings: null,
     boardId: '12',
-    color: '#4774d4',
     columns: board.columns.map(({ category, color, id, name }) => ({ category, color, id, name })),
     name: 'Planning',
   })

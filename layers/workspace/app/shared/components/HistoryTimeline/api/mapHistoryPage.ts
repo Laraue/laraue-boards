@@ -76,9 +76,7 @@ const mapChange = (
     case 'epic':
       return {
         kind: 'board',
-        newColor: change.newEpicColor,
         newValue: change.newEpicName,
-        oldColor: change.oldEpicColor,
         oldValue: change.oldEpicName,
       }
     case 'space':

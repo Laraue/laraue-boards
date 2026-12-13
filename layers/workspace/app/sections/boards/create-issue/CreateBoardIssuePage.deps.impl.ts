@@ -30,7 +30,7 @@ export const createCreateBoardIssuePageDeps = (
     const space = spaces.find((item) => item.key === spaceKey)
     return {
       attributes: mapIssueAttributes(attributes),
-      boardColor: board.color ?? DEFAULT_COLOR,
+      boardColor: space?.color ?? DEFAULT_COLOR,
       boardName: board.name,
       spaceColor: space?.color ?? DEFAULT_COLOR,
       spaceIcon: space?.icon ?? DEFAULT_SPACE_ICON,

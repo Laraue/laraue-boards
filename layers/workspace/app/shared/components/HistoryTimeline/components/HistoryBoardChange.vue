@@ -2,14 +2,14 @@
   <span>{{ t('board') }}:</span>
   <div class="history-value-change">
     <span :title="change.oldValue ?? t('none')">
-      <BoardIcon :style="{ color: change.oldColor ?? undefined }" />
+      <BoardIcon />
       {{ change.oldValue ?? t('none') }}
     </span>
     <IconArrowRight />
     <span
       class="history-new-value"
       :title="change.newValue ?? t('none')">
-      <BoardIcon :style="{ color: change.newColor ?? undefined }" />
+      <BoardIcon />
       {{ change.newValue ?? t('none') }}
     </span>
   </div>

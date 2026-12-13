@@ -11,7 +11,7 @@ import { mapIssueLinkRelation } from '#layers/workspace/app/shared/components/Is
 import { mapIssueSource } from '#layers/workspace/app/shared/components/IssueSourceIcon/IssueSourceIcon.deps.impl'
 import { createSpaceSelectDeps } from '#layers/workspace/app/shared/components/SpaceSelect/SpaceSelect.deps.impl'
 import { createStatusSelectDeps } from '#layers/workspace/app/shared/components/StatusSelect/StatusSelect.deps.impl'
-import { COLORS, DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
+import { COLORS } from '#layers/workspace/app/shared/constants/colors'
 import { assertNever } from '#layers/workspace/app/shared/utils/assertNever'
 
 import { createIssueCommentsDeps } from './components/IssueComments/IssueComments.deps.impl'
@@ -64,7 +64,7 @@ const mapIssue = (issue: Schemas['IssueDetailDto'], baseUrl: string): IssueDetai
   assigneeIsCurrentUser: issue.assignee.isCurrentUser,
   attachments: mapIssueAttachments(issue.attachments, baseUrl),
   attributes: issue.attributeValues.map(mapAttribute),
-  boardColor: issue.epicColor ?? DEFAULT_COLOR,
+  boardColor: issue.spaceColor,
   boardId: String(issue.epicId),
   boardIsBacklog: issue.epicIsDefault,
   boardLabel: issue.epicName ?? '',
