@@ -45,7 +45,7 @@
           <span class="issue-property-label">{{ t('space') }}</span>
           <div class="selected-entity">
             <AppIcon
-              :icon="board.spaceIcon ?? DEFAULT_SPACE_ICON"
+              :icon="board.spaceIcon"
               :style="{ color: board.spaceColor }" />
             <span>{{ board.spaceName ?? board.spaceKey }}</span>
           </div>
@@ -141,7 +141,6 @@ import SpaceSelect from '#layers/workspace/app/shared/components/SpaceSelect/Spa
 import StatusSelect from '#layers/workspace/app/shared/components/StatusSelect/StatusSelect.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
-import { DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
 import { BoardIcon } from '#layers/workspace/app/shared/constants/icons'
 
 import type { CreateIssueFormDeps } from './CreateIssueForm.deps'
@@ -155,7 +154,7 @@ const props = defineProps<{
     isBacklog?: boolean
     name: string
     spaceColor?: string
-    spaceIcon?: AppIconName
+    spaceIcon: AppIconName
     spaceKey: string
     spaceName?: string
   }

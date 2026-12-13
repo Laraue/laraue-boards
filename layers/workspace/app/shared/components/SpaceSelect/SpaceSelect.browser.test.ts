@@ -10,8 +10,8 @@ import SpaceSelect from './SpaceSelect.vue'
 const perOrganization = () =>
   vi.fn<SpaceSelectDeps['loadSpaces']>(async ({ organizationId }) =>
     organizationId === '2'
-      ? [{ label: 'Marketing', value: '30' }]
-      : [{ label: 'Development', value: '10' }],
+      ? [{ icon: 'Stack', label: 'Marketing', value: '30' }]
+      : [{ icon: 'Stack', label: 'Development', value: '10' }],
   )
 
 let currentWrapper: Awaited<ReturnType<typeof mountSuspended>> | undefined

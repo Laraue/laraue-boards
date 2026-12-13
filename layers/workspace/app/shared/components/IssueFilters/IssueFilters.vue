@@ -65,7 +65,7 @@
           <span class="filter-option">
             <AppIcon
               aria-hidden="true"
-              :icon="option.icon ?? DEFAULT_SPACE_ICON"
+              :icon="option.icon"
               :style="{ color: option.color }" />
             <span>{{ option.label }}</span>
           </span>
@@ -121,7 +121,6 @@ import IssueDateFilter from '#layers/workspace/app/shared/components/IssueDateFi
 import type { StatusCategory } from '#layers/workspace/app/shared/components/StatusCategorySelect/StatusCategorySelect.types'
 import StatusIndicator from '#layers/workspace/app/shared/components/StatusIndicator.vue'
 import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
-import { DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
 import { APP_ICONS } from '#layers/workspace/app/shared/constants/appIcons'
 import { boardStatusAppearance } from '#layers/workspace/app/shared/constants/boardStatus'
 import { BoardIcon, SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
@@ -143,7 +142,7 @@ const props = withDefaults(
     loading: boolean
     modelValue: IssueFiltersValue
     spaceKey?: string
-    spaces?: Array<{ color?: string; icon?: AppIconName; label: string; value: string }>
+    spaces?: Array<{ color?: string; icon: AppIconName; label: string; value: string }>
     statusCategories?: Array<{ label: string; value: StatusCategory }>
   }>(),
   { epicStatuses: () => [], spaces: () => [], statusCategories: () => [] },

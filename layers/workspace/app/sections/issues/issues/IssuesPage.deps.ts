@@ -20,7 +20,7 @@ export type IssuesPageData = {
   attributes: IssueAttributeField[]
   hasNextPage: boolean
   issues: IssueListItem[]
-  spaces: Array<{ color?: string; icon?: AppIconName; label: string; value: string }>
+  spaces: Array<{ color?: string; icon: AppIconName; label: string; value: string }>
 }
 
 export type IssuesFilter =

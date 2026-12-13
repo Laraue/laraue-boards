@@ -18,9 +18,13 @@
     :placeholder="placeholder ?? t('select')">
     <template #icon="{ option }">
       <AppIcon
+        v-if="option"
         class="select-icon"
-        :icon="option?.icon ?? DEFAULT_SPACE_ICON"
-        :style="{ color: option?.color }" />
+        :icon="option.icon"
+        :style="{ color: option.color }" />
+      <SpaceIcon
+        v-else
+        class="select-icon" />
     </template>
   </BaseSelect>
 </template>
@@ -32,7 +36,7 @@ import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseSelect from '#layers/core/app/ui/components/BaseSelect.vue'
 import AppIcon from '#layers/workspace/app/shared/components/AppIcon.vue'
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
-import { DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
+import { SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
 
 import type { SpaceSelectDeps, SpaceSelectOption } from './SpaceSelect.deps'
 

@@ -35,7 +35,7 @@ const createDeps = (overrides: Partial<MoveBoardsDialogDeps> = {}): BoardsMoveme
     },
     spaceSelect: {
       loadSpaces: vi.fn<SpaceSelectDeps['loadSpaces']>(async () => [
-        { label: 'Development', value: '10' },
+        { icon: 'Stack', label: 'Development', value: '10' },
       ]),
     },
     ...overrides,

@@ -33,7 +33,7 @@ const createDeps = (): CreateIssueFormDeps => ({
   },
   spaceSelect: {
     loadSpaces: vi.fn<CreateIssueFormDeps['spaceSelect']['loadSpaces']>(async () => [
-      { label: 'Product', value: '7' },
+      { icon: 'Stack', label: 'Product', value: '7' },
     ]),
   },
   statusSelect: {
@@ -117,7 +117,13 @@ it('creates an issue in a fixed backlog without a status field', async () => {
     attachTo: document.body,
     props: {
       attributes: [],
-      board: { id: '11', isBacklog: true, name: 'Backlog', spaceKey: 'product' },
+      board: {
+        id: '11',
+        isBacklog: true,
+        name: 'Backlog',
+        spaceIcon: 'Stack',
+        spaceKey: 'product',
+      },
       deps,
       onCreated,
     },
@@ -168,7 +174,7 @@ it('creates an issue in a fixed board without showing destination selects', asyn
     attachTo: document.body,
     props: {
       attributes: [],
-      board: { id: '12', name: 'Sprint board', spaceKey: 'product' },
+      board: { id: '12', name: 'Sprint board', spaceIcon: 'Stack', spaceKey: 'product' },
       deps,
       initialStatusId: '2',
       onCreated,
@@ -197,7 +203,7 @@ it('keeps the form open and shows the message when creation fails', async () => 
     attachTo: document.body,
     props: {
       attributes: [],
-      board: { id: '12', name: 'Sprint board', spaceKey: 'product' },
+      board: { id: '12', name: 'Sprint board', spaceIcon: 'Stack', spaceKey: 'product' },
       deps,
       onCreated,
     },
@@ -222,7 +228,7 @@ it('fills the title and the content with the AI summary', async () => {
     attachTo: document.body,
     props: {
       attributes: [],
-      board: { id: '12', name: 'Sprint board', spaceKey: 'product' },
+      board: { id: '12', name: 'Sprint board', spaceIcon: 'Stack', spaceKey: 'product' },
       deps,
       onCreated: vi.fn<(issueKey: string) => void>(),
     },
@@ -244,7 +250,7 @@ it('adds an issue without a title so the server generates it', async () => {
     attachTo: document.body,
     props: {
       attributes: [],
-      board: { id: '12', name: 'Sprint board', spaceKey: 'product' },
+      board: { id: '12', name: 'Sprint board', spaceIcon: 'Stack', spaceKey: 'product' },
       deps,
       onCreated,
     },
@@ -268,7 +274,7 @@ it('adds an issue with a title and no content', async () => {
     attachTo: document.body,
     props: {
       attributes: [],
-      board: { id: '12', name: 'Sprint board', spaceKey: 'product' },
+      board: { id: '12', name: 'Sprint board', spaceIcon: 'Stack', spaceKey: 'product' },
       deps,
       onCreated,
     },
@@ -291,7 +297,7 @@ it('does not let an issue be added without a title and content', async () => {
     attachTo: document.body,
     props: {
       attributes: [],
-      board: { id: '12', name: 'Sprint board', spaceKey: 'product' },
+      board: { id: '12', name: 'Sprint board', spaceIcon: 'Stack', spaceKey: 'product' },
       deps,
       onCreated: vi.fn<(issueKey: string) => void>(),
     },

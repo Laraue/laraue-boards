@@ -39,7 +39,7 @@ const createDeps = (view?: DataMovementPageDeps['view']): DataMovementPageDeps =
       organizationSelect: createOrganizationSelect(),
       spaceSelect: {
         loadSpaces: vi.fn<SpaceSelectDeps['loadSpaces']>(async () => [
-          { label: 'Development', value: '10' },
+          { icon: 'Stack', label: 'Development', value: '10' },
         ]),
       },
     },

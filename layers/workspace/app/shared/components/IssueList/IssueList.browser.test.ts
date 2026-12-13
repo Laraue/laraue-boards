@@ -67,7 +67,7 @@ const createDeps = (overrides: Partial<MoveIssuesDialogDeps> = {}): IssueListDep
     moveIssues: vi.fn<MoveIssuesDialogDeps['moveIssues']>(async () => {}),
     spaceSelect: {
       loadSpaces: vi.fn<SpaceSelectDeps['loadSpaces']>(async () => [
-        { label: 'Product', value: '7' },
+        { icon: 'Stack', label: 'Product', value: '7' },
       ]),
     },
     statusSelect: {

@@ -128,7 +128,8 @@
             :title="spaceName"
             :to="organizationRoutes.space(spaceKey)">
             <AppIcon
-              :icon="spaceIcon ?? DEFAULT_SPACE_ICON"
+              v-if="spaceIcon"
+              :icon="spaceIcon"
               :style="{ color: spaceColor }" />
             <span class="truncate">{{ spaceName }}</span>
           </NuxtLink>
@@ -219,7 +220,6 @@ import StatusSelect from '#layers/workspace/app/shared/components/StatusSelect/S
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { useFormatters } from '#layers/workspace/app/shared/composables/useFormatters'
 import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
-import { DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
 import { BoardIcon } from '#layers/workspace/app/shared/constants/icons'
 import type { OrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'
 
