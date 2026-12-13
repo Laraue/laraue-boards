@@ -7,7 +7,7 @@ import { createIssuesPageDeps } from './IssuesPage.deps.impl'
 
 const catalog = () => ({
   attributes: [],
-  spaces: [{ color: '#333', key: 'product', name: 'Product' }],
+  spaces: [{ color: '#333', icon: 'Stack' as const, key: 'product', name: 'Product' }],
 })
 
 test('keeps assignees on initial load and paginated search', async () => {
@@ -45,7 +45,7 @@ const response = () => ({
       epicId: 5,
       isBlocked: true,
       key: 'ISS-1',
-      space: { color: '#333', name: 'Product' },
+      space: { color: '#333', icon: 'Rocket', name: 'Product' },
       spaceKey: 'product',
       status: { category: 'Created', color: '#444', name: 'Todo' },
       statusId: 6,
@@ -64,7 +64,7 @@ const response = () => ({
       epicId: 8,
       isBlocked: false,
       key: 'ISS-2',
-      space: { color: '#777', name: 'Product' },
+      space: { color: '#777', icon: 'Rocket', name: 'Product' },
       spaceKey: 'product',
       status: null,
       statusId: 9,
@@ -91,7 +91,7 @@ test('loads the initial issues page data in one request', async () => {
       attributes: [],
       hasNextPage: false,
       issues: [],
-      spaces: [{ color: '#333', label: 'Product', value: 'product' }],
+      spaces: [{ color: '#333', icon: 'Stack', label: 'Product', value: 'product' }],
     },
   )
   // The attributes and spaces come from the layout (BRD-301).
@@ -126,6 +126,7 @@ test('maps searched issues', async () => {
           canMove: true,
           issueKey: 'ISS-1',
           spaceColor: '#333',
+          spaceIcon: 'Rocket',
           spaceKey: 'product',
           spaceName: 'Product',
           status: 'Todo',
@@ -148,6 +149,7 @@ test('maps searched issues', async () => {
           canMove: false,
           issueKey: 'ISS-2',
           spaceColor: '#777',
+          spaceIcon: 'Rocket',
           spaceKey: 'product',
           spaceName: 'Product',
           status: null,

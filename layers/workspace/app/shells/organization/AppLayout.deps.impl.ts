@@ -120,7 +120,12 @@ const loadAppLayout = async (
         isPersonal: membership.isPersonal,
         name: organization.name,
       },
-      spaces: spaces.map((space) => ({ color: space.color, key: space.key, name: space.name })),
+      spaces: spaces.map((space) => ({
+        color: space.color,
+        icon: space.icon,
+        key: space.key,
+        name: space.name,
+      })),
       // How the user is shown in this organization.
       user: {
         color: organization.memberProfile.color,

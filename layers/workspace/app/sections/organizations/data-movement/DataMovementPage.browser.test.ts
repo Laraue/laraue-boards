@@ -18,6 +18,7 @@ const pageData: DataMovementPageData = {
     {
       boards: [{ color: '#f00', id: '21', name: 'Board' }],
       color: '#000',
+      icon: 'Stack',
       key: '10',
       name: 'Development',
     },
@@ -38,7 +39,7 @@ const createDeps = (view?: DataMovementPageDeps['view']): DataMovementPageDeps =
       organizationSelect: createOrganizationSelect(),
       spaceSelect: {
         loadSpaces: vi.fn<SpaceSelectDeps['loadSpaces']>(async () => [
-          { label: 'Development', value: '10' },
+          { icon: 'Stack', label: 'Development', value: '10' },
         ]),
       },
     },

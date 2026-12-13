@@ -48,7 +48,7 @@ test('maps the space and its board summaries', async () => {
 
   const { about, boards } = await createSpacePageDeps(client, () => ({
     attributes: [],
-    spaces: [{ color: COLORS.blue, key: 'WEB', name: 'Web' }],
+    spaces: [{ color: COLORS.blue, icon: 'Stack' as const, key: 'WEB', name: 'Web' }],
   })).view({ spaceKey: 'WEB' })
 
   assert.equal(boards[0]?.kind, 'backlog')

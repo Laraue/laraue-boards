@@ -22,7 +22,7 @@ const mount = async (
     props: {
       deps: {
         create,
-        getSpace: () => ({ color: '#4774d4', name: 'Product' }),
+        getSpace: () => ({ color: '#4774d4', icon: 'Stack', name: 'Product' }),
         searchBoards,
       },
       onCreated,

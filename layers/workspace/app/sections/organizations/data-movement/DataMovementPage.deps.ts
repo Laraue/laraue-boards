@@ -1,3 +1,5 @@
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
+
 import type { BoardsMovementSectionDeps } from './components/BoardsMovementSection/BoardsMovementSection.deps'
 import type { SpacesMovementSectionDeps } from './components/SpacesMovementSection/SpacesMovementSection.deps'
 
@@ -7,6 +9,7 @@ export type DataMovementPageData = {
   spaces: Array<{
     boards: Array<{ color: string; id: string; name: string }>
     color: string
+    icon: AppIconName
     key: string
     name: string
   }>

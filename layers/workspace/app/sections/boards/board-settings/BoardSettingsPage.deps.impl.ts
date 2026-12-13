@@ -4,6 +4,7 @@ import {
   mapAttributeSettingsView,
   toAttributeSettingsUpdate,
 } from '#layers/workspace/app/shared/components/AttributeSettings/api/attributeSettings'
+import { DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
 import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 import type { ReadOrganizationCatalog } from '#layers/workspace/app/shells/organization/AppLayout.deps'
 
@@ -63,6 +64,7 @@ export const createBoardSettingsPageDeps = (
       isDefault: board.isDefault,
       name: board.name,
       spaceColor: space?.color ?? DEFAULT_COLOR,
+      spaceIcon: space?.icon ?? DEFAULT_SPACE_ICON,
       spaceName: space?.name ?? spaceKey,
     }
   },

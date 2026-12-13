@@ -36,7 +36,7 @@ const createDeps = (overrides: Partial<CreateIssuePageDeps> = {}): CreateIssuePa
     },
     spaceSelect: {
       loadSpaces: vi.fn<CreateIssuePageDeps['form']['spaceSelect']['loadSpaces']>(async () => [
-        { label: 'Product', value: '7' },
+        { icon: 'Stack', label: 'Product', value: '7' },
       ]),
     },
     statusSelect: {

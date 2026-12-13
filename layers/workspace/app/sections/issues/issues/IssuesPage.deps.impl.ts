@@ -30,6 +30,7 @@ const mapIssue = (issue: Schemas['SearchIssueDto']): IssueListItem => ({
   issueKey: issue.key,
   ...issueSourceField(issue.createdVia, issue.createdByApiKeyName),
   spaceColor: issue.space.color,
+  spaceIcon: issue.space.icon,
   spaceKey: issue.spaceKey,
   spaceName: issue.space.name,
   status: issue.status?.name ?? null,
@@ -89,7 +90,12 @@ export const createIssuesPageDeps = (
       attributes,
       hasNextPage: issues.hasNextPage,
       issues: issues.data.map(mapIssue),
-      spaces: spaces.map((space) => ({ color: space.color, label: space.name, value: space.key })),
+      spaces: spaces.map((space) => ({
+        color: space.color,
+        icon: space.icon,
+        label: space.name,
+        value: space.key,
+      })),
     }
   },
 })

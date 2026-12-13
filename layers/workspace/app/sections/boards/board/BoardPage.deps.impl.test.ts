@@ -6,7 +6,7 @@ import { createBoardPageDeps } from './BoardPage.deps.impl'
 
 const catalog = () => ({
   attributes: [],
-  spaces: [{ color: '#555', key: 'product', name: 'Product' }],
+  spaces: [{ color: '#555', icon: 'Stack' as const, key: 'product', name: 'Product' }],
 })
 
 test('sends assignees for board search and column pagination', async () => {
@@ -127,6 +127,7 @@ test('maps board columns in status order with their issues', async () => {
       id: '7',
       issueCount: 2,
       spaceColor: '#555',
+      spaceIcon: 'Stack',
       spaceName: 'Product',
       status: 'Active',
       title: 'Roadmap',

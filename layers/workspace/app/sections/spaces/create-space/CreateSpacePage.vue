@@ -2,7 +2,7 @@
   <AppPage>
     <template #header>
       <PageHeader
-        :icon="SpaceIcon"
+        :icon="APP_ICONS[state.icon]"
         :icon-color="state.color"
         :title="t('createSpace')" />
     </template>
@@ -43,6 +43,15 @@
               :aria-labelledby="labelId"
               :disabled="pending" />
           </BaseField>
+          <BaseField
+            v-slot="{ labelId }"
+            :label="t('icon')">
+            <AppIconPicker
+              v-model="state.icon"
+              :aria-labelledby="labelId"
+              :color="state.color"
+              :disabled="pending" />
+          </BaseField>
         </BaseFieldGroup>
         <p
           v-if="message"
@@ -74,11 +83,12 @@ import BaseFieldGroup from '#layers/core/app/ui/components/BaseFieldGroup.vue'
 import BaseInput from '#layers/core/app/ui/components/BaseInput.vue'
 import type { CreateSpacePageDeps } from '#layers/workspace/app/sections/spaces/create-space/CreateSpacePage.deps'
 import AppColorPicker from '#layers/workspace/app/shared/components/AppColorPicker.vue'
+import AppIconPicker from '#layers/workspace/app/shared/components/AppIconPicker.vue'
 import AppPage from '#layers/workspace/app/shared/components/AppPage.vue'
 import PageHeader from '#layers/workspace/app/shared/components/PageHeader/PageHeader.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
+import { APP_ICONS, DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
 import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
-import { SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
 import {
   SPACE_KEY_LENGTH,
   SPACE_KEY_PATTERN,
@@ -94,6 +104,7 @@ const { t } = useI18n({
   en: {
     color: 'Color',
     createSpace: 'Create space',
+    icon: 'Icon',
     key: 'Key',
     keyHint: 'Three Latin letters that start each issue number, like TSK-12.',
     name: 'Name',
@@ -101,6 +112,7 @@ const { t } = useI18n({
   ru: {
     color: 'Цвет',
     createSpace: 'Создать пространство',
+    icon: 'Значок',
     key: 'Ключ',
     keyHint: 'Три латинские буквы, с которых начинается номер задачи, например TSK-12.',
     name: 'Название',
@@ -109,6 +121,7 @@ const { t } = useI18n({
 
 const state = reactive({
   color: DEFAULT_COLOR,
+  icon: DEFAULT_SPACE_ICON,
   key: '',
   // The key follows the name until the user types one of their own.
   keyEdited: false,
@@ -133,7 +146,12 @@ const editKey = (key: string): void => {
 const { execute: create, message, pending } = useApiAction(props.deps.create)
 
 const submit = async (): Promise<void> => {
-  const created = await create({ color: state.color, key: state.key.trim(), name: state.name })
+  const created = await create({
+    color: state.color,
+    icon: state.icon,
+    key: state.key.trim(),
+    name: state.name,
+  })
   if (created) {
     await props.onCreated(created.value)
   }

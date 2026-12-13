@@ -8,7 +8,7 @@
         class="icon-trigger"
         :disabled="disabled"
         @click="toggle">
-        <AppAttributeIcon
+        <AppIcon
           :icon="model"
           :style="{ color }" />
         {{ t(model) }}
@@ -19,7 +19,7 @@
         class="icon-grid"
         role="listbox">
         <button
-          v-for="icon in ATTRIBUTE_ICON_NAMES"
+          v-for="icon in APP_ICON_NAMES"
           :key="icon"
           :aria-label="t(icon)"
           :aria-selected="icon === model"
@@ -28,7 +28,7 @@
           role="option"
           type="button"
           @click="select(icon, close)">
-          <AppAttributeIcon
+          <AppIcon
             :icon="icon"
             :style="{ color }" />
         </button>
@@ -41,11 +41,8 @@
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseButton from '#layers/core/app/ui/components/BaseButton.vue'
 import BasePopover from '#layers/core/app/ui/components/BasePopover.vue'
-import AppAttributeIcon from '#layers/workspace/app/shared/components/AppAttributeIcon.vue'
-import {
-  ATTRIBUTE_ICON_NAMES,
-  type AttributeIconName,
-} from '#layers/workspace/app/shared/constants/attributeIcons'
+import AppIcon from '#layers/workspace/app/shared/components/AppIcon.vue'
+import { APP_ICON_NAMES, type AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 defineProps<{
   // Tints the icons, so the pick is seen as it will look on a card.
@@ -53,7 +50,7 @@ defineProps<{
   disabled?: boolean
 }>()
 defineOptions({ inheritAttrs: false })
-const model = defineModel<AttributeIconName>({ required: true })
+const model = defineModel<AppIconName>({ required: true })
 
 const { t } = useI18n({
   en: {
@@ -145,7 +142,7 @@ const { t } = useI18n({
     Warning: 'Предупреждение',
   },
 })
-const select = (value: AttributeIconName, close: () => void) => {
+const select = (value: AppIconName, close: () => void) => {
   model.value = value
   close()
 }

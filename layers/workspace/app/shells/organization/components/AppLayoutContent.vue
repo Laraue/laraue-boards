@@ -55,7 +55,9 @@
           <NuxtLink
             :class="{ active: spaceActive(space) }"
             :to="organizationRoutes.space(space.key)">
-            <SpaceIcon :style="{ color: space.color }" />
+            <AppIcon
+              :icon="space.icon"
+              :style="{ color: space.color }" />
             {{ space.name }}
           </NuxtLink>
         </div>
@@ -215,8 +217,8 @@ import BaseAvatar from '#layers/core/app/ui/components/BaseAvatar.vue'
 import BaseMenu from '#layers/core/app/ui/components/BaseMenu.vue'
 import BaseMenuItem from '#layers/core/app/ui/components/BaseMenuItem.vue'
 import BaseMenuSeparator from '#layers/core/app/ui/components/BaseMenuSeparator.vue'
+import AppIcon from '#layers/workspace/app/shared/components/AppIcon.vue'
 import { useSidebarOpen } from '#layers/workspace/app/shared/composables/useSidebarOpen'
-import { SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
 import type {
   OrganizationRouteName,
   OrganizationRoutes,

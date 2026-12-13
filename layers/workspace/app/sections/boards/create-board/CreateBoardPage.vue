@@ -6,7 +6,7 @@
         :parents="[
           {
             color: space.color,
-            icon: SpaceIcon,
+            icon: APP_ICONS[space.icon ?? DEFAULT_SPACE_ICON],
             label: space.name,
             to: organizationRoutes.space(spaceKey),
           },
@@ -158,8 +158,8 @@ import PageHeader from '#layers/workspace/app/shared/components/PageHeader/PageH
 import type { StatusCategory } from '#layers/workspace/app/shared/components/StatusCategorySelect/StatusCategorySelect.types'
 import StatusCategorySelect from '#layers/workspace/app/shared/components/StatusCategorySelect/StatusCategorySelect.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
+import { APP_ICONS, DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
 import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
-import { SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
 import { STATUS_COLORS } from '#layers/workspace/app/shared/constants/statusColors'
 import type { OrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'
 

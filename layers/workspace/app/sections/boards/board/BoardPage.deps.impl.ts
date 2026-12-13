@@ -10,6 +10,7 @@ import {
   mapRawIssueFilters,
 } from '#layers/workspace/app/shared/components/IssueFilters/IssueFilters.deps.impl'
 import { issueSourceField } from '#layers/workspace/app/shared/components/IssueSourceIcon/IssueSourceIcon.deps.impl'
+import { DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
 import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 import type { ReadOrganizationCatalog } from '#layers/workspace/app/shells/organization/AppLayout.deps'
 
@@ -175,6 +176,7 @@ export const createBoardPageDeps = (
       id: boardId,
       issueCount: issues.issueCount,
       spaceColor: space?.color ?? DEFAULT_COLOR,
+      spaceIcon: space?.icon ?? DEFAULT_SPACE_ICON,
       spaceName: space?.name ?? spaceKey,
       status: board.status,
       title: board.name,

@@ -23,7 +23,7 @@ const mount = async () => {
       ],
       loading: false,
       modelValue: { attributes: {}, spaceIds: [] },
-      spaces: [{ label: 'Product', value: '7' }],
+      spaces: [{ icon: 'Stack', label: 'Product', value: '7' }],
     },
   })
 }

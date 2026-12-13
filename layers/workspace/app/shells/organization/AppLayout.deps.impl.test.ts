@@ -32,7 +32,7 @@ test('loads the requested organization layout', async () => {
           },
         ]
       case '/api/spaces':
-        return [{ color: '#789', key: 'DEV', name: 'Development' }]
+        return [{ color: '#789', icon: 'Stack', key: 'DEV', name: 'Development' }]
       case '/api/organizations/attributes':
         return []
       case '/api/billing/tariff':
@@ -56,7 +56,7 @@ test('loads the requested organization layout', async () => {
         isPersonal: false,
         name: 'Acme',
       },
-      spaces: [{ color: '#789', key: 'DEV', name: 'Development' }],
+      spaces: [{ color: '#789', icon: 'Stack' as const, key: 'DEV', name: 'Development' }],
       user: { color: '#456', initials: 'AL', name: 'Ada Lovelace', tariffName: 'Free' },
     },
     status: 'success',

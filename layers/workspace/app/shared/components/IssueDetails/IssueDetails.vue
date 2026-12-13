@@ -13,7 +13,7 @@
             ? [
                 {
                   color: data.spaceColor,
-                  icon: SpaceIcon,
+                  icon: APP_ICONS[data.spaceIcon],
                   label: data.spaceLabel,
                   to: organizationRoutes.space(data.spaceId),
                 },
@@ -181,6 +181,7 @@
                     :disabled="!issue.canEdit"
                     :initial-option="{
                       color: issue.spaceColor,
+                      icon: issue.spaceIcon,
                       label: issue.spaceLabel || t('currentSpace'),
                       value: issue.spaceId,
                     }"
@@ -369,7 +370,8 @@ import StatusSelect from '#layers/workspace/app/shared/components/StatusSelect/S
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
 import { useFormatters } from '#layers/workspace/app/shared/composables/useFormatters'
-import { BoardIcon, SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import { APP_ICONS } from '#layers/workspace/app/shared/constants/appIcons'
+import { BoardIcon } from '#layers/workspace/app/shared/constants/icons'
 import { assertNever } from '#layers/workspace/app/shared/utils/assertNever'
 import type { OrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'
 

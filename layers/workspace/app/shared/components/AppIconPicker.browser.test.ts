@@ -2,7 +2,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { afterEach, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 
-import type { AttributeIconName } from '#layers/workspace/app/shared/constants/attributeIcons'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 import AppIconPicker from './AppIconPicker.vue'
 
@@ -14,7 +14,7 @@ afterEach(async () => {
 })
 
 it('returns the icon picked by the user and closes the list', async () => {
-  const onUpdate = vi.fn<(icon: AttributeIconName) => void>()
+  const onUpdate = vi.fn<(icon: AppIconName) => void>()
   currentWrapper = await mountSuspended(AppIconPicker, {
     attachTo: document.body,
     props: { modelValue: 'Tag', 'onUpdate:modelValue': onUpdate },

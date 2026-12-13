@@ -1,5 +1,6 @@
 import type { IssueAttributeField } from '#layers/workspace/app/shared/components/IssueAttributeFields/IssueAttributeFields.types'
 import type { TourStateDeps } from '#layers/workspace/app/shared/composables/useTour'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 import type { FeedbackDialogDeps } from '#layers/workspace/app/shells/organization/components/FeedbackDialog/FeedbackDialog.deps'
 
 /** A section of the organization's admin page, each behind its own right. */
@@ -28,6 +29,7 @@ export type AppLayoutData = {
   attributes: IssueAttributeField[]
   spaces: Array<{
     color: string
+    icon: AppIconName
     key: string
     name: string
   }>

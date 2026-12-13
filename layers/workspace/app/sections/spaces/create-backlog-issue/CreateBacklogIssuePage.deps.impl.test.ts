@@ -6,7 +6,7 @@ import { createCreateBacklogIssuePageDeps } from './CreateBacklogIssuePage.deps.
 
 const catalog = () => ({
   attributes: [],
-  spaces: [{ color: '#123', key: 'product-ABCD', name: 'Product' }],
+  spaces: [{ color: '#123', icon: 'Stack' as const, key: 'product-ABCD', name: 'Product' }],
 })
 
 const createClient = (canCreateIssues: boolean) =>
@@ -28,6 +28,7 @@ test('maps backlog issue page data', async () => {
     boardId: '8',
     boardName: 'Backlog',
     spaceColor: '#123',
+    spaceIcon: 'Stack',
     spaceName: 'Product',
   })
 })

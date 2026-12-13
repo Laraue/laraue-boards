@@ -1,4 +1,4 @@
-import type { AttributeIconName } from '#layers/workspace/app/shared/constants/attributeIcons'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 type DraftListValue = { key: number; name: string }
 
@@ -11,7 +11,7 @@ export type AttributeDraft = {
     | { type: 'decimal' }
     | { type: 'integer' }
     | { type: 'text' }
-  icon: AttributeIconName
+  icon: AppIconName
   name: string
 }
 
@@ -24,7 +24,7 @@ export type CreateAttributeInput = {
     | { type: 'decimal' }
     | { type: 'integer' }
     | { type: 'text' }
-  icon: AttributeIconName
+  icon: AppIconName
   name: string
 }
 

@@ -35,6 +35,7 @@ it('submits the entered space and reports its key', async () => {
 
   expect(create).toHaveBeenCalledWith({
     color: '#4774d4',
+    icon: 'Stack',
     key: 'WEB',
     name: 'Product',
   })

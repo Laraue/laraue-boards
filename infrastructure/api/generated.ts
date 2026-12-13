@@ -3923,6 +3923,8 @@ export interface components {
             /** Format: date-time */
             revokedAt: null | string;
         };
+        /** @enum {unknown} */
+        AppIcon: "Tag" | "Flag" | "PriorityUp" | "Warning" | "Bug" | "Checklist" | "Category" | "Stack" | "Puzzle" | "Box" | "Folder" | "Compass" | "MapPin" | "Cloud" | "Devices" | "Code" | "Branch" | "Versions" | "Calendar" | "Clock" | "Hourglass" | "Ruler" | "Gauge" | "Target" | "Rocket" | "Bulb" | "Star" | "Shield" | "Users" | "User" | "Message" | "Link" | "Language" | "Coin" | "ChartBar" | "Briefcase" | "Palette" | "Flask" | "Tool" | "Bolt" | "Progress" | "Heart";
         ApproveOAuthRequest: {
             /** Format: int64 */
             organizationId: number;
@@ -3951,7 +3953,7 @@ export interface components {
             id: number;
             name: string;
             color: string;
-            icon: components["schemas"]["AttributeIcon"];
+            icon: components["schemas"]["AppIcon"];
             type: components["schemas"]["AttributeType"];
             isEnabled: boolean;
             showOnCard: boolean;
@@ -4000,8 +4002,6 @@ export interface components {
             $type?: "string";
             searchString: string;
         };
-        /** @enum {unknown} */
-        AttributeIcon: "Tag" | "Flag" | "PriorityUp" | "Warning" | "Bug" | "Checklist" | "Category" | "Stack" | "Puzzle" | "Box" | "Folder" | "Compass" | "MapPin" | "Cloud" | "Devices" | "Code" | "Branch" | "Versions" | "Calendar" | "Clock" | "Hourglass" | "Ruler" | "Gauge" | "Target" | "Rocket" | "Bulb" | "Star" | "Shield" | "Users" | "User" | "Message" | "Link" | "Language" | "Coin" | "ChartBar" | "Briefcase" | "Palette" | "Flask" | "Tool" | "Bolt" | "Progress" | "Heart";
         AttributeListValueDto: {
             /** Format: int64 */
             id: number;
@@ -4012,7 +4012,7 @@ export interface components {
             attributeId: number;
             name: string;
             color: string;
-            icon: components["schemas"]["AttributeIcon"];
+            icon: components["schemas"]["AppIcon"];
             type: components["schemas"]["AttributeType"];
             isEnabled: boolean;
             showOnCard: boolean;
@@ -4249,7 +4249,7 @@ export interface components {
             authData?: components["schemas"]["OrganizationAuthData"];
             name: string;
             color: string;
-            icon?: components["schemas"]["AttributeIcon"];
+            icon?: components["schemas"]["AppIcon"];
             type: components["schemas"]["AttributeType"];
             listValues?: null | components["schemas"]["NewAttributeListValueDto"][];
             isEnabled?: boolean;
@@ -4293,6 +4293,7 @@ export interface components {
             authData?: components["schemas"]["OrganizationAuthData"];
             name: string;
             color: string;
+            icon?: components["schemas"]["AppIcon"];
             key: string;
         };
         CreateStatusRequest: {
@@ -4307,6 +4308,7 @@ export interface components {
             key: string;
             name: string;
             color: string;
+            icon: components["schemas"]["AppIcon"];
         };
         DetailIssueAttributeDto: {
             /** Format: int64 */
@@ -4315,7 +4317,7 @@ export interface components {
             name: string;
             value: string;
             color: string;
-            icon: components["schemas"]["AttributeIcon"];
+            icon: components["schemas"]["AppIcon"];
             listValues: components["schemas"]["IssueAttributeListValueDto"][];
             isInactive: boolean;
         };
@@ -4536,18 +4538,20 @@ export interface components {
             attributeType: components["schemas"]["AttributeType"];
             oldValueName: null | string;
             oldValueColor: null | string;
-            oldValueIcon: null | components["schemas"]["AttributeIcon"];
+            oldValueIcon: null | components["schemas"]["AppIcon"];
             newValueName: null | string;
             newValueColor: null | string;
-            newValueIcon: null | components["schemas"]["AttributeIcon"];
+            newValueIcon: null | components["schemas"]["AppIcon"];
         };
         HistoryItemChangeIssueHistorySpaceChange: {
             /** @enum {string} */
             $type?: "space";
             oldSpaceName: null | string;
             oldSpaceColor: null | string;
+            oldSpaceIcon: null | components["schemas"]["AppIcon"];
             newSpaceName: null | string;
             newSpaceColor: null | string;
+            newSpaceIcon: null | components["schemas"]["AppIcon"];
         };
         HistoryItemChangeIssueHistoryStatusChange: {
             /** @enum {string} */
@@ -4617,6 +4621,7 @@ export interface components {
             spaceKey: string;
             spaceName: string;
             spaceColor: string;
+            spaceIcon: components["schemas"]["AppIcon"];
             canEdit: boolean;
             key: string;
             attributeValues: components["schemas"]["DetailIssueAttributeDto"][];
@@ -4645,7 +4650,7 @@ export interface components {
             type: components["schemas"]["AttributeType"];
             value: string;
             color: string;
-            icon: components["schemas"]["AttributeIcon"];
+            icon: components["schemas"]["AppIcon"];
         };
         IssueListDto: {
             /** Format: int64 */
@@ -4865,6 +4870,7 @@ export interface components {
             key: string;
             name: string;
             color: string;
+            icon: components["schemas"]["AppIcon"];
         };
         ReorderAttributesRequest: {
             authData?: components["schemas"]["OrganizationAuthData"];
@@ -4879,7 +4885,7 @@ export interface components {
         SearchIssueDto: {
             epic: components["schemas"]["NameAndColor"];
             status: null | components["schemas"]["SearchIssueStatusDto"];
-            space: components["schemas"]["NameAndColor"];
+            space: components["schemas"]["SpaceNameAndColor"];
             canEdit: boolean;
             /** Format: int64 */
             id: number;
@@ -5034,6 +5040,7 @@ export interface components {
         SpaceListDto: {
             name: string;
             color: string;
+            icon: components["schemas"]["AppIcon"];
             key: string;
         };
         SpaceMember: {
@@ -5043,6 +5050,11 @@ export interface components {
             initials: string;
             color: string;
             isCurrentUser: boolean;
+        };
+        SpaceNameAndColor: {
+            icon: components["schemas"]["AppIcon"];
+            name: string;
+            color: string;
         };
         /** @enum {unknown} */
         StatusCategory: "Created" | "InProgress" | "Completed" | "Review";
@@ -5118,7 +5130,7 @@ export interface components {
             id?: number;
             name: string;
             color: string;
-            icon?: null | components["schemas"]["AttributeIcon"];
+            icon?: null | components["schemas"]["AppIcon"];
             listValues: null | components["schemas"]["UpdateAttributeListValueDto"][];
             isEnabled?: null | boolean;
             showOnCard?: null | boolean;
@@ -5161,6 +5173,7 @@ export interface components {
             oldKey?: string;
             name: string;
             color: string;
+            icon?: null | components["schemas"]["AppIcon"];
             newKey: string;
             description?: null | string;
             links?: null | components["schemas"]["SpaceLinkRequest"][];

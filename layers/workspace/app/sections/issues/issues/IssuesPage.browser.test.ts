@@ -35,7 +35,7 @@ const pageData: IssuesPageData = {
   attributes: [{ color: '#fff', icon: 'Tag', id: '3', name: 'Note', type: 'text' }],
   hasNextPage: false,
   issues: [issueOf('ISS-1', 'First issue')],
-  spaces: [{ label: 'Product', value: '7' }],
+  spaces: [{ icon: 'Stack', label: 'Product', value: '7' }],
 }
 
 const createDeps = (overrides: Partial<IssuesPageDeps> = {}): IssuesPageDeps => ({

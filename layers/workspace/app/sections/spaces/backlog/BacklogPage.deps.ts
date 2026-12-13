@@ -1,6 +1,7 @@
 import type { IssueAttributeField } from '#layers/workspace/app/shared/components/IssueAttributeFields/IssueAttributeFields.types'
 import type { IssueListDeps } from '#layers/workspace/app/shared/components/IssueList/IssueList.deps'
 import type { IssueListItem } from '#layers/workspace/app/shared/components/IssueList/IssueList.types'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 export type BacklogPageData = {
   attributes: IssueAttributeField[]
@@ -9,6 +10,7 @@ export type BacklogPageData = {
   issues: IssueListItem[]
   // The space's own name, for the path to it.
   spaceColor: string
+  spaceIcon: AppIconName
   spaceName: string
   title: string
 }

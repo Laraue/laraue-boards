@@ -6,7 +6,7 @@
         :parents="[
           {
             color: data?.spaceColor,
-            icon: SpaceIcon,
+            icon: APP_ICONS[data?.spaceIcon ?? DEFAULT_SPACE_ICON],
             label: data?.spaceName ?? spaceKey,
             to: organizationRoutes.space(spaceKey),
           },
@@ -52,6 +52,7 @@
               isBacklog: true,
               name: page.boardName,
               spaceColor: page.spaceColor,
+              spaceIcon: page.spaceIcon,
               spaceKey,
               spaceName: page.spaceName,
             }"
@@ -76,7 +77,7 @@ import CreateIssueForm from '#layers/workspace/app/shared/components/CreateIssue
 import PageHeader from '#layers/workspace/app/shared/components/PageHeader/PageHeader.vue'
 import QueryState from '#layers/workspace/app/shared/components/QueryState.vue'
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
-import { SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import { APP_ICONS, DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
 import type { OrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'
 
 const props = defineProps<{

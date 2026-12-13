@@ -16,7 +16,9 @@
         :key="space.key"
         class="board-group">
         <div class="board-group-heading">
-          <SpaceIcon :style="{ color: space.color }" />
+          <AppIcon
+            :icon="space.icon"
+            :style="{ color: space.color }" />
           <span>{{ space.name }}</span>
         </div>
         <BaseList>
@@ -70,7 +72,8 @@ import BaseList from '#layers/core/app/ui/components/BaseList.vue'
 import BaseListRow from '#layers/core/app/ui/components/BaseListRow.vue'
 import type { DataMovementPageData } from '#layers/workspace/app/sections/organizations/data-movement/DataMovementPage.deps'
 import AppBulkBar from '#layers/workspace/app/shared/components/AppBulkBar.vue'
-import { BoardIcon, SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import AppIcon from '#layers/workspace/app/shared/components/AppIcon.vue'
+import { BoardIcon } from '#layers/workspace/app/shared/constants/icons'
 
 import type { BoardsMovementSectionDeps } from './BoardsMovementSection.deps'
 import MoveBoardsDialog from './components/MoveBoardsDialog/MoveBoardsDialog.vue'

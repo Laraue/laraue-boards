@@ -1,8 +1,8 @@
-import type { AttributeIconName } from '#layers/workspace/app/shared/constants/attributeIcons'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 export type IssueAttributeLabel = {
   color: string
-  icon: AttributeIconName
+  icon: AppIconName
   // Dates and date-times come in ISO 8601.
   kind: 'date' | 'dateTime' | 'text'
   name: string

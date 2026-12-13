@@ -10,7 +10,7 @@
         :parents="[
           {
             color: viewModel?.spaceColor,
-            icon: SpaceIcon,
+            icon: APP_ICONS[viewModel?.spaceIcon ?? DEFAULT_SPACE_ICON],
             label: viewModel?.spaceName ?? spaceKey,
             to: organizationRoutes.space(spaceKey),
           },
@@ -198,7 +198,8 @@ import PageHeaderSearch from '#layers/workspace/app/shared/components/PageHeader
 import QueryState from '#layers/workspace/app/shared/components/QueryState.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
-import { BoardIcon, SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import { APP_ICONS, DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
+import { BoardIcon } from '#layers/workspace/app/shared/constants/icons'
 import type { OrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'
 
 const props = defineProps<{

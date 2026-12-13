@@ -7,7 +7,7 @@ import { createDataMovementPageDeps } from './DataMovementPage.deps.impl'
 
 const catalog = () => ({
   attributes: [],
-  spaces: [{ color: COLORS.gray, key: 'development', name: 'Development' }],
+  spaces: [{ color: COLORS.gray, icon: 'Stack' as const, key: 'development', name: 'Development' }],
 })
 
 test('maps movable spaces and boards', async () => {
@@ -28,6 +28,7 @@ test('maps movable spaces and boards', async () => {
       {
         boards: [{ color: COLORS.coral, id: '21', name: 'Board' }],
         color: COLORS.gray,
+        icon: 'Stack',
         key: 'development',
         name: 'Development',
       },

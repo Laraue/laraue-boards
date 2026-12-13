@@ -1,3 +1,4 @@
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 export type AdminPermissions = {
   canDeleteOrganization: boolean
   canLinkChats: boolean
@@ -52,6 +53,7 @@ export type MemberPermissionsPageData = {
   permissions: MemberPermissions
   spaces: Array<{
     color: string
+    icon: AppIconName
     id: string
     name: string
   }>

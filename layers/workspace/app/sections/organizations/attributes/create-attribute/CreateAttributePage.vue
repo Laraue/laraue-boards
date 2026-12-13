@@ -125,7 +125,7 @@ import AppBackLink from '#layers/workspace/app/shared/components/AppBackLink.vue
 import AppColorPicker from '#layers/workspace/app/shared/components/AppColorPicker.vue'
 import AppIconPicker from '#layers/workspace/app/shared/components/AppIconPicker.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
-import { DEFAULT_ATTRIBUTE_ICON } from '#layers/workspace/app/shared/constants/attributeIcons'
+import { DEFAULT_ATTRIBUTE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
 import { DEFAULT_COLOR } from '#layers/workspace/app/shared/constants/colors'
 import { assertNever } from '#layers/workspace/app/shared/utils/assertNever'
 import type { OrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'

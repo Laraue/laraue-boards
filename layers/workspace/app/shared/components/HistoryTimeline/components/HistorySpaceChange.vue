@@ -2,14 +2,20 @@
   <span>{{ t('space') }}:</span>
   <div class="history-value-change">
     <span :title="change.oldValue ?? t('none')">
-      <SpaceIcon :style="{ color: change.oldColor ?? undefined }" />
+      <AppIcon
+        v-if="change.oldIcon"
+        :icon="change.oldIcon"
+        :style="{ color: change.oldColor ?? undefined }" />
       {{ change.oldValue ?? t('none') }}
     </span>
     <IconArrowRight />
     <span
       class="history-new-value"
       :title="change.newValue ?? t('none')">
-      <SpaceIcon :style="{ color: change.newColor ?? undefined }" />
+      <AppIcon
+        v-if="change.newIcon"
+        :icon="change.newIcon"
+        :style="{ color: change.newColor ?? undefined }" />
       {{ change.newValue ?? t('none') }}
     </span>
   </div>
@@ -19,7 +25,7 @@
 import { IconArrowRight } from '@tabler/icons-vue'
 
 import { useI18n } from '#layers/core/app/i18n/useI18n'
-import { SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import AppIcon from '#layers/workspace/app/shared/components/AppIcon.vue'
 
 import type { HistorySpaceChangeViewModel } from '../HistoryTimeline.types'
 

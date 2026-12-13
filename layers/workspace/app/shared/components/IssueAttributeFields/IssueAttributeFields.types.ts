@@ -1,4 +1,4 @@
-import type { AttributeIconName } from '#layers/workspace/app/shared/constants/attributeIcons'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 export type IssueAttributeValueInput =
   | { attributeId: string; type: 'date'; value: string }
@@ -9,14 +9,14 @@ export type IssueAttributeValueInput =
   | { attributeId: string; type: 'text'; value: string }
 
 export type IssueAttributeField =
-  | { color: string; icon: AttributeIconName; id: string; name: string; type: 'date' }
-  | { color: string; icon: AttributeIconName; id: string; name: string; type: 'dateTime' }
-  | { color: string; icon: AttributeIconName; id: string; name: string; type: 'decimal' }
-  | { color: string; icon: AttributeIconName; id: string; name: string; type: 'integer' }
-  | { color: string; icon: AttributeIconName; id: string; name: string; type: 'text' }
+  | { color: string; icon: AppIconName; id: string; name: string; type: 'date' }
+  | { color: string; icon: AppIconName; id: string; name: string; type: 'dateTime' }
+  | { color: string; icon: AppIconName; id: string; name: string; type: 'decimal' }
+  | { color: string; icon: AppIconName; id: string; name: string; type: 'integer' }
+  | { color: string; icon: AppIconName; id: string; name: string; type: 'text' }
   | {
       color: string
-      icon: AttributeIconName
+      icon: AppIconName
       id: string
       name: string
       options: Array<{ label: string; value: string }>

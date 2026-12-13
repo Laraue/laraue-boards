@@ -31,6 +31,7 @@ const issue: IssueDetailsViewModel = {
   ownerInitial: 'G',
   source: null,
   spaceColor: '#4774d4',
+  spaceIcon: 'Stack',
   spaceId: '7',
   spaceLabel: 'Product',
   statusCategory: 'Created',
@@ -91,7 +92,7 @@ const createDeps = (overrides: Partial<IssueDetailsDeps> = {}): IssueDetailsDeps
   saveIssue: vi.fn<IssueDetailsDeps['saveIssue']>(),
   spaceSelect: {
     loadSpaces: vi.fn<IssueDetailsDeps['spaceSelect']['loadSpaces']>(async () => [
-      { label: 'Product', value: '7' },
+      { icon: 'Stack', label: 'Product', value: '7' },
     ]),
   },
   statusSelect: {

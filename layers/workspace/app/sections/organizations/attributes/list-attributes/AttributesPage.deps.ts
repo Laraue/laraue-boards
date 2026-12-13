@@ -1,8 +1,8 @@
-import type { AttributeIconName } from '#layers/workspace/app/shared/constants/attributeIcons'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 export type AttributeListItem = {
   color: string
-  icon: AttributeIconName
+  icon: AppIconName
   id: string
   // The organization's default: off means spaces and epics following its settings don't use it.
   isEnabled: boolean

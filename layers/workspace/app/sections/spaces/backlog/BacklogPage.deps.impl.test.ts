@@ -6,7 +6,7 @@ import { createBacklogPageDeps } from './BacklogPage.deps.impl'
 
 const catalog = () => ({
   attributes: [],
-  spaces: [{ color: '#123', key: 'product', name: 'Product' }],
+  spaces: [{ color: '#123', icon: 'Stack' as const, key: 'product', name: 'Product' }],
 })
 
 test('maps backlog page data', async () => {
@@ -30,6 +30,7 @@ test('maps backlog page data', async () => {
       hasNextPage: false,
       issues: [],
       spaceColor: '#123',
+      spaceIcon: 'Stack',
       spaceName: 'Product',
       title: 'Backlog',
     },

@@ -1,10 +1,10 @@
-import type { AttributeIconName } from '#layers/workspace/app/shared/constants/attributeIcons'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 export type AttributeSettingsSource = 'epic' | 'organization' | 'space'
 
 export type AttributeSettingItem = {
   color: string
-  icon: AttributeIconName
+  icon: AppIconName
   id: string
   isEnabled: boolean
   name: string

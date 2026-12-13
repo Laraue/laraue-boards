@@ -1,5 +1,6 @@
 import type { IssueAttributeField } from '#layers/workspace/app/shared/components/IssueAttributeFields/IssueAttributeFields.types'
 import type { IssueDetailsDeps } from '#layers/workspace/app/shared/components/IssueDetails/IssueDetails.deps'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 import type { BoardColumnViewModel } from './components/BoardColumn/BoardColumn.types'
 import type {
@@ -26,6 +27,7 @@ export type BoardPageViewModel = {
   issueCount: number
   // The key while the space isn't among the user's spaces.
   spaceColor: string
+  spaceIcon: AppIconName
   spaceName: string
   // Derived by the backend from the board's issues, so shown read-only.
   status: BoardStatus

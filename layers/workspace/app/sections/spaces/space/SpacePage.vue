@@ -2,7 +2,7 @@
   <AppPage>
     <template #header>
       <PageHeader
-        :icon="SpaceIcon"
+        :icon="APP_ICONS[data?.icon ?? DEFAULT_SPACE_ICON]"
         :icon-color="data?.color"
         :on-refresh="refresh"
         :title="data?.name ?? t('space')">
@@ -234,8 +234,9 @@ import PageHeader from '#layers/workspace/app/shared/components/PageHeader/PageH
 import QueryState from '#layers/workspace/app/shared/components/QueryState.vue'
 import StatusIndicator from '#layers/workspace/app/shared/components/StatusIndicator.vue'
 import { useApiQuery } from '#layers/workspace/app/shared/composables/useApiQuery'
+import { APP_ICONS, DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
 import { boardStatusAppearance } from '#layers/workspace/app/shared/constants/boardStatus'
-import { BoardIcon, SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import { BoardIcon } from '#layers/workspace/app/shared/constants/icons'
 import type { OrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'
 
 const props = defineProps<{

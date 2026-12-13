@@ -93,6 +93,7 @@ export const createBacklogPageDeps = (
       hasNextPage: issues.hasNextPage,
       issues: issues.data.map(mapIssue),
       spaceColor: space.color,
+      spaceIcon: space.icon,
       spaceName: space.name,
       title: backlog.name,
     }
