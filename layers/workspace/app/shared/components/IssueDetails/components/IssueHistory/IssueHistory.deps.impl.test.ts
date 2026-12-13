@@ -179,9 +179,7 @@ test('maps issue history and sends pagination', async () => {
           },
           {
             kind: 'board',
-            newColor: null,
             newValue: 'Roadmap',
-            oldColor: null,
             oldValue: null,
           },
           {

@@ -47,7 +47,8 @@ type HistoryValueChange<Kind extends string> = {
 
 export type HistoryAssigneeChangeViewModel = HistoryValueChange<'assignee'>
 
-export type HistoryBoardChangeViewModel = HistoryValueChange<'board'>
+// A board has no color of its own, so there is none to show.
+export type HistoryBoardChangeViewModel = Omit<HistoryValueChange<'board'>, 'newColor' | 'oldColor'>
 
 export type HistoryPropertyChangeViewModel = HistoryValueChange<'property'> & {
   format: 'date' | 'dateTime' | null
