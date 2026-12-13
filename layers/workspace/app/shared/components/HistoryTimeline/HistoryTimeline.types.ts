@@ -57,7 +57,10 @@ export type HistoryPropertyChangeViewModel = HistoryValueChange<'property'> & {
   oldIcon: AppIconName | null
 }
 
-export type HistorySpaceChangeViewModel = HistoryValueChange<'space'>
+export type HistorySpaceChangeViewModel = HistoryValueChange<'space'> & {
+  newIcon: AppIconName | null
+  oldIcon: AppIconName | null
+}
 
 export type HistoryStatusChangeViewModel = HistoryValueChange<'status'> & {
   newCategory?: components['schemas']['StatusCategory'] | null

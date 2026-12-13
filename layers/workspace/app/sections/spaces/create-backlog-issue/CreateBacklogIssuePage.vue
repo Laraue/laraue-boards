@@ -52,6 +52,7 @@
               isBacklog: true,
               name: page.boardName,
               spaceColor: page.spaceColor,
+              spaceIcon: page.spaceIcon,
               spaceKey,
               spaceName: page.spaceName,
             }"

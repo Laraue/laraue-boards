@@ -92,6 +92,7 @@ const mapIssue = (issue: Schemas['IssueDetailDto'], baseUrl: string): IssueDetai
       }
     : null,
   spaceColor: issue.spaceColor,
+  spaceIcon: issue.spaceIcon,
   spaceId: issue.spaceKey,
   spaceLabel: issue.spaceName,
   statusCategory: issue.statusCategory,

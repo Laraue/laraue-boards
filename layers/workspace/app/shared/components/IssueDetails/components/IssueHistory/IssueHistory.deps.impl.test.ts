@@ -73,8 +73,10 @@ test('maps issue history and sends pagination', async () => {
           {
             $type: 'space',
             newSpaceColor: '#666',
+            newSpaceIcon: 'Rocket',
             newSpaceName: 'Product',
             oldSpaceColor: '#777',
+            oldSpaceIcon: null,
             oldSpaceName: 'Inbox',
           },
         ],
@@ -187,8 +189,10 @@ test('maps issue history and sends pagination', async () => {
           {
             kind: 'space',
             newColor: '#666',
+            newIcon: 'Rocket',
             newValue: 'Product',
             oldColor: '#777',
+            oldIcon: null,
             oldValue: 'Inbox',
           },
         ],

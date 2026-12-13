@@ -4548,8 +4548,10 @@ export interface components {
             $type?: "space";
             oldSpaceName: null | string;
             oldSpaceColor: null | string;
+            oldSpaceIcon: null | components["schemas"]["AppIcon"];
             newSpaceName: null | string;
             newSpaceColor: null | string;
+            newSpaceIcon: null | components["schemas"]["AppIcon"];
         };
         HistoryItemChangeIssueHistoryStatusChange: {
             /** @enum {string} */
@@ -4619,6 +4621,7 @@ export interface components {
             spaceKey: string;
             spaceName: string;
             spaceColor: string;
+            spaceIcon: components["schemas"]["AppIcon"];
             canEdit: boolean;
             key: string;
             attributeValues: components["schemas"]["DetailIssueAttributeDto"][];
@@ -4867,6 +4870,7 @@ export interface components {
             key: string;
             name: string;
             color: string;
+            icon: components["schemas"]["AppIcon"];
         };
         ReorderAttributesRequest: {
             authData?: components["schemas"]["OrganizationAuthData"];
@@ -4881,7 +4885,7 @@ export interface components {
         SearchIssueDto: {
             epic: components["schemas"]["NameAndColor"];
             status: null | components["schemas"]["SearchIssueStatusDto"];
-            space: components["schemas"]["NameAndColor"];
+            space: components["schemas"]["SpaceNameAndColor"];
             canEdit: boolean;
             /** Format: int64 */
             id: number;
@@ -5046,6 +5050,11 @@ export interface components {
             initials: string;
             color: string;
             isCurrentUser: boolean;
+        };
+        SpaceNameAndColor: {
+            name: string;
+            color: string;
+            icon: components["schemas"]["AppIcon"];
         };
         /** @enum {unknown} */
         StatusCategory: "Created" | "InProgress" | "Completed" | "Review";

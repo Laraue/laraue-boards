@@ -28,6 +28,7 @@ test('maps movable spaces and boards', async () => {
       {
         boards: [{ color: COLORS.coral, id: '21', name: 'Board' }],
         color: COLORS.gray,
+        icon: 'Stack',
         key: 'development',
         name: 'Development',
       },

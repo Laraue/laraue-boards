@@ -11,6 +11,7 @@ import type { IssueLinkViewModel } from '#layers/workspace/app/shared/components
 import type { IssueSource } from '#layers/workspace/app/shared/components/IssueSourceIcon/IssueSourceIcon.types'
 import type { SpaceSelectDeps } from '#layers/workspace/app/shared/components/SpaceSelect/SpaceSelect.deps'
 import type { StatusSelectDeps } from '#layers/workspace/app/shared/components/StatusSelect/StatusSelect.deps'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 import type { IssueCommentsDeps } from './components/IssueComments/IssueComments.deps'
 import type { IssueHistoryDeps } from './components/IssueHistory/IssueHistory.deps'
@@ -87,6 +88,7 @@ export type IssueDetailsViewModel = {
   // Null when the issue wasn't created from Telegram.
   source: IssueSourceViewModel | null
   spaceColor: string
+  spaceIcon: AppIconName
   spaceId: string
   spaceLabel: string
   statusCategory?: components['schemas']['StatusCategory']

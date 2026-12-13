@@ -44,7 +44,9 @@
         <template v-if="board">
           <span class="issue-property-label">{{ t('space') }}</span>
           <div class="selected-entity">
-            <SpaceIcon :style="{ color: board.spaceColor }" />
+            <AppIcon
+              :icon="board.spaceIcon ?? DEFAULT_SPACE_ICON"
+              :style="{ color: board.spaceColor }" />
             <span>{{ board.spaceName ?? board.spaceKey }}</span>
           </div>
           <span class="issue-property-label">{{ t('board') }}</span>
@@ -127,6 +129,7 @@ import { computed, reactive, useId, useTemplateRef } from 'vue'
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseButton from '#layers/core/app/ui/components/BaseButton.vue'
 import BaseIconButton from '#layers/core/app/ui/components/BaseIconButton.vue'
+import AppIcon from '#layers/workspace/app/shared/components/AppIcon.vue'
 import AssigneeSelect from '#layers/workspace/app/shared/components/AssigneeSelect/AssigneeSelect.vue'
 import BoardSelect from '#layers/workspace/app/shared/components/BoardSelect/BoardSelect.vue'
 import IssueAttachments from '#layers/workspace/app/shared/components/IssueAttachments/IssueAttachments.vue'
@@ -137,7 +140,9 @@ import IssueDescription from '#layers/workspace/app/shared/components/IssueDescr
 import SpaceSelect from '#layers/workspace/app/shared/components/SpaceSelect/SpaceSelect.vue'
 import StatusSelect from '#layers/workspace/app/shared/components/StatusSelect/StatusSelect.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
-import { BoardIcon, SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
+import { DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
+import { BoardIcon } from '#layers/workspace/app/shared/constants/icons'
 
 import type { CreateIssueFormDeps } from './CreateIssueForm.deps'
 
@@ -150,6 +155,7 @@ const props = defineProps<{
     isBacklog?: boolean
     name: string
     spaceColor?: string
+    spaceIcon?: AppIconName
     spaceKey: string
     spaceName?: string
   }

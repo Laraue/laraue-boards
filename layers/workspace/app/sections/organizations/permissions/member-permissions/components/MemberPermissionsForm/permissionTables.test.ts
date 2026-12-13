@@ -41,8 +41,8 @@ const noDirect = {
 }
 
 const spaces: MemberPermissionsPageData['spaces'] = [
-  { color: '#000', id: '10', name: 'Default Space' },
-  { color: '#fff', id: '11', name: 'Product' },
+  { color: '#000', icon: 'Stack', id: '10', name: 'Default Space' },
+  { color: '#fff', icon: 'Stack', id: '11', name: 'Product' },
 ]
 
 const permissionsOf = (overrides: Partial<MemberPermissions> = {}): MemberPermissions => ({

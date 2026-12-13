@@ -35,6 +35,7 @@
               id: boardId,
               name: page.boardName,
               spaceColor: page.spaceColor,
+              spaceIcon: page.spaceIcon,
               spaceKey,
               spaceName: page.spaceName,
             }"

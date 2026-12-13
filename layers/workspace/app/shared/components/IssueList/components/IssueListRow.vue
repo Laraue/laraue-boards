@@ -127,7 +127,9 @@
             class="issue-location-space"
             :title="spaceName"
             :to="organizationRoutes.space(spaceKey)">
-            <SpaceIcon :style="{ color: spaceColor }" />
+            <AppIcon
+              :icon="spaceIcon ?? DEFAULT_SPACE_ICON"
+              :style="{ color: spaceColor }" />
             <span class="truncate">{{ spaceName }}</span>
           </NuxtLink>
           <span
@@ -205,6 +207,7 @@ import BaseCheckbox from '#layers/core/app/ui/components/BaseCheckbox.vue'
 import BaseIconButton from '#layers/core/app/ui/components/BaseIconButton.vue'
 import BaseMenu from '#layers/core/app/ui/components/BaseMenu.vue'
 import BaseMenuItem from '#layers/core/app/ui/components/BaseMenuItem.vue'
+import AppIcon from '#layers/workspace/app/shared/components/AppIcon.vue'
 import AssigneeSelect from '#layers/workspace/app/shared/components/AssigneeSelect/AssigneeSelect.vue'
 import type { IssueAttributeLabel } from '#layers/workspace/app/shared/components/IssueAttributeLabels/IssueAttributeLabels.types'
 import IssueAttributeLabels from '#layers/workspace/app/shared/components/IssueAttributeLabels/IssueAttributeLabels.vue'
@@ -215,7 +218,9 @@ import StatusIndicator from '#layers/workspace/app/shared/components/StatusIndic
 import StatusSelect from '#layers/workspace/app/shared/components/StatusSelect/StatusSelect.vue'
 import { useApiAction } from '#layers/workspace/app/shared/composables/useApiAction'
 import { useFormatters } from '#layers/workspace/app/shared/composables/useFormatters'
-import { BoardIcon, SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
+import { DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
+import { BoardIcon } from '#layers/workspace/app/shared/constants/icons'
 import type { OrganizationRoutes } from '#layers/workspace/app/shared/utils/organizationRoutes'
 
 const props = defineProps<{
@@ -243,6 +248,7 @@ const props = defineProps<{
   showLocation: boolean
   source?: IssueSource
   spaceColor?: string
+  spaceIcon?: AppIconName
   spaceKey?: string
   spaceName?: string
   status: null | string

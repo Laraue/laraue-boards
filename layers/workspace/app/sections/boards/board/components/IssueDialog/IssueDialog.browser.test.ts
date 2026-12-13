@@ -35,6 +35,7 @@ const issue: IssueDetailsViewModel = {
   ownerInitial: 'G',
   source: null,
   spaceColor: '#4774d4',
+  spaceIcon: 'Stack',
   spaceId: '7',
   spaceLabel: 'Product',
   statusCategory: 'Created',

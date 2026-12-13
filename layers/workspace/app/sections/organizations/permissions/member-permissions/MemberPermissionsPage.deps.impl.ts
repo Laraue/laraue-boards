@@ -147,6 +147,7 @@ export const createMemberPermissionsPageDeps = (client: ApiClient): MemberPermis
       ),
       spaces: spaces.map((space) => ({
         color: space.color,
+        icon: space.icon,
         id: space.key,
         name: space.name,
       })),

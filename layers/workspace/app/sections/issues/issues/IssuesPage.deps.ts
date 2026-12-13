@@ -2,6 +2,7 @@ import type { IssueAttributeField } from '#layers/workspace/app/shared/component
 import type { IssueListDeps } from '#layers/workspace/app/shared/components/IssueList/IssueList.deps'
 import type { IssueListItem } from '#layers/workspace/app/shared/components/IssueList/IssueList.types'
 import type { StatusCategory } from '#layers/workspace/app/shared/components/StatusCategorySelect/StatusCategorySelect.types'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 export const issueBoardStatuses = ['New', 'Active', 'Done'] as const
 export type IssueBoardStatus = (typeof issueBoardStatuses)[number]
@@ -19,7 +20,7 @@ export type IssuesPageData = {
   attributes: IssueAttributeField[]
   hasNextPage: boolean
   issues: IssueListItem[]
-  spaces: Array<{ color?: string; label: string; value: string }>
+  spaces: Array<{ color?: string; icon?: AppIconName; label: string; value: string }>
 }
 
 export type IssuesFilter =

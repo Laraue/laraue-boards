@@ -38,6 +38,7 @@
         :show-location="!hideLocation"
         :source="issue.source"
         :space-color="issue.spaceColor"
+        :space-icon="issue.spaceIcon"
         :space-key="issue.spaceKey"
         :space-name="issue.spaceName"
         :status="issue.status"

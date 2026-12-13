@@ -63,8 +63,9 @@
           :model-value="selectedSpaces.includes(option.value)"
           @update:model-value="toggleSpace(option.value)">
           <span class="filter-option">
-            <SpaceIcon
+            <AppIcon
               aria-hidden="true"
+              :icon="option.icon ?? DEFAULT_SPACE_ICON"
               :style="{ color: option.color }" />
             <span>{{ option.label }}</span>
           </span>
@@ -111,6 +112,7 @@ import { computed } from 'vue'
 
 import { useI18n } from '#layers/core/app/i18n/useI18n'
 import BaseCheckbox from '#layers/core/app/ui/components/BaseCheckbox.vue'
+import AppIcon from '#layers/workspace/app/shared/components/AppIcon.vue'
 import type { AssigneeSelectDeps } from '#layers/workspace/app/shared/components/AssigneeSelect/AssigneeSelect.deps'
 import type { FilterMenuItem } from '#layers/workspace/app/shared/components/FilterMenu/FilterMenu.types'
 import FilterMenu from '#layers/workspace/app/shared/components/FilterMenu/FilterMenu.vue'
@@ -118,6 +120,8 @@ import type { IssueAttributeField } from '#layers/workspace/app/shared/component
 import IssueDateFilter from '#layers/workspace/app/shared/components/IssueDateFilter.vue'
 import type { StatusCategory } from '#layers/workspace/app/shared/components/StatusCategorySelect/StatusCategorySelect.types'
 import StatusIndicator from '#layers/workspace/app/shared/components/StatusIndicator.vue'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
+import { DEFAULT_SPACE_ICON } from '#layers/workspace/app/shared/constants/appIcons'
 import { APP_ICONS } from '#layers/workspace/app/shared/constants/appIcons'
 import { boardStatusAppearance } from '#layers/workspace/app/shared/constants/boardStatus'
 import { BoardIcon, SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
@@ -139,7 +143,7 @@ const props = withDefaults(
     loading: boolean
     modelValue: IssueFiltersValue
     spaceKey?: string
-    spaces?: Array<{ color?: string; label: string; value: string }>
+    spaces?: Array<{ color?: string; icon?: AppIconName; label: string; value: string }>
     statusCategories?: Array<{ label: string; value: StatusCategory }>
   }>(),
   { epicStatuses: () => [], spaces: () => [], statusCategories: () => [] },

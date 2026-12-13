@@ -61,7 +61,9 @@
           class="space-permissions">
           <summary>
             <IconChevronRight class="disclosure-icon" />
-            <SpaceIcon :style="{ color: space.color }" />
+            <AppIcon
+              :icon="space.icon"
+              :style="{ color: space.color }" />
             <strong>{{ space.name }}</strong>
           </summary>
           <div class="direct-permissions">
@@ -154,7 +156,7 @@ import type {
   MemberPermissions,
   MemberPermissionsPageData,
 } from '#layers/workspace/app/sections/organizations/permissions/member-permissions/MemberPermissionsPage.deps'
-import { SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import AppIcon from '#layers/workspace/app/shared/components/AppIcon.vue'
 
 import PermissionTable from './components/PermissionTable.vue'
 import {

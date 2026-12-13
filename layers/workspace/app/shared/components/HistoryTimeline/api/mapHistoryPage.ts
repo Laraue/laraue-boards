@@ -85,8 +85,10 @@ const mapChange = (
       return {
         kind: 'space',
         newColor: change.newSpaceColor,
+        newIcon: change.newSpaceIcon,
         newValue: change.newSpaceName,
         oldColor: change.oldSpaceColor,
+        oldIcon: change.oldSpaceIcon,
         oldValue: change.oldSpaceName,
       }
     case 'link':

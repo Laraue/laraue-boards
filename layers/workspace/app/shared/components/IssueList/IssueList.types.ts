@@ -1,6 +1,7 @@
 import type { components } from '#infrastructure/api/generated'
 import type { IssueAttributeLabel } from '#layers/workspace/app/shared/components/IssueAttributeLabels/IssueAttributeLabels.types'
 import type { IssueSource } from '#layers/workspace/app/shared/components/IssueSourceIcon/IssueSourceIcon.types'
+import type { AppIconName } from '#layers/workspace/app/shared/constants/appIcons'
 
 export type IssueListItem = {
   assignee: string
@@ -19,6 +20,7 @@ export type IssueListItem = {
   // How the issue was created; absent when the API sends none.
   source?: IssueSource
   spaceColor?: string
+  spaceIcon?: AppIconName
   spaceKey?: string
   spaceName?: string
   status: null | string

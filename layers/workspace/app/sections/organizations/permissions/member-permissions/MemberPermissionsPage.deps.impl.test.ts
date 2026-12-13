@@ -16,8 +16,8 @@ const members = [
 ]
 
 const spaces = [
-  { color: '#000', key: 'backlog', name: 'Backlog' },
-  { color: '#fff', key: 'product', name: 'Product' },
+  { color: '#000', icon: 'Stack', key: 'backlog', name: 'Backlog' },
+  { color: '#fff', icon: 'Stack', key: 'product', name: 'Product' },
 ]
 
 const permissions = {
@@ -98,8 +98,8 @@ test('maps member permissions response', async () => {
       },
     },
     spaces: [
-      { color: '#000', id: 'backlog', name: 'Backlog' },
-      { color: '#fff', id: 'product', name: 'Product' },
+      { color: '#000', icon: 'Stack', id: 'backlog', name: 'Backlog' },
+      { color: '#fff', icon: 'Stack', id: 'product', name: 'Product' },
     ],
   })
 })

@@ -19,7 +19,9 @@
             :checked="state.selected.has(space.key)"
             type="checkbox"
             @change="toggle(space.key)" />
-          <SpaceIcon :style="{ color: space.color }" />
+          <AppIcon
+            :icon="space.icon"
+            :style="{ color: space.color }" />
         </template>
         {{ space.name }}
         <template #trailing>
@@ -56,7 +58,7 @@ import BaseList from '#layers/core/app/ui/components/BaseList.vue'
 import BaseListRow from '#layers/core/app/ui/components/BaseListRow.vue'
 import type { DataMovementPageData } from '#layers/workspace/app/sections/organizations/data-movement/DataMovementPage.deps'
 import AppBulkBar from '#layers/workspace/app/shared/components/AppBulkBar.vue'
-import { SpaceIcon } from '#layers/workspace/app/shared/constants/icons'
+import AppIcon from '#layers/workspace/app/shared/components/AppIcon.vue'
 
 import MoveSpacesDialog from './components/MoveSpacesDialog/MoveSpacesDialog.vue'
 import type { SpacesMovementSectionDeps } from './SpacesMovementSection.deps'

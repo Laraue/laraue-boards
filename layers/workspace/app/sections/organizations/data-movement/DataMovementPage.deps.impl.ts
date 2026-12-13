@@ -43,6 +43,7 @@ export const createDataMovementPageDeps = (
           name: board.name,
         })),
         color: space.color,
+        icon: space.icon,
         key: space.key,
         name: space.name,
       })),

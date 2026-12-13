@@ -11,9 +11,9 @@ import type { SpacesMovementSectionDeps } from './SpacesMovementSection.deps'
 import SpacesMovementSection from './SpacesMovementSection.vue'
 
 const spaces: DataMovementPageData['spaces'] = [
-  { boards: [], color: '#aaa', key: '9', name: 'Default Space' },
-  { boards: [], color: '#000', key: '10', name: 'Development' },
-  { boards: [], color: '#fff', key: '11', name: 'Product' },
+  { boards: [], color: '#aaa', icon: 'Stack', key: '9', name: 'Default Space' },
+  { boards: [], color: '#000', icon: 'Stack', key: '10', name: 'Development' },
+  { boards: [], color: '#fff', icon: 'Stack', key: '11', name: 'Product' },
 ]
 
 const createDeps = (overrides: Partial<MoveSpacesDialogDeps> = {}): SpacesMovementSectionDeps => ({
