@@ -3923,6 +3923,7 @@ export interface components {
             /** Format: date-time */
             revokedAt: null | string;
         };
+        /** @enum {unknown} */
         AppIcon: "Tag" | "Flag" | "PriorityUp" | "Warning" | "Bug" | "Checklist" | "Category" | "Stack" | "Puzzle" | "Box" | "Folder" | "Compass" | "MapPin" | "Cloud" | "Devices" | "Code" | "Branch" | "Versions" | "Calendar" | "Clock" | "Hourglass" | "Ruler" | "Gauge" | "Target" | "Rocket" | "Bulb" | "Star" | "Shield" | "Users" | "User" | "Message" | "Link" | "Language" | "Coin" | "ChartBar" | "Briefcase" | "Palette" | "Flask" | "Tool" | "Bolt" | "Progress" | "Heart";
         ApproveOAuthRequest: {
             /** Format: int64 */
@@ -4001,7 +4002,6 @@ export interface components {
             $type?: "string";
             searchString: string;
         };
-        /** @enum {unknown} */
         AttributeListValueDto: {
             /** Format: int64 */
             id: number;
@@ -5052,9 +5052,9 @@ export interface components {
             isCurrentUser: boolean;
         };
         SpaceNameAndColor: {
+            icon: components["schemas"]["AppIcon"];
             name: string;
             color: string;
-            icon: components["schemas"]["AppIcon"];
         };
         /** @enum {unknown} */
         StatusCategory: "Created" | "InProgress" | "Completed" | "Review";
