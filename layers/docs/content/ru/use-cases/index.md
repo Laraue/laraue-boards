@@ -6,7 +6,7 @@ keywords: [доска задач из чата telegram, задачи из гр�
 type: sectionDefinition
 order: 7
 createdAt: 2026-10-01
-updatedAt: 2026-12-06
+updatedAt: 2026-12-14
 ---
 Каждое руководство в этом разделе начинается с цели и шаг за шагом ведёт к ней, а за подробностями отсылает к справочным страницам.
 
@@ -16,5 +16,5 @@ updatedAt: 2026-12-06
 
 - [Сохраняйте ссылки и идеи из Telegram](/ru/documentation/use-cases/save-links-and-ideas-from-telegram) — пересылайте боту ссылки, заметки и фото, чтобы они попадали на доску с поиском, а не терялись в «Избранном».
 
-- [Бэклог для разработки с ИИ: Claude Code и Cursor](/ru/documentation/use-cases/ai-agent-backlog) — пусть ИИ-агент для разработки читает ваш бэклог, заводит баги и переносит issues по ходу работы.
+- [Бэклог для разработки с ИИ: Claude Code и Cursor](/ru/documentation/use-cases/ai-agent-backlog) — пусть ИИ-агент для разработки читает ваш бэклог, заводит баги и переносит задачи по ходу работы.
 
