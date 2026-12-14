@@ -15,7 +15,7 @@ Questions, bugs and requests about Laraue Boards — the web app, the Telegram b
 ## Contact us
 
 - **In the app:** **Send feedback** at the bottom of the sidebar — report a bug, suggest an idea or ask a question, and it goes straight to the team.
-- **Email:** [info@laraue.com](mailto:info@laraue.com)
+- **Email:** [support@laraue.com](mailto:support@laraue.com)
 - **Telegram:** [@win7user10](https://t.me/win7user10)
 
 ## What to include
@@ -32,4 +32,4 @@ Setup steps are in [Connecting Claude and other AI agents via MCP](/documentatio
 
 ## Your data
 
-To delete your account and its data, write to [info@laraue.com](mailto:info@laraue.com). The [Privacy Policy](https://laraue.com/privacy) describes what is stored and how it is used.
+To delete your account and its data, write to [support@laraue.com](mailto:support@laraue.com). The [Privacy Policy](https://laraue.com/privacy) describes what is stored and how it is used.
